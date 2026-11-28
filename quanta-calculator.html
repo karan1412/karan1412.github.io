@@ -1,0 +1,2248 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Quanta</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06060d; --glass:rgba(16,16,32,.72); --key:#16162e; --key2:#1e1e3c; --line:#29295a; --deep:#05050c;
+  --a1:#22e4ff; --a2:#ff3ea5; --a3:#a83bff; --fn:#9dff4a; --text:#eceeff; --dim:#7f82ad; --good:#3dff9a; --bad:#ff4d6d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+button{font-family:inherit}
+
+/* animated background */
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0}
+.blob{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
+.blob.b1{background:var(--a3);top:-20vmax;left:-15vmax}
+.blob.b2{background:var(--a1);bottom:-25vmax;right:-20vmax;animation-delay:-7s;opacity:.18}
+.blob.b3{background:var(--a2);top:40%;left:40%;width:30vmax;height:30vmax;animation-delay:-14s;opacity:.14}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+
+.app{position:relative;z-index:1;width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;background:var(--glass);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+@media (min-width:500px){.app{height:min(900px,calc(100dvh - 32px));border-radius:34px;box-shadow:0 0 0 1px var(--line),0 0 60px color-mix(in srgb,var(--a1) 16%,transparent),0 30px 80px #000a;overflow:hidden}}
+
+header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
+.logo{display:flex;align-items:center;gap:8px}
+.logo svg{width:24px;height:24px;filter:drop-shadow(0 0 6px var(--a1))}
+.logo b{font:900 18px Orbitron,sans-serif;letter-spacing:4px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a1));background-size:200%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.hbtns{display:flex;gap:6px}
+.ic{background:var(--key);border:1px solid var(--line);color:var(--dim);border-radius:12px;width:36px;height:36px;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.ic:hover{color:var(--text);border-color:var(--a1)}
+.ic svg{width:18px;height:18px}
+
+main{flex:1;min-height:0;position:relative}
+.view{display:none;height:100%;flex-direction:column;overflow-y:auto;padding:4px 14px 12px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+h2.vt{font:700 13px Orbitron,sans-serif;letter-spacing:2px;color:var(--a1);margin:4px 2px 12px;text-shadow:0 0 8px color-mix(in srgb,var(--a1) 60%,transparent)}
+
+nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #1d1d40;background:rgba(8,8,18,.6)}
+.nb{background:none;border:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:10.5px;font-weight:600;cursor:pointer;border-radius:12px;position:relative}
+.nb svg{width:22px;height:22px;transition:.2s}
+.nb.on{color:var(--a1)}
+.nb.on svg{filter:drop-shadow(0 0 6px var(--a1));transform:translateY(-1px)}
+.nb.on::before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:2px;background:var(--a1);box-shadow:0 0 10px var(--a1)}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- calculator ---------- */
+.screen{flex:none;position:relative;background:var(--deep);border-radius:22px;padding:42px 16px 12px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;
+  box-shadow:inset 0 0 24px #000,0 0 0 1px #1d1d40;overflow:hidden}
+.sbar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;align-items:center}
+.pill{border:1px solid #23234a;background:#0c0c1c;color:var(--dim);border-radius:10px;padding:5px 9px;font:700 10.5px Orbitron,sans-serif;letter-spacing:1px;cursor:pointer}
+.pill.on{color:var(--fn);border-color:color-mix(in srgb,var(--fn) 50%,transparent)}
+.pill:hover{color:var(--text)}
+.sbar .sp{flex:1}
+.prevLine{font-size:15px;color:var(--dim);min-height:20px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl}
+.main{font-family:Orbitron,sans-serif;font-weight:700;font-size:42px;line-height:1.25;text-align:right;white-space:nowrap;overflow-x:auto;scrollbar-width:none;
+  text-shadow:0 0 14px color-mix(in srgb,var(--a1) 55%,transparent);transition:font-size .15s}
+.main::-webkit-scrollbar{display:none}
+.main .ghost{color:#3b3d66;text-shadow:none}
+.main .o{color:var(--a1)}
+.main.pop{animation:pop .3s ease}
+.preview{font-size:19px;color:var(--dim);text-align:right;min-height:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview.bad{color:var(--bad)}
+.shake{animation:shake .35s}
+@keyframes pop{0%{transform:scale(.93);opacity:.4}60%{transform:scale(1.05)}100%{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+.mem{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.mem button.k{height:32px;min-height:32px;font:700 12.5px Orbitron,sans-serif;letter-spacing:1px;border-radius:12px;background:#121226;color:var(--a2);box-shadow:0 3px 0 #0a0a16}
+.mem.has button.k[data-a="mr"],.mem.has button.k[data-a="mc"]{color:#fff;background:color-mix(in srgb,var(--a2) 22%,#121226)}
+.memTag{flex:none;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:10px;padding:5px 8px;font:700 10.5px Orbitron,sans-serif;letter-spacing:.5px;color:var(--a2);border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);background:color-mix(in srgb,var(--a2) 10%,#0c0c1c)}
+.sci{display:none;flex:none;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+.sci-on .sci{display:grid}
+.keys{flex:1;min-height:290px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:10px;margin-top:10px}
+button.k{position:relative;overflow:hidden;border:none;border-radius:20px;font:600 clamp(20px,6.4vw,26px) Inter,sans-serif;color:var(--text);
+  background:linear-gradient(180deg,#1b1b38,#15152c);cursor:pointer;box-shadow:0 4px 0 #0a0a16,inset 0 1px 0 #ffffff0d;transition:transform .05s,box-shadow .05s,filter .15s;user-select:none;min-height:46px}
+.sci button.k{height:40px;min-height:40px;font-size:14.5px;border-radius:13px;background:#121226;color:#c9ccf2;box-shadow:0 3px 0 #0a0a16}
+.sci button.k.second{color:var(--a2)}
+.sci button.k.on{background:color-mix(in srgb,var(--a2) 25%,#121226);color:#fff}
+button.k:active,button.k.press{transform:translateY(3px);box-shadow:0 1px 0 #0a0a16}
+button.k:hover{filter:brightness(1.22)}
+button.k::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,color-mix(in srgb,var(--a1) 45%,transparent) 0%,transparent 70%);opacity:0;transition:opacity .35s}
+button.k.press::after,button.k:active::after{opacity:1;transition:none}
+.fn{background:linear-gradient(180deg,#22224a,#1c1c3e)!important;color:var(--fn)!important}
+.op{color:var(--a1)!important;text-shadow:0 0 8px var(--a1)}
+.eq{background:linear-gradient(135deg,var(--a2),var(--a3))!important;box-shadow:0 4px 0 color-mix(in srgb,var(--a2) 40%,#000),0 0 22px color-mix(in srgb,var(--a2) 45%,transparent)!important}
+
+/* ---------- shared form bits ---------- */
+.card{background:var(--deep);border-radius:20px;padding:14px 16px;box-shadow:inset 0 0 0 1px #1d1d40}
+.lbl{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px;letter-spacing:.6px;text-transform:uppercase;font-weight:600}
+.inp{width:100%;background:transparent;border:none;color:var(--text);font:700 28px Orbitron,sans-serif;outline:none;padding:2px 0}
+.field{margin-bottom:12px}
+.box{background:var(--deep);border:1px solid #1d1d40;border-radius:16px;padding:12px 14px}
+.box:focus-within{border-color:var(--a1);box-shadow:0 0 14px color-mix(in srgb,var(--a1) 25%,transparent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--key);color:var(--text);border-radius:12px;padding:9px 13px;font:600 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chips:not(.scroll) .chip{flex:1;min-width:52px;padding:10px 0}
+.chip.on{border-color:var(--a1);color:var(--a1);box-shadow:0 0 12px color-mix(in srgb,var(--a1) 35%,transparent);background:color-mix(in srgb,var(--a1) 8%,var(--key))}
+.chip input{width:100%;background:none;border:none;color:inherit;font:inherit;text-align:center;outline:none}
+.tog{display:flex;align-items:center;gap:12px;background:var(--key);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-size:14px;margin-bottom:8px}
+.tog input{display:none}
+.sw{width:42px;height:24px;border-radius:12px;background:#2a2a50;position:relative;flex-shrink:0;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#888ab8;transition:.2s}
+.tog input:checked + .sw{background:color-mix(in srgb,var(--a1) 60%,#000)}
+.tog input:checked + .sw::after{left:21px;background:#fff}
+select.sel{appearance:none;-webkit-appearance:none;background:#14142a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237f82ad' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border:1px solid var(--line);color:var(--text);border-radius:12px;padding:9px 32px 9px 12px;font:600 14px Inter,sans-serif;outline:none;cursor:pointer;max-width:100%}
+
+/* ---------- converter ---------- */
+.cv{position:relative}
+.cvRow{display:flex;align-items:center;gap:10px}
+.cvRow .inp{flex:1;min-width:0}
+.cvOut{font:700 28px Orbitron,sans-serif;color:var(--a1);text-shadow:0 0 12px color-mix(in srgb,var(--a1) 60%,transparent);flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;cursor:pointer}
+.cvOut::-webkit-scrollbar{display:none}
+.swap{display:block;margin:-10px auto;position:relative;z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--a2),var(--a3));color:#fff;font-size:20px;cursor:pointer;
+  box-shadow:0 0 0 5px var(--bg),0 0 16px color-mix(in srgb,var(--a2) 50%,transparent);transition:transform .3s}
+.swap.spin{transform:rotate(180deg)}
+.eqLine{text-align:center;color:var(--dim);font-size:13px;margin:12px 0 14px}
+.note{color:var(--dim);font-size:11.5px;text-align:center;margin:-6px 0 12px}
+.allList .r{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid #1b1b3a;cursor:pointer;border-radius:8px;font-size:14px}
+.allList .r:hover{background:#14142c}
+.allList .r span{color:var(--dim)}
+.allList .r b{font-weight:600;text-align:right;word-break:break-all;margin-left:10px}
+.allList .r.on b{color:var(--a1)}
+
+.fxEdit{display:none;background:var(--key);border:1px solid var(--line);border-radius:16px;padding:12px;margin:-4px 0 14px}
+.fxEdit.on{display:block}
+.fxRow{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.fxRow input{flex:1;min-width:0;background:var(--deep);border:1px solid #1d1d40;border-radius:10px;color:var(--a1);font:700 18px Orbitron,sans-serif;padding:8px 10px;outline:none}
+.fxRow input:focus{border-color:var(--a1)}
+.fxBtns{display:flex;gap:8px;margin-top:10px}
+.fxBtns button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--key2);color:var(--text);font-weight:600;cursor:pointer}
+.fxBtns button:first-child{background:linear-gradient(135deg,var(--a2),var(--a3));border:none;color:#fff}
+/* ---------- graph ---------- */
+.fnRow{display:flex;align-items:center;gap:8px;background:var(--deep);border:1px solid #1d1d40;border-radius:14px;padding:4px 6px 4px 12px;margin-bottom:7px}
+.fnRow:focus-within{border-color:var(--a1)}
+.fnRow.bad{border-color:var(--bad)}
+.fnRow .cd{width:12px;height:12px;border-radius:50%;flex:none}
+.fnRow .y{color:var(--dim);font:600 14px Inter,sans-serif;flex:none}
+.fnRow input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--text);font:600 16px Inter,sans-serif;padding:9px 0}
+.fnRow button{background:none;border:none;color:var(--dim);font-size:16px;cursor:pointer;padding:6px 8px}
+.gWrap{position:relative;flex:1;min-height:280px;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px #1d1d40;margin-top:6px;background:var(--deep)}
+#gc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.gz{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.gz button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(18,18,38,.85);color:var(--text);font-size:18px;cursor:pointer}
+.trace{position:absolute;left:10px;bottom:10px;right:60px;font:600 12.5px Inter,sans-serif;color:var(--text);pointer-events:none;display:flex;flex-direction:column;gap:3px}
+.trace div{background:rgba(10,10,24,.85);padding:5px 9px;border-radius:9px;align-self:flex-start;border-left:3px solid}
+.hint{position:absolute;left:0;right:0;top:12px;text-align:center;color:var(--dim);font-size:12px;pointer-events:none;transition:opacity .5s}
+.addFn{background:none;border:1px dashed var(--line);color:var(--dim);border-radius:14px;padding:10px;width:100%;cursor:pointer;font-weight:600;margin-bottom:8px}
+.addFn:hover{color:var(--a1);border-color:var(--a1)}
+
+/* ---------- split ---------- */
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:54px;height:54px;border-radius:16px;border:none;background:var(--key2);color:var(--a1);font-size:26px;cursor:pointer}
+.stepper .n{flex:1;text-align:center;font:700 30px Orbitron,sans-serif}
+.out .r{display:flex;justify-content:space-between;padding:6px 0;color:var(--dim);font-size:15px}
+.out .r b{color:var(--text)}
+.out .big{border-top:1px solid #1d1d40;margin-top:8px;padding-top:12px;align-items:center}
+.out .big b{font:700 32px Orbitron,sans-serif;color:var(--a1);text-shadow:0 0 12px var(--a1)}
+.out .sub{text-align:right;color:var(--dim);font-size:12px}
+
+/* ---------- tools ---------- */
+.tHead{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.tHead .vt{margin:4px 2px 12px}
+.back{display:none;width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--key);color:var(--text);font-size:20px;cursor:pointer;margin-bottom:8px}
+.back.on{display:grid;place-items:center}
+.tp{display:none;flex-direction:column}
+.tp.on{display:flex;animation:fade .25s ease}
+.toolGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tcard{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);background:linear-gradient(160deg,#1a1a38,#12122a);border-radius:20px;padding:16px 14px;color:var(--text);cursor:pointer;min-height:120px;transition:.15s}
+.tcard:hover{border-color:var(--a1);transform:translateY(-2px)}
+.tcard .ti{font-size:30px;display:block;margin-bottom:10px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--a1) 40%,transparent))}
+.tcard b{display:block;font-size:15px;margin-bottom:3px}
+.tcard span{color:var(--dim);font-size:12px;line-height:1.35}
+.tcard::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a1) 22%,transparent),transparent 70%)}
+.tcard.wide{grid-column:span 2;min-height:0;display:flex;align-items:center;gap:14px}
+.tcard.wide .ti{margin:0}
+.mini{width:84px;background:#05050c;border:1px solid #23234a;border-radius:10px;color:var(--a1);font:700 16px Orbitron,sans-serif;padding:8px;text-align:center;outline:none}
+.mini:focus{border-color:var(--a1)}
+.pq{font-size:15px;line-height:2.4;margin-bottom:6px}
+.pres{font:700 26px Orbitron,sans-serif;color:var(--a1);text-shadow:0 0 12px color-mix(in srgb,var(--a1) 60%,transparent);min-height:34px}
+.pres.up{color:var(--good);text-shadow:0 0 12px color-mix(in srgb,var(--good) 50%,transparent)}
+.pres.down{color:var(--bad);text-shadow:0 0 12px color-mix(in srgb,var(--bad) 50%,transparent)}
+.psub{color:var(--dim);font-size:12.5px;margin-top:2px}
+.card + .card{margin-top:10px}
+.two > div{min-width:0}
+.dateIn{width:100%;min-width:0;max-width:100%;display:block;background:#05050c;border:1px solid #23234a;border-radius:12px;color:var(--text);font:600 15px Inter,sans-serif;padding:10px 12px;outline:none;color-scheme:dark}
+.dateIn:focus{border-color:var(--a1)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+.two label{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.splitBar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0 6px;background:#1a1a36}
+.splitBar i{display:block;height:100%;transition:width .3s}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+.legend b{font-weight:600}
+.saveTag{color:var(--good)!important;text-shadow:0 0 12px color-mix(in srgb,var(--good) 50%,transparent)!important}
+.pbar{height:14px;border-radius:7px;background:#1a1a36;overflow:hidden;margin:10px 0 4px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 12px var(--a1);transition:width .4s}
+
+/* ---------- quiz ---------- */
+.seg{display:flex;background:#0a0a16;border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:inset 0 0 0 1px #1d1d40}
+.seg button{flex:1;border:none;background:none;color:var(--dim);font:600 13.5px Inter,sans-serif;padding:10px 0;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--key2);color:var(--a1);box-shadow:0 0 12px color-mix(in srgb,var(--a1) 30%,transparent)}
+.xpCard{display:flex;align-items:center;gap:12px;background:var(--deep);border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 1px #1d1d40;margin-bottom:12px}
+.lvlBadge{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font:900 18px Orbitron,sans-serif;color:#fff;background:linear-gradient(135deg,var(--a2),var(--a3));box-shadow:0 0 16px color-mix(in srgb,var(--a2) 50%,transparent)}
+.xpInfo{flex:1;min-width:0}
+.xpInfo b{font-size:14.5px}
+.xpInfo .xpbar{height:8px;border-radius:4px;background:#1a1a36;overflow:hidden;margin:6px 0 3px}
+.xpInfo .xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--fn));transition:width .6s}
+.xpInfo span{font-size:11.5px;color:var(--dim)}
+.hearts{letter-spacing:2px}
+.xpLine{text-align:center;color:var(--fn);font:700 14px Orbitron,sans-serif;margin:-6px 0 14px}
+.reveal{color:var(--bad)!important;text-shadow:none!important;font-size:22px!important}
+
+.qPanel{display:none;flex-direction:column;flex:1}
+.qPanel.on{display:flex}
+.qHero{text-align:center;padding:4px 0 6px}
+.qHero .bolt{font-size:46px;filter:drop-shadow(0 0 16px var(--a2));animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.qHero h3{font:900 30px Orbitron,sans-serif;margin:6px 0 4px;letter-spacing:2px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.qHero p{color:var(--dim);margin:0 0 18px;font-size:14px}
+.lvl{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--key);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;color:var(--text);cursor:pointer;transition:.15s}
+.lvl:hover{border-color:var(--a1);transform:translateY(-1px)}
+.lvl .em{font-size:28px}
+.lvl .t{flex:1}
+.lvl .t b{display:block;font-size:16px}
+.lvl .t span{color:var(--dim);font-size:12.5px}
+.lvl .best{font:700 12px Orbitron,sans-serif;color:var(--fn);text-align:right}
+.qTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:700 15px Orbitron,sans-serif}
+.qTop .streak{color:var(--a2)}
+.tbar{height:8px;border-radius:4px;background:#1a1a36;overflow:hidden;margin-bottom:14px}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 12px var(--a1);transition:width .1s linear}
+.tbar.low i{background:var(--bad);box-shadow:0 0 12px var(--bad)}
+.qCard{position:relative;background:var(--deep);border-radius:22px;padding:22px 16px;text-align:center;box-shadow:inset 0 0 0 1px #1d1d40;transition:box-shadow .2s}
+.qCard.good{box-shadow:inset 0 0 0 2px var(--good),0 0 24px color-mix(in srgb,var(--good) 40%,transparent)}
+.qCard.badc{box-shadow:inset 0 0 0 2px var(--bad)}
+.qQ{font:700 38px Orbitron,sans-serif}
+.qA{font:700 34px Orbitron,sans-serif;color:var(--a1);min-height:46px;margin-top:8px;text-shadow:0 0 12px var(--a1)}
+.qA.empty::after{content:"?";color:#33355e;text-shadow:none}
+.floatPts{position:absolute;right:20px;top:14px;font:900 20px Orbitron,sans-serif;color:var(--good);animation:rise .8s ease forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-30px);opacity:0}}
+.qPad{flex:1;min-height:230px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:9px;margin-top:12px}
+.endStats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}
+.endStats .card{text-align:center}
+.endStats b{display:block;font:700 26px Orbitron,sans-serif;color:var(--a1)}
+.endStats span{color:var(--dim);font-size:12px}
+.bigBtn{width:100%;border:none;border-radius:18px;padding:16px;font:700 16px Inter,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--a2),var(--a3));box-shadow:0 0 20px color-mix(in srgb,var(--a2) 40%,transparent);margin-bottom:10px}
+.ghostBtn{width:100%;border:1px solid var(--line);border-radius:18px;padding:14px;font:600 15px Inter,sans-serif;color:var(--text);background:var(--key);cursor:pointer}
+.newBest{text-align:center;font:900 16px Orbitron,sans-serif;color:var(--fn);margin-bottom:8px;animation:pop .5s}
+
+/* ---------- steps ---------- */
+.stepList{display:flex;flex-direction:column;gap:8px}
+.stp{display:flex;gap:12px;background:var(--deep);border-radius:16px;padding:12px;box-shadow:inset 0 0 0 1px #1d1d40}
+.stp .no{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 12px Orbitron,sans-serif;background:var(--key2);color:var(--a1)}
+.stp .lb{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--a2);margin-bottom:3px}
+.stp .cl{font:600 15px Inter,sans-serif;color:var(--text)}
+.stp .ex{font-size:13px;color:var(--dim);margin-top:4px;word-break:break-word}
+.stp.start .cl{font:700 17px Orbitron,sans-serif;color:var(--a1)}
+.stp.final{box-shadow:inset 0 0 0 2px var(--a1),0 0 18px color-mix(in srgb,var(--a1) 25%,transparent)}
+.stp.final .cl{font:700 22px Orbitron,sans-serif;color:var(--a1)}
+.rule{font-size:12.5px;color:var(--dim);background:var(--key);border-radius:12px;padding:10px 12px;margin-bottom:10px;line-height:1.5}
+.rule b{color:var(--fn)}
+/* ---------- trophies ---------- */
+.trophyGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tro{border-radius:16px;padding:12px;background:var(--key);border:1px solid var(--line);opacity:.45;filter:grayscale(1)}
+.tro.got{opacity:1;filter:none;border-color:color-mix(in srgb,var(--fn) 50%,var(--line));box-shadow:0 0 14px color-mix(in srgb,var(--fn) 18%,transparent)}
+.tro .te{font-size:26px}
+.tro b{display:block;font-size:13.5px;margin:4px 0 2px}
+.tro span{font-size:11.5px;color:var(--dim);line-height:1.3;display:block}
+.trBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid var(--line);background:var(--key);color:var(--text);border-radius:14px;padding:11px;font:600 14px Inter,sans-serif;cursor:pointer;margin-bottom:12px}
+.trBtn b{color:var(--fn)}
+.trCount{text-align:center;color:var(--dim);font-size:13px;margin:-4px 0 12px}
+/* ---------- onboarding ---------- */
+.onb{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 20%,color-mix(in srgb,var(--a3) 35%,#06060d),#06060d 70%)}
+.onb.on{display:flex}
+.onbIn{width:100%;max-width:430px;height:100%;max-height:900px;display:flex;flex-direction:column;padding:calc(30px + env(safe-area-inset-top)) 26px calc(26px + env(safe-area-inset-bottom))}
+.onbSkip{align-self:flex-end;background:none;border:none;color:var(--dim);font:600 14px Inter,sans-serif;cursor:pointer;padding:6px}
+.slides{flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.slide{display:none;flex-direction:column;align-items:center}
+.slide.on{display:flex;animation:fade .4s ease}
+.slide .big{font-size:84px;margin-bottom:18px;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--a1) 60%,transparent));animation:float 3s ease-in-out infinite}
+.slide h2{font:900 26px Orbitron,sans-serif;letter-spacing:1px;margin:0 0 12px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide p{color:#b9bce0;font-size:16px;line-height:1.55;margin:0;max-width:320px}
+.fRow{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.fRow span{background:var(--key);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:13px}
+.onbDots{display:flex;gap:7px;justify-content:center;margin:18px 0}
+.onbDots i{width:8px;height:8px;border-radius:4px;background:#33355e;transition:.3s}
+.onbDots i.on{width:24px;background:var(--a1);box-shadow:0 0 8px var(--a1)}
+/* ---------- settings extras ---------- */
+.setRow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--key);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.setRow .seg{margin:0;padding:3px}
+.setRow .seg button{padding:7px 10px;font-size:12.5px}
+.dangerBtn{width:100%;border:1px solid color-mix(in srgb,var(--bad) 50%,var(--line));background:color-mix(in srgb,var(--bad) 10%,var(--key));color:var(--bad);border-radius:14px;padding:12px;font:600 14px Inter,sans-serif;cursor:pointer;margin-top:4px}
+.linkBtn{width:100%;border:1px solid var(--line);background:var(--key);color:var(--text);border-radius:14px;padding:12px;font:600 14px Inter,sans-serif;cursor:pointer;margin-bottom:8px}
+.privacy{background:var(--deep);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--dim);line-height:1.55;margin:12px 0 4px}
+.privacy b{color:var(--good)}
+/* reduce motion */
+.rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- sheets + toast ---------- */
+.sheetBg{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheetBg.open{display:flex}
+.sheet{width:100%;max-width:440px;max-height:78vh;background:#10101f;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));overflow:auto;box-shadow:0 -10px 40px color-mix(in srgb,var(--a1) 15%,transparent);animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{margin:0 0 12px;font:700 14px Orbitron,sans-serif;letter-spacing:2px;color:var(--a1)}
+.hrow{padding:10px 6px;border-bottom:1px solid #22224a;text-align:right;cursor:pointer;border-radius:8px}
+.hrow:hover{background:#17173a}
+.hrow .e{color:var(--dim);font-size:14px;word-break:break-all}.hrow .v{font-size:20px;font-weight:700}
+.empty{color:var(--dim);text-align:center;padding:20px}
+.sheetBtns{display:flex;gap:8px;margin-top:12px}
+.sheetBtns button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--key);color:var(--text);font-size:14px;cursor:pointer}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.th{border:2px solid transparent;border-radius:16px;padding:10px 6px;background:var(--key);color:var(--text);cursor:pointer;font-size:12.5px;font-weight:600}
+.th i{display:block;height:28px;border-radius:9px;margin-bottom:6px}
+.th.on{border-color:var(--a1)}
+.about{color:var(--dim);font-size:12px;text-align:center;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--key2);color:var(--text);padding:10px 18px;border-radius:20px;font-size:14px;white-space:nowrap;
+  box-shadow:0 0 0 1px var(--line),0 0 20px color-mix(in srgb,var(--a1) 30%,transparent);opacity:0;transition:.25s;pointer-events:none;z-index:30}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- stats + what's new ---------- */
+.statsIn{display:block;width:100%;min-height:76px;resize:vertical;background:transparent;border:none;outline:none;color:var(--text);font:600 18px Inter,sans-serif;line-height:1.5;padding:2px 0}
+.stHead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.stHead b{font:700 30px Orbitron,sans-serif;color:var(--a1);text-shadow:0 0 12px color-mix(in srgb,var(--a1) 60%,transparent)}
+.stGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stCell{background:var(--key);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;min-width:0;text-align:left;color:var(--text)}
+.stCell:hover{border-color:var(--a1)}
+.stCell span{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.stCell b{display:block;font:700 17px Orbitron,sans-serif;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stBars{display:flex;align-items:flex-end;gap:3px;height:56px;margin:12px 0 4px}
+.stBars i{flex:1;min-width:2px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--a1),var(--a3));box-shadow:0 0 8px color-mix(in srgb,var(--a1) 40%,transparent)}
+.wn{list-style:none;margin:0 0 14px;padding:0}
+.wn li{font-size:13px;line-height:1.45;padding:8px 10px;border-radius:12px;background:var(--key);border:1px solid var(--line);margin-bottom:6px}
+.wn li b{color:var(--a1);font-weight:600;margin-right:4px}
+/* ---------- fractions ---------- */
+.frRow{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 12px}
+.frac{display:flex;flex-direction:column;align-items:center;gap:6px}
+.frac > i{display:block;align-self:stretch;height:3px;border-radius:2px;background:var(--a1);box-shadow:0 0 8px var(--a1)}
+.frac .mini{width:76px}
+.frOp{font:700 30px Orbitron,sans-serif;color:var(--a2);text-shadow:0 0 10px color-mix(in srgb,var(--a2) 60%,transparent);min-width:26px;text-align:center}
+.frRes{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:14px 0 6px;cursor:pointer;min-height:40px;max-width:100%}
+.frRes .frac{max-width:100%}
+.frRes .frac b,.frRes .whole{word-break:break-all;text-align:center;max-width:100%}
+.frRes .frac b{font:700 26px Orbitron,sans-serif;color:var(--a1);text-shadow:0 0 12px color-mix(in srgb,var(--a1) 60%,transparent);line-height:1}
+.frRes .whole{font:700 34px Orbitron,sans-serif;color:var(--a1);text-shadow:0 0 12px color-mix(in srgb,var(--a1) 60%,transparent)}
+.frRes .eqs{font:700 24px Orbitron,sans-serif;color:var(--dim)}
+.frBar{display:flex;gap:3px;height:16px;margin:12px 0 2px}
+.frBar i{flex:1;border-radius:4px;background:#1a1a36}
+.frBar i.on{background:linear-gradient(180deg,var(--a1),var(--a3));box-shadow:0 0 8px color-mix(in srgb,var(--a1) 40%,transparent)}
+.frWork{font-size:12.5px;color:var(--dim);background:var(--key);border-radius:12px;padding:9px 11px;margin-top:10px;line-height:1.5;word-break:break-word}
+.frWork:empty{display:none}
+.center{text-align:center}
+/* ---------- number bases ---------- */
+.bRes{padding:6px 12px}
+.bRes .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 4px;border-bottom:1px solid #1b1b3a;cursor:pointer;border-radius:8px}
+.bRes .r:last-child{border-bottom:none}
+.bRes .r:hover{background:#14142c}
+.bRes .r span{color:var(--dim);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;flex:none}
+.bRes .r b{font:700 17px Orbitron,sans-serif;text-align:right;word-break:break-all;min-width:0}
+.bRes .r.on b{color:var(--a1);text-shadow:0 0 10px color-mix(in srgb,var(--a1) 50%,transparent)}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:4px}
+.bit{border:1px solid var(--line);background:var(--key);color:var(--dim);border-radius:10px;padding:7px 0 5px;font:700 16px Orbitron,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.bit small{font:600 9px Inter,sans-serif;color:var(--dim);opacity:.85}
+.bit.on{color:var(--a1);border-color:var(--a1);box-shadow:0 0 10px color-mix(in srgb,var(--a1) 35%,transparent);background:color-mix(in srgb,var(--a1) 10%,var(--key))}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<div class="app" id="app">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" class="i" style="color:var(--a1)"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="11.6" r="3.2"/><path d="M13.9 13.6l1.9 1.9"/></svg>
+      <b>QUANTA</b>
+    </div>
+    <div class="hbtns">
+      <button class="ic" id="histBtn" title="History"><svg viewBox="0 0 24 24" class="i"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></button>
+      <button class="ic" id="setBtn" title="Settings"><svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- CALCULATOR -->
+    <section class="view" id="v-calc">
+      <div class="screen" id="screen">
+        <div class="sbar">
+          <button class="pill" id="sciBtn">ƒx SCI</button>
+          <button class="pill" id="degBtn" data-a="deg">DEG</button>
+          <span class="memTag" id="memTag" title="Saved in memory" style="display:none"></span>
+          <div class="sp"></div>
+          <button class="pill" id="stepsBtn" aria-label="Show steps">🪜 STEPS</button>
+          <button class="pill" id="copyBtn" aria-label="Copy answer">COPY</button>
+        </div>
+        <div class="prevLine" id="prevLine"></div>
+        <div class="main" id="main">0</div>
+        <div class="preview" id="preview" aria-live="polite"></div>
+      </div>
+      <div class="mem" id="memRow">
+        <button class="k" data-a="mc" aria-label="memory clear">MC</button>
+        <button class="k" data-a="mr" aria-label="memory recall">MR</button>
+        <button class="k" data-a="mplus" aria-label="memory add">M+</button>
+        <button class="k" data-a="mminus" aria-label="memory subtract">M−</button>
+      </div>
+      <div class="sci" id="sci">
+        <button class="k second" data-a="2nd" id="k2nd">2nd</button>
+        <button class="k" data-k="(">(</button>
+        <button class="k" data-k=")">)</button>
+        <button class="k" data-k="^">xʸ</button>
+        <button class="k" data-s="sq">x²</button>
+        <button class="k" data-s="sin">sin</button>
+        <button class="k" data-s="cos">cos</button>
+        <button class="k" data-s="tan">tan</button>
+        <button class="k" data-s="sqrt">√</button>
+        <button class="k" data-s="pi">π</button>
+        <button class="k" data-s="ln">ln</button>
+        <button class="k" data-s="log">log</button>
+        <button class="k" data-k="e">e</button>
+        <button class="k" data-k="!">n!</button>
+        <button class="k" data-a="ans">Ans</button>
+      </div>
+      <div class="keys">
+        <button class="k fn" data-a="clear">AC</button>
+        <button class="k fn" data-a="back">⌫</button>
+        <button class="k fn" data-k="%">%</button>
+        <button class="k op" data-k="÷">÷</button>
+        <button class="k" data-k="7">7</button><button class="k" data-k="8">8</button><button class="k" data-k="9">9</button>
+        <button class="k op" data-k="×">×</button>
+        <button class="k" data-k="4">4</button><button class="k" data-k="5">5</button><button class="k" data-k="6">6</button>
+        <button class="k op" data-k="−">−</button>
+        <button class="k" data-k="1">1</button><button class="k" data-k="2">2</button><button class="k" data-k="3">3</button>
+        <button class="k op" data-k="+">+</button>
+        <button class="k fn" data-a="neg">±</button>
+        <button class="k" data-k="0">0</button>
+        <button class="k" data-k=".">.</button>
+        <button class="k eq" data-a="eq">=</button>
+      </div>
+    </section>
+
+    <!-- CONVERTER -->
+    <section class="view" id="v-conv">
+      <h2 class="vt">UNIT CONVERTER</h2>
+      <div class="chips scroll" id="cats" style="margin-bottom:12px"></div>
+      <div class="cv">
+        <div class="box">
+          <span class="lbl">From</span>
+          <div class="cvRow"><input class="inp" id="cvIn" inputmode="decimal" value="1" autocomplete="off"><select class="sel" id="cvFrom"></select></div>
+        </div>
+        <button class="swap" id="cvSwap" title="Swap">⇅</button>
+        <div class="box">
+          <span class="lbl">To</span>
+          <div class="cvRow"><div class="cvOut" id="cvOut" title="Tap to copy">0</div><select class="sel" id="cvTo"></select></div>
+        </div>
+      </div>
+      <div class="eqLine" id="cvEq"></div>
+      <div class="note" id="cvNote"></div>
+      <div class="fxEdit" id="fxEdit">
+        <div class="fxRow"><span id="fxL">1 SGD =</span><input id="fxIn" inputmode="decimal" autocomplete="off"><span id="fxR">INR</span></div>
+        <div class="fxBtns"><button id="fxSave">Save my rate</button><button id="fxReset">Reset</button></div>
+      </div>
+      <span class="lbl">All units</span>
+      <div class="allList" id="cvAll"></div>
+    </section>
+
+    <!-- GRAPH -->
+    <section class="view" id="v-graph">
+      <h2 class="vt">GRAPHING</h2>
+      <div id="fnList"></div>
+      <button class="addFn" id="addFn">+ Add another line</button>
+      <div class="chips scroll" id="presets"></div>
+      <div class="gWrap" id="gWrap">
+        <canvas id="gc"></canvas>
+        <div class="hint" id="gHint">Drag to move · pinch or scroll to zoom · tap to trace</div>
+        <div class="gz"><button id="gIn">+</button><button id="gOut">−</button><button id="gHome">⌂</button></div>
+        <div class="trace" id="trace"></div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="view" id="v-tools">
+      <div class="tHead"><button class="back" id="tBack">‹</button><h2 class="vt" id="tTitle">TOOLS</h2></div>
+
+      <div class="tp on" id="tp-hub">
+        <div class="toolGrid">
+          <button class="tcard" data-tool="split"><span class="ti">🧾</span><b>Bill Split</b><span>Tip, GST and who pays what</span></button>
+          <button class="tcard" data-tool="disc"><span class="ti">🏷️</span><b>Discount</b><span>Sale price and how much you save</span></button>
+          <button class="tcard" data-tool="pct"><span class="ti">💯</span><b>Percentage</b><span>% of, what %, % change</span></button>
+          <button class="tcard" data-tool="days"><span class="ti">📅</span><b>Days &amp; Age</b><span>Countdowns, age, days between</span></button>
+          <button class="tcard" data-tool="loan"><span class="ti">🏦</span><b>Loan / EMI</b><span>Monthly payment and interest</span></button>
+          <button class="tcard" data-tool="save"><span class="ti">🎯</span><b>Savings Goal</b><span>How long until you can buy it</span></button>
+          <button class="tcard wide" data-tool="stats"><span class="ti">📊</span><div><b>Statistics</b><span>Average, median, mode and spread of a list of numbers</span></div></button>
+          <button class="tcard wide" data-tool="frac"><span class="ti">🍕</span><div><b>Fractions</b><span>Add, take away, times and divide fractions, or turn a decimal into a fraction</span></div></button>
+          <button class="tcard wide" data-tool="base"><span class="ti">💻</span><div><b>Number Bases</b><span>Binary, hex and octal like a programmer. Tap the bits to flip them</span></div></button>
+        </div>
+      </div>
+
+      <div class="tp" id="tp-split">
+      <div class="field box">
+        <span class="lbl">Bill amount ($)</span>
+        <input class="inp" id="bill" inputmode="decimal" placeholder="0.00" autocomplete="off">
+      </div>
+      <label class="tog"><input type="checkbox" id="sgTax"><span class="sw"></span>Add 10% service charge + 9% GST</label>
+      <label class="tog"><input type="checkbox" id="roundUp"><span class="sw"></span>Round each share up to the next dollar</label>
+      <div class="field" style="margin-top:6px">
+        <span class="lbl">Tip</span>
+        <div class="chips" id="tipChips">
+          <button class="chip" data-t="0">0%</button>
+          <button class="chip" data-t="10">10%</button>
+          <button class="chip on" data-t="15">15%</button>
+          <button class="chip" data-t="20">20%</button>
+          <div class="chip" id="customChip"><input id="customTip" inputmode="decimal" placeholder="Own %"></div>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl">Split between</span>
+        <div class="stepper"><button id="pMinus">−</button><div class="n" id="people">1</div><button id="pPlus">+</button></div>
+      </div>
+      <div class="card out">
+        <div class="r"><span>Bill</span><b id="oBill">$0.00</b></div>
+        <div class="r" id="oTaxRow" style="display:none"><span>Service + GST</span><b id="oTax">$0.00</b></div>
+        <div class="r"><span>Tip</span><b id="oTip">$0.00</b></div>
+        <div class="r"><span>Total</span><b id="oTotal">$0.00</b></div>
+        <div class="r big"><span id="eachLbl">You pay</span><b id="oEach">$0.00</b></div>
+        <div class="sub" id="oSub"></div>
+      </div>
+
+      </div>
+
+      <div class="tp" id="tp-disc">
+        <div class="field box"><span class="lbl">Original price ($)</span><input class="inp" id="dPrice" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+        <div class="field"><span class="lbl">Discount</span>
+          <div class="chips" id="dChips">
+            <button class="chip" data-d="10">10%</button><button class="chip on" data-d="20">20%</button><button class="chip" data-d="30">30%</button><button class="chip" data-d="50">50%</button>
+            <div class="chip" id="dOwnChip"><input id="dOwn" inputmode="decimal" placeholder="Own %"></div>
+          </div>
+        </div>
+        <div class="field box"><span class="lbl">Extra % off on top (optional)</span><input class="inp" id="dExtra" inputmode="decimal" placeholder="0" style="font-size:22px" autocomplete="off"></div>
+        <label class="tog"><input type="checkbox" id="dGst"><span class="sw"></span>Add 9% GST at the till</label>
+        <div class="card out">
+          <div class="r"><span>Original</span><b id="dOrig">$0.00</b></div>
+          <div class="r"><span>You save</span><b id="dSave" class="saveTag">$0.00</b></div>
+          <div class="r" id="dGstRow" style="display:none"><span>GST (9%)</span><b id="dGstV">$0.00</b></div>
+          <div class="r big"><span>You pay</span><b id="dFinal">$0.00</b></div>
+          <div class="sub" id="dSub"></div>
+        </div>
+      </div>
+
+      <div class="tp" id="tp-pct">
+        <div class="card"><div class="pq">What is <input class="mini" id="p1a" inputmode="decimal" value="15">% of <input class="mini" id="p1b" inputmode="decimal" value="80">?</div><div class="pres" id="p1r"></div></div>
+        <div class="card"><div class="pq"><input class="mini" id="p2a" inputmode="decimal" value="18"> is what % of <input class="mini" id="p2b" inputmode="decimal" value="24">?</div><div class="pres" id="p2r"></div></div>
+        <div class="card"><div class="pq">From <input class="mini" id="p3a" inputmode="decimal" value="50"> to <input class="mini" id="p3b" inputmode="decimal" value="65"></div><div class="pres" id="p3r"></div><div class="psub" id="p3s"></div></div>
+        <div class="card"><div class="pq"><input class="mini" id="p4a" inputmode="decimal" value="120"> after a <input class="mini" id="p4b" inputmode="decimal" value="25">% rise</div><div class="pres" id="p4r"></div><div class="psub" id="p4s"></div></div>
+      </div>
+
+      <div class="tp" id="tp-days">
+        <div class="card">
+          <span class="lbl">⏳ Countdown / days between</span>
+          <div class="two"><div><label>From</label><input type="date" class="dateIn" id="dyA"></div><div><label>To</label><input type="date" class="dateIn" id="dyB"></div></div>
+          <div class="chips scroll" id="dyChips" style="margin-bottom:8px"></div>
+          <div class="pres" id="dyR"></div><div class="psub" id="dyS"></div>
+        </div>
+        <div class="card">
+          <span class="lbl">🎂 Age calculator</span>
+          <input type="date" class="dateIn" id="ageIn" style="margin-bottom:10px">
+          <div class="pres" id="ageR"></div><div class="psub" id="ageS"></div>
+        </div>
+        <div class="card">
+          <span class="lbl">➕ Add or take away days</span>
+          <div class="two"><div><label>Start</label><input type="date" class="dateIn" id="adA"></div><div><label>Days (use − to go back)</label><input class="dateIn" id="adN" inputmode="numeric" value="100"></div></div>
+          <div class="pres" id="adR"></div><div class="psub" id="adS"></div>
+        </div>
+      </div>
+
+      <div class="tp" id="tp-loan">
+        <div class="field box"><span class="lbl">Loan amount ($)</span><input class="inp" id="lAmt" inputmode="decimal" value="100000" autocomplete="off"></div>
+        <div class="two">
+          <div class="box"><span class="lbl">Interest % / year</span><input class="inp" id="lRate" inputmode="decimal" value="3.5" style="font-size:22px" autocomplete="off"></div>
+          <div class="box"><span class="lbl">Years</span><input class="inp" id="lYrs" inputmode="decimal" value="25" style="font-size:22px" autocomplete="off"></div>
+        </div>
+        <div class="card out">
+          <div class="r big" style="border:none;margin:0;padding-top:0"><span>Monthly payment</span><b id="lEmi">$0.00</b></div>
+          <div class="r"><span>Total interest</span><b id="lInt">$0.00</b></div>
+          <div class="r"><span>Total you pay back</span><b id="lTot">$0.00</b></div>
+          <div class="splitBar"><i id="lBarP" style="background:var(--a1)"></i><i id="lBarI" style="background:var(--a2)"></i></div>
+          <div class="legend"><span>■ <b style="color:var(--a1)">Loan</b> <span id="lPp"></span></span><span>■ <b style="color:var(--a2)">Interest</b> <span id="lIp"></span></span></div>
+        </div>
+      </div>
+
+      <div class="tp" id="tp-save">
+        <div class="field box"><span class="lbl">What does it cost? ($)</span><input class="inp" id="sGoal" inputmode="decimal" value="500" autocomplete="off"></div>
+        <div class="two">
+          <div class="box"><span class="lbl">Saved so far</span><input class="inp" id="sHave" inputmode="decimal" value="50" style="font-size:22px" autocomplete="off"></div>
+          <div class="box"><span class="lbl">I can save</span><input class="inp" id="sEach" inputmode="decimal" value="20" style="font-size:22px" autocomplete="off"></div>
+        </div>
+        <div class="seg" id="sFreq"><button data-f="7" class="on">Every week</button><button data-f="30.4375">Every month</button></div>
+        <div class="card">
+          <div class="pres" id="sR"></div>
+          <div class="pbar"><i id="sBar"></i></div>
+          <div class="psub" id="sS"></div>
+        </div>
+      </div>
+      <div class="tp" id="tp-stats">
+        <div class="field box"><span class="lbl">Your numbers (commas, spaces or new lines)</span><textarea class="statsIn" id="stIn" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 12, 7, 9.5, 12, 20"></textarea></div>
+        <div class="chips scroll" id="stChips" style="margin-bottom:10px"></div>
+        <div class="card">
+          <div class="stHead"><span class="lbl" style="margin:0">Average (mean)</span><b id="stMean">—</b></div>
+          <div class="stGrid" id="stGrid"></div>
+          <div class="stBars" id="stBars"></div>
+          <div class="psub" id="stNote"></div>
+        </div>
+      </div>
+      <div class="tp" id="tp-frac">
+        <div class="card">
+          <span class="lbl">🍕 Fraction calculator</span>
+          <div class="frRow">
+            <div class="frac"><input class="mini" id="fA" inputmode="numeric" value="1" autocomplete="off" aria-label="first top number"><i></i><input class="mini" id="fB" inputmode="numeric" value="2" autocomplete="off" aria-label="first bottom number"></div>
+            <div class="frOp" id="fOpS">+</div>
+            <div class="frac"><input class="mini" id="fC" inputmode="numeric" value="1" autocomplete="off" aria-label="second top number"><i></i><input class="mini" id="fD" inputmode="numeric" value="3" autocomplete="off" aria-label="second bottom number"></div>
+          </div>
+          <div class="seg" id="fOp"><button data-o="+" class="on" aria-label="add">+</button><button data-o="−" aria-label="take away">−</button><button data-o="×" aria-label="times">×</button><button data-o="÷" aria-label="divide">÷</button></div>
+          <div class="frRes" id="fRes" title="Tap to copy"></div>
+          <div class="psub center" id="fS"></div>
+          <div class="frBar" id="fBar"></div>
+          <div class="frWork" id="fW"></div>
+        </div>
+        <div class="card">
+          <span class="lbl">🔁 Decimal → fraction</span>
+          <input class="dateIn" id="fDec" inputmode="decimal" value="0.375" autocomplete="off" spellcheck="false" aria-label="decimal to turn into a fraction">
+          <div class="frRes" id="fDecR" title="Tap to copy"></div>
+          <div class="psub center" id="fDecS"></div>
+          <div class="frWork" id="fDecW"></div>
+        </div>
+      </div>
+      <div class="tp" id="tp-base">
+        <div class="seg" id="bSeg"><button data-base="10" class="on">DEC</button><button data-base="16">HEX</button><button data-base="8">OCT</button><button data-base="2">BIN</button></div>
+        <div class="field box"><span class="lbl" id="bLbl">Decimal number</span><input class="inp" id="bIn" value="42" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="number to convert"></div>
+        <div class="chips scroll" id="bChips" style="margin-bottom:10px"></div>
+        <div class="card bRes" id="bRes"></div>
+        <div class="psub center" id="bS" style="margin:8px 0 2px"></div>
+        <div class="card" id="bBitsCard"><span class="lbl" id="bBitsLbl">Bits</span><div class="bits" id="bBits"></div></div>
+        <div class="frWork" id="bW"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="view" id="v-quiz">
+      <div class="qPanel on" id="qStart">
+        <div class="qHero"><div class="bolt">⚡</div><h3>MATH BLITZ</h3><p id="modeDesc">Answer as many as you can in 60 seconds!</p></div>
+        <div class="xpCard"><div class="lvlBadge" id="lvlNum">1</div><div class="xpInfo"><b id="rankName">Rookie</b><div class="xpbar"><i id="xpFill"></i></div><span id="xpTxt">0 / 100 XP</span></div></div>
+        <button class="trBtn" id="trBtn">🏆 Trophies <b id="trNum">0/16</b></button>
+        <div class="seg" id="qMode"><button data-m="blitz" class="on">⏱️ Blitz</button><button data-m="surv">❤️ Survival</button></div>
+        <button class="lvl" data-l="easy"><span class="em">🟢</span><span class="t"><b>Easy</b><span>Adding, taking away, small times tables</span></span><span class="best" data-b="easy"></span></button>
+        <button class="lvl" data-l="medium"><span class="em">🟠</span><span class="t"><b>Medium</b><span>Times tables to 12, dividing, up to 100</span></span><span class="best" data-b="medium"></span></button>
+        <button class="lvl" data-l="hard"><span class="em">🔴</span><span class="t"><b>Hard</b><span>Big numbers, squares, two-step sums</span></span><span class="best" data-b="hard"></span></button>
+      </div>
+      <div class="qPanel" id="qGame">
+        <div class="qTop"><span id="qScore">0</span><span class="streak" id="qStreak"></span><span id="qTime">60s</span></div>
+        <div class="tbar" id="tbar"><i id="tfill"></i></div>
+        <div class="qCard" id="qCard"><div class="qQ" id="qQ"></div><div class="qA empty" id="qA"></div></div>
+        <div class="qPad" id="qPad">
+          <button class="k" data-q="1">1</button><button class="k" data-q="2">2</button><button class="k" data-q="3">3</button>
+          <button class="k" data-q="4">4</button><button class="k" data-q="5">5</button><button class="k" data-q="6">6</button>
+          <button class="k" data-q="7">7</button><button class="k" data-q="8">8</button><button class="k" data-q="9">9</button>
+          <button class="k fn" data-q="skip">Skip</button><button class="k" data-q="0">0</button><button class="k fn" data-q="back">⌫</button>
+        </div>
+      </div>
+      <div class="qPanel" id="qEnd">
+        <div class="qHero"><div class="bolt" id="endEmoji">🏆</div><h3 id="endTitle">TIME'S UP!</h3><p id="endMsg"></p></div>
+        <div class="newBest" id="newBest" style="display:none">★ NEW BEST SCORE ★</div>
+        <div class="newBest" id="lvlUp" style="display:none"></div>
+        <div class="endStats">
+          <div class="card"><b id="eScore">0</b><span>Score</span></div>
+          <div class="card"><b id="eRight">0</b><span>Correct</span></div>
+          <div class="card"><b id="eStreak">0</b><span>Best streak</span></div>
+          <div class="card"><b id="eBest">0</b><span>Your best</span></div>
+        </div>
+        <div class="xpLine" id="xpLine"></div>
+        <button class="bigBtn" id="again">Play again</button>
+        <button class="ghostBtn" id="toLevels">Change level</button>
+      </div>
+    </section>
+  </main>
+
+  <nav id="nav">
+    <button class="nb" data-v="calc"><svg viewBox="0 0 24 24" class="i"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg>Calc</button>
+    <button class="nb" data-v="conv"><svg viewBox="0 0 24 24" class="i"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>Convert</button>
+    <button class="nb" data-v="graph"><svg viewBox="0 0 24 24" class="i"><path d="M3 3v18h18"/><path d="M6.5 16c2.5-9 5.5-9 7.5-3.5S18 17 20.5 8"/></svg>Graph</button>
+    <button class="nb" data-v="tools"><svg viewBox="0 0 24 24" class="i"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Tools</button>
+    <button class="nb" data-v="quiz"><svg viewBox="0 0 24 24" class="i"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Quiz</button>
+  </nav>
+</div>
+
+<div class="sheetBg" id="histSheet">
+  <div class="sheet">
+    <h3>HISTORY</h3>
+    <div id="histList"></div>
+    <div class="sheetBtns"><button id="clearHist">Clear all</button><button data-close>Close</button></div>
+  </div>
+</div>
+<div class="sheetBg" id="setSheet">
+  <div class="sheet" role="dialog" aria-label="Settings">
+    <h3>THEME</h3>
+    <div class="themes" id="themes"></div>
+    <h3>SETTINGS</h3>
+    <label class="tog"><input type="checkbox" id="optSound"><span class="sw"></span>Click sounds</label>
+    <label class="tog"><input type="checkbox" id="optVibe"><span class="sw"></span>Vibrate on tap (phones that support it)</label>
+    <label class="tog"><input type="checkbox" id="optRM"><span class="sw"></span>Reduce motion (fewer animations)</label>
+    <div class="setRow"><span>Decimal places</span><div class="seg" id="dpSeg"><button data-dp="auto">Auto</button><button data-dp="2">2</button><button data-dp="4">4</button><button data-dp="6">6</button></div></div>
+    <button class="linkBtn" id="tourBtn">👋 Show the welcome tour</button>
+    <button class="linkBtn" id="trBtn2">🏆 My trophies</button>
+    <h3>WHAT'S NEW</h3>
+    <ul class="wn" id="whatsNew">
+      <li><b>28 Nov 2026 · v5.3</b> 🧠 New memory keys on the calculator: M+ and M− add or take away the answer, MR puts it back into your sum, MC clears it. A glowing M badge shows what's saved, and it stays saved after you close the app.</li>
+      <li><b>27 Nov 2026 · v5.2</b> 💻 New Number Bases tool in Tools: type in decimal, hex, octal or binary and see all four at once, tap the glowing bits to flip them, and see how binary adds up (13 = 8 + 4 + 1).</li>
+      <li><b>26 Nov 2026 · v5.1</b> 🍕 New Fractions tool in Tools: add, take away, times and divide fractions with the working shown, mixed numbers, a fraction bar, and decimal → fraction (try 0.375 or 1/3).</li>
+      <li><b>22 Nov 2026 · v5</b> 🪜 Show Steps explains any answer · 🏆 16 trophies · 👋 welcome tour · 👆 swipe the screen to delete · decimal places, reduce motion and reset settings · better screen-reader support.</li>
+      <li><b>22 Nov 2026 · v3.1</b> 📊 New Statistics tool in Tools: mean, median, mode, range, quartiles and standard deviation, with a mini chart. Tap any result to copy it.</li>
+    </ul>
+    <div class="privacy">🔒 <b>Private by design.</b> Quanta has no ads, no accounts and no tracking. Your history, settings and scores are saved only on this device and never leave it.</div>
+    <button class="dangerBtn" id="resetBtn">Reset all data</button>
+    <div class="sheetBtns"><button data-close>Done</button></div>
+    <div class="about">Quanta v5.3 · Calculator · Converter · Graphing · 9 Tools · Math Blitz</div>
+  </div>
+</div>
+<div class="sheetBg" id="stepsSheet">
+  <div class="sheet" role="dialog" aria-label="How it works">
+    <h3>🪜 HOW IT WORKS</h3>
+    <div class="rule">Maths has an order: <b>Brackets</b> → <b>Powers</b> → <b>× ÷</b> (left to right) → <b>+ −</b> (left to right)</div>
+    <div class="stepList" id="stepList"></div>
+    <div class="sheetBtns"><button data-close>Got it</button></div>
+  </div>
+</div>
+<div class="sheetBg" id="trSheet">
+  <div class="sheet" role="dialog" aria-label="Trophies">
+    <h3>🏆 TROPHIES</h3>
+    <div class="trCount" id="trCount"></div>
+    <div class="trophyGrid" id="trGrid"></div>
+    <div class="sheetBtns"><button data-close>Close</button></div>
+  </div>
+</div>
+<div class="onb" id="onb" role="dialog" aria-label="Welcome to Quanta">
+  <div class="onbIn">
+    <button class="onbSkip" id="onbSkip">Skip</button>
+    <div class="slides">
+      <div class="slide on"><div class="big">💠</div><h2>Welcome to Quanta</h2><p>The calculator that does way more than sums. Fast, beautiful and made for everyone.</p></div>
+      <div class="slide"><div class="big">🧰</div><h2>5 apps in one</h2><p>Everything you need for numbers, in one place.</p><div class="fRow"><span>🧮 Calculator</span><span>🔁 Converter</span><span>📈 Graphs</span><span>🧾 Bill split</span><span>🏦 Loans</span><span>📅 Dates</span></div></div>
+      <div class="slide"><div class="big">🪜</div><h2>Learn as you go</h2><p>Tap <b>STEPS</b> to see exactly how any answer was worked out, one step at a time.</p></div>
+      <div class="slide"><div class="big">🏆</div><h2>Play &amp; level up</h2><p>Race the clock in Math Blitz, survive with 3 lives, earn XP and unlock 16 trophies.</p></div>
+      <div class="slide"><div class="big">🔒</div><h2>Private by design</h2><p>No ads. No accounts. No tracking. Everything stays on your device, and it works offline.</p></div>
+    </div>
+    <div class="onbDots" id="onbDots"></div>
+    <button class="bigBtn" id="onbNext">Next</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+//EVAL_START
+const OPS = ['+','−','×','÷','^'];
+const FUNCS = ['sin(','cos(','tan(','sin⁻¹(','cos⁻¹(','tan⁻¹(','√(','∛(','log(','ln(','abs('];
+const isNum = t => /^[\d.]/.test(t);
+const isOp = t => OPS.includes(t);
+const isFn = t => FUNCS.includes(t);
+const endsValue = t => t !== undefined && (isNum(t) || [')','π','e','!','%','x'].includes(t));
+
+const tidy = v => Math.abs(v) < 1e-12 ? 0 : Math.round(v * 1e12) / 1e12;
+const FN = {
+  'sin(': (v, d) => tidy(Math.sin(d ? v * Math.PI / 180 : v)),
+  'cos(': (v, d) => tidy(Math.cos(d ? v * Math.PI / 180 : v)),
+  'tan(': (v, d) => { if (d && Math.abs(v % 180) === 90) throw 0; return tidy(Math.tan(d ? v * Math.PI / 180 : v)); },
+  'sin⁻¹(': (v, d) => { if (Math.abs(v) > 1) throw 0; const r = Math.asin(v); return tidy(d ? r * 180 / Math.PI : r); },
+  'cos⁻¹(': (v, d) => { if (Math.abs(v) > 1) throw 0; const r = Math.acos(v); return tidy(d ? r * 180 / Math.PI : r); },
+  'tan⁻¹(': (v, d) => { const r = Math.atan(v); return tidy(d ? r * 180 / Math.PI : r); },
+  '√(': v => { if (v < 0) throw 0; return Math.sqrt(v); },
+  '∛(': v => Math.cbrt(v),
+  'log(': v => { if (v <= 0) throw 0; return Math.log10(v); },
+  'ln(': v => { if (v <= 0) throw 0; return Math.log(v); },
+  'abs(': v => Math.abs(v),
+};
+
+// Turns tokens into a fast function env => number.  Throws on bad syntax.
+function compile(tokens) {
+  const L = []; let buf = '';
+  const flush = () => { if (buf) { const n = Number(buf); if (isNaN(n)) throw 0; L.push({ n }); buf = ''; } };
+  for (const t of tokens) { if (isNum(t)) buf += t; else { flush(); L.push(t); } }
+  flush();
+  if (!L.length) throw 0;
+  let i = 0;
+  const peek = () => L[i];
+  const starts = t => t !== undefined && (typeof t === 'object' || t === '(' || t === 'π' || t === 'e' || t === 'x' || FN[t]);
+  const fact = v => { if (v < 0 || !Number.isInteger(v) || v > 170) throw 0; let r = 1; for (let k = 2; k <= v; k++) r *= k; return r; };
+  const close = () => { if (peek() === ')') i++; else if (i < L.length) throw 0; };
+  function expr() {
+    let f = term();
+    while (peek() === '+' || peek() === '−') {
+      const o = L[i++], g = term(), a = f;
+      f = o === '+' ? env => a(env) + g(env) : env => a(env) - g(env);
+    }
+    return f;
+  }
+  function term() {
+    let f = unary();
+    for (;;) {
+      const t = peek(), a = f;
+      if (t === '×') { i++; const g = unary(); f = env => a(env) * g(env); }
+      else if (t === '÷') { i++; const g = unary(); f = env => { const d = g(env); if (d === 0) throw 0; return a(env) / d; }; }
+      else if (starts(t)) { const g = power(); f = env => a(env) * g(env); }
+      else break;
+    }
+    return f;
+  }
+  function unary() {
+    if (peek() === '−') { i++; const g = unary(); return env => -g(env); }
+    if (peek() === '+') { i++; return unary(); }
+    return power();
+  }
+  function power() {
+    const b = postfix();
+    if (peek() === '^') { i++; const x = unary(); return env => Math.pow(b(env), x(env)); }
+    return b;
+  }
+  function postfix() {
+    let f = primary();
+    while (peek() === '!' || peek() === '%') {
+      const a = f;
+      f = L[i++] === '%' ? env => a(env) / 100 : env => fact(a(env));
+    }
+    return f;
+  }
+  function primary() {
+    const t = L[i];
+    if (t === undefined) throw 0;
+    if (typeof t === 'object') { i++; const n = t.n; return () => n; }
+    if (t === 'π') { i++; return () => Math.PI; }
+    if (t === 'e') { i++; return () => Math.E; }
+    if (t === 'x') { i++; return env => { if (env.x === undefined) throw 0; return env.x; }; }
+    if (t === '(') { i++; const g = expr(); close(); return g; }
+    if (FN[t]) { i++; const g = expr(); close(); const fn = FN[t]; return env => fn(g(env), env.deg); }
+    throw 0;
+  }
+  const root = expr();
+  if (i < L.length) throw 0;
+  return root;
+}
+function evaluate(tokens, deg, x) {
+  const v = compile(tokens)({ deg, x });
+  if (!isFinite(v)) throw 0;
+  return parseFloat(v.toPrecision(12));
+}
+
+// Typed text like "2x^2 - sin(x)" -> tokens
+function parseText(str) {
+  const s = String(str).toLowerCase().replace(/\*\*/g, '^');
+  const out = []; let i = 0;
+  const words = { sin: 'sin(', cos: 'cos(', tan: 'tan(', asin: 'sin⁻¹(', acos: 'cos⁻¹(', atan: 'tan⁻¹(', sqrt: '√(', cbrt: '∛(', log: 'log(', ln: 'ln(', abs: 'abs(' };
+  const sym = { '+': '+', '-': '−', '−': '−', '*': '×', '×': '×', '/': '÷', '÷': '÷', '^': '^', '(': '(', ')': ')', '!': '!', '%': '%', 'π': 'π' };
+  while (i < s.length) {
+    const c = s[i];
+    if (c === ' ' || c === ',') { i++; continue; }
+    if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; out.push(s.slice(i, j)); i = j; continue; }
+    if (c === '√') { out.push('√('); i++; if (s[i] === '(') i++; continue; }
+    if (sym[c]) { out.push(sym[c]); i++; continue; }
+    if (/[a-z]/.test(c)) {
+      let j = i; while (j < s.length && /[a-z]/.test(s[j])) j++;
+      let w = s.slice(i, j); i = j;
+      while (w.length) {
+        const f = Object.keys(words).sort((a, b) => b.length - a.length).find(k => w.startsWith(k));
+        if (f) { out.push(words[f]); w = w.slice(f.length); if (!w.length) { while (s[i] === ' ') i++; if (s[i] === '(') i++; } continue; }
+        if (w.startsWith('pi')) { out.push('π'); w = w.slice(2); continue; }
+        if (w[0] === 'x' || w[0] === 'e') { out.push(w[0]); w = w.slice(1); continue; }
+        throw 0;
+      }
+      continue;
+    }
+    throw 0;
+  }
+  return out;
+}
+
+// ---------- Show Steps: parse into a tree, then reduce one operation at a time ----------
+function parseAST(tokens) {
+  const L = []; let buf = '';
+  const flush = () => { if (buf) { const n = Number(buf); if (isNaN(n)) throw 0; L.push({ n }); buf = ''; } };
+  for (const t of tokens) { if (isNum(t)) buf += t; else { flush(); L.push(t); } }
+  flush();
+  if (!L.length) throw 0;
+  let i = 0;
+  const peek = () => L[i];
+  const starts = t => t !== undefined && (typeof t === 'object' || t === '(' || t === 'π' || t === 'e' || FN[t]);
+  const close = () => { if (peek() === ')') i++; else if (i < L.length) throw 0; };
+  function expr() { let n = term(); while (peek() === '+' || peek() === '−') { const op = L[i++]; n = { t: 'b', op, a: n, b: term() }; } return n; }
+  function term() {
+    let n = unary();
+    for (;;) {
+      const t = peek();
+      if (t === '×' || t === '÷') { i++; n = { t: 'b', op: t, a: n, b: unary() }; }
+      else if (starts(t)) n = { t: 'b', op: '×', a: n, b: power() };
+      else break;
+    }
+    return n;
+  }
+  function unary() { if (peek() === '−') { i++; return { t: 'u', a: unary() }; } if (peek() === '+') { i++; return unary(); } return power(); }
+  function power() { const b = postfix(); if (peek() === '^') { i++; return { t: 'b', op: '^', a: b, b: unary() }; } return b; }
+  function postfix() { let n = primary(); while (peek() === '!' || peek() === '%') n = { t: 'p', op: L[i++], a: n }; return n; }
+  function primary() {
+    const t = L[i];
+    if (t === undefined) throw 0;
+    if (typeof t === 'object') { i++; return { t: 'n', v: t.n }; }
+    if (t === 'π' || t === 'e') { i++; return { t: 'c', k: t }; }
+    if (t === '(') { i++; const a = expr(); close(); return { t: 'g', a }; }
+    if (FN[t]) { i++; const a = expr(); close(); return { t: 'f', f: t, a }; }
+    throw 0;
+  }
+  const root = expr();
+  if (i < L.length) throw 0;
+  return root;
+}
+function fsNum(v) {
+  const r = parseFloat(v.toPrecision(10));
+  const s = (Math.abs(r) >= 1e15 || (Math.abs(r) < 1e-9 && r !== 0)) ? Math.abs(r).toExponential(5).replace('e+', 'e') : Math.abs(r).toLocaleString('en-US', { maximumFractionDigits: 8 });
+  return (r < 0 ? '−' : '') + s;
+}
+const PREC = { '+': 1, '−': 1, '×': 2, '÷': 2, '^': 4 };
+function showAST(n, pp = 0, right = false) {
+  switch (n.t) {
+    case 'n': { const s = fsNum(n.v); return n.v < 0 && (right || pp >= 3) ? '(' + s + ')' : s; }
+    case 'c': return n.k;
+    case 'g': return n.a.t === 'n' ? showAST(n.a, pp, right) : '(' + showAST(n.a) + ')';
+    case 'f': return n.f + showAST(n.a) + ')';
+    case 'u': return '−' + showAST(n.a, 3);
+    case 'p': return showAST(n.a, 5) + n.op;
+    case 'b': {
+      const p = PREC[n.op];
+      const s = n.op === '^' ? showAST(n.a, p, false) + '^' + showAST(n.b, p, true) : showAST(n.a, p, false) + ' ' + n.op + ' ' + showAST(n.b, p, true);
+      const need = p < pp || (p === pp && (n.op === '^' ? !right : right));
+      return need ? '(' + s + ')' : s;
+    }
+  }
+}
+const OPNAME = { '+': 'Add', '−': 'Subtract', '×': 'Multiply', '÷': 'Divide', '^': 'Power' };
+function reduceAST(n, deg, inG) {
+  const fin = v => { if (!isFinite(v)) throw 0; return { t: 'n', v: parseFloat(v.toPrecision(12)) }; };
+  const sub = (key, extraG) => { const r = reduceAST(n[key], deg, inG || extraG); return { node: Object.assign({}, n, { [key]: r.node }), step: r.step }; };
+  const tag = s => inG ? Object.assign(s, { label: 'Brackets first · ' + s.label }) : s;
+  switch (n.t) {
+    case 'c': { const v = n.k === 'π' ? Math.PI : Math.E; return { node: { t: 'n', v }, step: tag({ label: 'Constant', calc: `${n.k} ≈ ${fsNum(v)}` }) }; }
+    case 'g': if (n.a.t === 'n') return { node: n.a, step: null }; return sub('a', true);
+    case 'u': if (n.a.t === 'n') return { node: { t: 'n', v: -n.a.v }, step: null }; return sub('a');
+    case 'p': {
+      if (n.a.t !== 'n') return sub('a');
+      const a = n.a.v;
+      if (n.op === '%') return { node: fin(a / 100), step: tag({ label: 'Percent', calc: `${fsNum(a)}% = ${fsNum(a)} ÷ 100 = ${fsNum(a / 100)}` }) };
+      if (a < 0 || !Number.isInteger(a) || a > 170) throw 0;
+      let r = 1; for (let k = 2; k <= a; k++) r *= k;
+      const shown = a <= 6 && a >= 2 ? ` = ${Array.from({ length: a }, (_, k) => a - k).join(' × ')}` : '';
+      return { node: fin(r), step: tag({ label: 'Factorial', calc: `${a}!${shown} = ${fsNum(r)}` }) };
+    }
+    case 'f': {
+      if (n.a.t !== 'n') return sub('a', true);
+      const v = FN[n.f](n.a.v, deg);
+      const unit = /sin\(|cos\(|tan\(/.test(n.f) && !n.f.includes('⁻¹') ? (deg ? '°' : ' rad') : '';
+      return { node: fin(v), step: tag({ label: 'Function', calc: `${n.f}${fsNum(n.a.v)}${unit}) = ${fsNum(v)}` }) };
+    }
+    case 'b': {
+      if (n.a.t !== 'n') return sub('a');
+      if (n.b.t !== 'n') return sub('b');
+      const a = n.a.v, b = n.b.v;
+      let v;
+      if (n.op === '+') v = a + b; else if (n.op === '−') v = a - b; else if (n.op === '×') v = a * b;
+      else if (n.op === '÷') { if (b === 0) throw 0; v = a / b; } else v = Math.pow(a, b);
+      const sa = a < 0 && n.op === '^' ? `(${fsNum(a)})` : fsNum(a), sb = b < 0 ? `(${fsNum(b)})` : fsNum(b);
+      return { node: fin(v), step: tag({ label: OPNAME[n.op], calc: n.op === '^' ? `${sa}^${sb} = ${fsNum(v)}` : `${sa} ${n.op} ${sb} = ${fsNum(v)}` }) };
+    }
+  }
+  return { node: n, step: null };
+}
+function stepsOf(tokens, deg) {
+  let root = parseAST(tokens);
+  const out = [{ expr: showAST(root) }];
+  for (let k = 0; k < 80 && root.t !== 'n'; k++) {
+    const r = reduceAST(root, deg, false);
+    root = r.node;
+    if (r.step) out.push(Object.assign(r.step, { expr: showAST(root) }));
+  }
+  if (root.t !== 'n') throw 0;
+  return { steps: out, value: root.v };
+}
+
+// ---------- Fractions (exact whole-number maths, no rounding) ----------
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const sN = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US');
+const fracTxt = (n, d) => d === 1 ? sN(n) : sN(n) + '/' + d.toLocaleString('en-US');
+const mixedTxt = (n, d) => {
+  if (d === 1 || Math.abs(n) < d) return null;
+  const w = Math.floor(Math.abs(n) / d), r = Math.abs(n) % d;
+  return (n < 0 ? '−' : '') + w.toLocaleString('en-US') + (r ? ' ' + r + '/' + d.toLocaleString('en-US') : '');
+};
+// a/b op c/d -> { n, d, work } in simplest form. Throws a message string on bad input.
+function fracOp(a, b, op, c, d) {
+  if (b === 0 || d === 0) throw "The bottom number can't be 0";
+  if (b < 0) { a = -a; b = -b; }
+  if (d < 0) { c = -c; d = -d; }
+  const P = x => x < 0 ? '(' + sN(x) + ')' : sN(x);
+  const raw = (x, y) => sN(x) + '/' + sN(y), rawP = (x, y) => x < 0 ? '(' + raw(x, y) + ')' : raw(x, y);
+  let n, den, work;
+  if (op === '+' || op === '−') {
+    const L = b / gcd(b, d) * d, ka = L / b, kc = L / d;
+    n = op === '+' ? a * ka + c * kc : a * ka - c * kc; den = L;
+    work = b === d ? `Same bottom number, so just ${op === '+' ? 'add' : 'take away'} the tops: ${sN(a)} ${op} ${P(c)} = ${sN(n)}, over ${b}`
+      : `Make the bottoms match (${L.toLocaleString('en-US')}): ${raw(a * ka, L)} ${op} ${rawP(c * kc, L)} = ${raw(n, L)}`;
+  } else if (op === '×') {
+    n = a * c; den = b * d;
+    work = `Times the tops and times the bottoms: (${sN(a)} × ${P(c)}) / (${sN(b)} × ${sN(d)}) = ${raw(n, den)}`;
+  } else {
+    if (c === 0) throw "You can't divide by zero";
+    const fc = c < 0 ? -d : d, fd = Math.abs(c);
+    n = a * fc; den = b * fd;
+    work = `Flip the second fraction, then times: ${raw(a, b)} × ${rawP(fc, fd)} = ${raw(n, den)}`;
+  }
+  const g = gcd(n, den) || 1, sn = n / g, sd = den / g;
+  if (sn === 0) work += ' → the answer is 0';
+  else if (g > 1) work += ` → divide top and bottom by ${g.toLocaleString('en-US')} → ${fracTxt(sn, sd)}`;
+  else work += ' (already as simple as it gets ✓)';
+  return { n: sn === 0 ? 0 : sn, d: sn === 0 ? 1 : sd, work };
+}
+// best fractions for a number: convergents of its continued fraction
+function convergents(v, maxD) {
+  const sg = v < 0 ? -1 : 1, out = []; let x = Math.abs(v), h0 = 1, h1 = 0, k0 = 0, k1 = 1;
+  for (let i = 0; i < 40; i++) {
+    const a = Math.floor(x), h = a * h0 + h1, k = a * k0 + k1;
+    if (k > maxD) break;
+    out.push([sg * h, k]); h1 = h0; h0 = h; k1 = k0; k0 = k;
+    const f = x - a; if (f < 1e-13) break; x = 1 / f;
+  }
+  return out;
+}
+// "0.375" -> { n:3, d:8, exact:true }; expressions like pi go via convergents
+function decToFrac(str, v) {
+  if (!isFinite(v) || Math.abs(v) > 1e9) throw 'Try a smaller number';
+  const s = String(str).trim().replace(/[−–]/g, '-'), m = /^(-?)(\d*)\.?(\d*)$/.exec(s);
+  const close = (n, d) => { const c = convergents(n / d, 16).find(([p, q]) => Math.abs(p / q - n / d) <= 0.0005 * Math.max(1, Math.abs(n / d))); return c && c[1] !== d ? c : null; };
+  if (m && (m[2] || m[3]) && (m[2] + m[3]).length <= 15) {
+    const k = m[3].length, den0 = Math.pow(10, k), n0 = Number(m[2] + m[3] || '0') * (m[1] ? -1 : 1);
+    const g = gcd(n0, den0) || 1, n = n0 / g, d = den0 / g;
+    const work = k ? `${s.replace('-', '−')} has ${k} decimal place${k > 1 ? 's' : ''}, so it is ${sN(n0)}/${den0.toLocaleString('en-US')}` + (g > 1 ? ` → divide top and bottom by ${g.toLocaleString('en-US')} → ${fracTxt(n, d)}` : '') : '';
+    return { n: n === 0 ? 0 : n, d: n === 0 ? 1 : d, exact: true, work, near: d > 100 ? close(n, d) : null };
+  }
+  const cs = convergents(v, 10000), ex = cs.find(([p, q]) => Math.abs(p / q - v) <= 1e-10 * Math.max(1, Math.abs(v)));
+  if (ex) return { n: ex[0], d: ex[1], exact: true, work: '', near: ex[1] > 100 ? close(ex[0], ex[1]) : null };
+  const best = cs[cs.length - 1];
+  return { n: best[0], d: best[1], exact: false, work: `This number never ends as a fraction, so here is the closest one with a bottom up to 10,000 (off by ${Math.abs(best[0] / best[1] - v).toExponential(1)})`, near: null };
+}
+
+// ---------- Number bases (exact whole numbers using BigInt) ----------
+const BASES = { 10: 'decimal', 16: 'hex', 8: 'octal', 2: 'binary' };
+const BASE_OK = { 10: 'Decimal uses 0 to 9', 16: 'Hex uses 0 to 9 and A to F', 8: 'Octal uses 0 to 7', 2: 'Binary only uses 0 and 1' };
+// "ff" in base 16 -> 255n. Throws a message string on bad input.
+function parseBase(str, base) {
+  let s = String(str).trim().replace(/[\s_,]/g, '').replace(/^[−–]/, '-').toLowerCase();
+  const neg = s[0] === '-'; if (neg) s = s.slice(1);
+  const pre = { 16: '0x', 2: '0b', 8: '0o' }[base];
+  if (pre && s.startsWith(pre)) s = s.slice(2);
+  if (!s) throw 'Type a number';
+  if (s.includes('.')) throw 'Whole numbers only here (no decimal point)';
+  if (s.length > 64) throw 'That number is too long';
+  const digits = '0123456789abcdef'.slice(0, base), B = BigInt(base);
+  let v = 0n;
+  for (const ch of s) {
+    const k = digits.indexOf(ch);
+    if (k < 0) throw `"${ch.toUpperCase()}" can't be in ${BASES[base]}. ${BASE_OK[base]}`;
+    v = v * B + BigInt(k);
+  }
+  return neg ? -v : v;
+}
+const toBase = (v, base) => (v < 0n ? '-' : '') + (v < 0n ? -v : v).toString(base).toUpperCase();
+// group digits from the right: ("11010", 4, " ") -> "1 1010"
+function groupDigits(s, n, sep) {
+  const neg = s[0] === '-', d = neg ? s.slice(1) : s; let out = '';
+  for (let i = d.length; i > 0; i -= n) out = d.slice(Math.max(0, i - n), i) + (out ? sep + out : '');
+  return (neg ? '−' : '') + out;
+}
+//EVAL_END
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('quanta-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('quanta-' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  let dp = store.get('dp', 'auto');
+  const fmt = n => {
+    if (Math.abs(n) >= 1e15 || (Math.abs(n) < 1e-9 && n !== 0)) return n.toExponential(6).replace('e+', 'e');
+    return n.toLocaleString('en-US', { maximumFractionDigits: dp === 'auto' ? 10 : +dp });
+  };
+
+  // ================= feedback: sound, vibration, toast =================
+  let sound = store.get('snd', true), vibe = store.get('vibe', true), actx = null;
+  function beep(f, d = .045, type = 'sine') {
+    if (!sound) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(.06, actx.currentTime); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d);
+      o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+    } catch (e) {}
+  }
+  const buzz = ms => { if (vibe) try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+  const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), msg.startsWith('🏆') ? 2000 : 1500); };
+  const copy = async txt => { try { await navigator.clipboard.writeText(txt); toast('Copied ' + txt + ' ✓'); } catch (e) { toast("Couldn't copy here"); } };
+  const press = btn => { if (!btn) return; btn.classList.add('press'); setTimeout(() => btn.classList.remove('press'), 110); };
+  const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+
+  // ================= trophies =================
+  const ACH = [
+    ['first_calc', '🧮', 'First Sum', 'Do your first calculation'],
+    ['calc_100', '💯', 'Number Cruncher', 'Do 100 calculations'],
+    ['sci', '🔬', 'Scientist', 'Use sin, √, log or another science key'],
+    ['steps', '🪜', 'Show Your Working', 'Open STEPS to see how an answer works'],
+    ['graph', '📈', 'Graph Artist', 'Draw your own line on the graph'],
+    ['convert', '💱', 'Globetrotter', 'Convert some money'],
+    ['tools', '🧰', 'Toolbox Master', 'Try 7 different tools'],
+    ['theme', '🎨', 'Stylish', 'Change the colour theme'],
+    ['quiz1', '⚡', 'Warm Up', 'Finish a Math Blitz game'],
+    ['streak10', '🔥', 'On Fire', 'Get 10 right in a row'],
+    ['streak25', '☄️', 'Unstoppable', 'Get 25 right in a row'],
+    ['blitz30', '🏎️', 'Speed Demon', '30 correct in one Blitz game'],
+    ['surv20', '❤️', 'Survivor', '20 correct in one Survival game'],
+    ['hard', '🧠', 'Big Brain', 'Score 200+ on Hard'],
+    ['lvl5', '🎓', 'Math Wizard', 'Reach level 5'],
+    ['lvl10', '👑', 'Legend', 'Reach level 10'],
+  ];
+  let got = store.get('ach', {}), stats = store.get('progress', { calcs: 0, tools: [] });
+  const saveStats = () => store.set('progress', stats);
+  const achQ = []; let achBusy = false;
+  function award(id) {
+    if (got[id]) return;
+    const a = ACH.find(x => x[0] === id); if (!a) return;
+    got[id] = Date.now(); store.set('ach', got); drawTrophyBtn();
+    achQ.push(a); if (!achBusy) nextAch();
+  }
+  function nextAch() {
+    const a = achQ.shift(); if (!a) { achBusy = false; return; }
+    achBusy = true;
+    toast(`🏆 Trophy unlocked: ${a[1]} ${a[2]}`);
+    [784, 988, 1175, 1568].forEach((f, i) => setTimeout(() => beep(f, .1, 'triangle'), i * 80)); buzz([30, 30, 60]);
+    setTimeout(nextAch, 2100);
+  }
+  function drawTrophyBtn() {
+    const n = Object.keys(got).length;
+    const el = document.getElementById('trNum'); if (el) el.textContent = `${n}/${ACH.length}`;
+  }
+  function drawTrophies() {
+    const g = $('trGrid'); g.innerHTML = '';
+    $('trCount').textContent = `${Object.keys(got).length} of ${ACH.length} unlocked`;
+    ACH.forEach(([id, e, n, d]) => {
+      const c = document.createElement('div'); c.className = 'tro' + (got[id] ? ' got' : '');
+      c.innerHTML = `<div class="te">${got[id] ? e : '🔒'}</div><b></b><span></span>`;
+      c.querySelector('b').textContent = n; c.querySelector('span').textContent = d;
+      g.appendChild(c);
+    });
+  }
+
+  // ================= navigation =================
+  let view = store.get('view', 'calc'); if (view === 'split') view = 'tools';
+  function go(v) {
+    const b0 = view;
+    view = v; store.set('view', v);
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    document.querySelectorAll('.nb').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    if (v === 'graph') requestAnimationFrame(drawGraph);
+    if (v !== 'quiz' && Q.running) endQuiz(true);
+    if (v === 'tools') { if (b0 === v) openTool('hub'); }
+  }
+  $('nav').addEventListener('click', e => { const b = e.target.closest('.nb'); if (b) { go(b.dataset.v); beep(700); buzz(6); } });
+
+  // ================= sheets =================
+  const openSheet = id => $(id).classList.add('open');
+  document.querySelectorAll('.sheetBg').forEach(bg => bg.addEventListener('click', e => {
+    if (e.target === bg || e.target.hasAttribute('data-close')) bg.classList.remove('open');
+  }));
+
+  // ================= themes =================
+  const THEMES = [
+    { n: 'Neon', a1: '#22e4ff', a2: '#ff3ea5', a3: '#a83bff', fn: '#9dff4a' },
+    { n: 'Toxic', a1: '#9dff4a', a2: '#00d9a3', a3: '#1f8fff', fn: '#ffe14a' },
+    { n: 'Sunset', a1: '#ffb347', a2: '#ff5e3a', a3: '#ff2d6f', fn: '#ffe14a' },
+    { n: 'Galaxy', a1: '#c08bff', a2: '#ff4fd8', a3: '#6a3bff', fn: '#7df9ff' },
+    { n: 'Ocean', a1: '#3dd9ff', a2: '#3d7bff', a3: '#00c2a8', fn: '#b4ff6b' },
+    { n: 'Ruby', a1: '#ff4d6d', a2: '#ff9e3d', a3: '#c9184a', fn: '#ffd6a5' },
+  ];
+  let theme = store.get('theme', 0);
+  function applyTheme() {
+    const t = THEMES[theme] || THEMES[0], s = document.documentElement.style;
+    ['a1', 'a2', 'a3', 'fn'].forEach(k => s.setProperty('--' + k, t[k]));
+    document.querySelectorAll('.th').forEach((d, i) => d.classList.toggle('on', i === theme));
+    if (view === 'graph') drawGraph();
+  }
+  THEMES.forEach((t, i) => {
+    const b = document.createElement('button'); b.className = 'th';
+    b.innerHTML = `<i style="background:linear-gradient(135deg,${t.a1},${t.a2},${t.a3})"></i>${t.n}`;
+    b.onclick = () => { theme = i; store.set('theme', i); applyTheme(); beep(840); award('theme'); };
+    $('themes').appendChild(b);
+  });
+  $('optSound').checked = sound; $('optVibe').checked = vibe;
+  $('optSound').onchange = e => { sound = e.target.checked; store.set('snd', sound); beep(700); };
+  $('optVibe').onchange = e => { vibe = e.target.checked; store.set('vibe', vibe); buzz(20); };
+  $('setBtn').onclick = () => openSheet('setSheet');
+
+  // ================= CALCULATOR =================
+  const mainEl = $('main'), prevEl = $('prevLine'), prevw = $('preview'), screen = $('screen'), calcView = $('v-calc');
+  let tokens = [], fresh = false, shownResult = null, deg = store.get('deg', true), second = false;
+  let history = store.get('h', []), ans = store.get('ans', 0), sci = store.get('sci', false);
+  let mem = store.get('mem', 0); if (typeof mem !== 'number' || !isFinite(mem)) mem = 0;
+
+  const fmtRun = s => {
+    if (s.includes('e')) return s;
+    const [a, b] = s.split('.');
+    return (a === '' ? '0' : Number(a).toLocaleString('en-US')) + (b !== undefined ? '.' + b : '');
+  };
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  function toText(tk, html) {
+    let out = '', run = '';
+    const flush = () => { if (run) { out += fmtRun(run); run = ''; } };
+    tk.forEach((t, idx) => {
+      if (isNum(t)) { run += t; return; }
+      flush();
+      const unaryMinus = t === '−' && (idx === 0 || isOp(tk[idx - 1]) || tk[idx - 1] === '(' || isFn(tk[idx - 1]));
+      if (isOp(t) && !unaryMinus && t !== '^') out += html ? ` <span class="o">${t}</span> ` : ` ${t} `;
+      else if (t === '^') out += html ? '<span class="o">^</span>' : '^';
+      else out += esc(t);
+    });
+    flush();
+    return out;
+  }
+  const last = () => tokens[tokens.length - 1];
+  const openCount = () => tokens.reduce((c, t) => c + (t === '(' || isFn(t) ? 1 : t === ')' ? -1 : 0), 0);
+  const runStr = () => { let s = ''; for (let j = tokens.length - 1; j >= 0 && isNum(tokens[j]); j--) s = tokens[j] + s; return s; };
+  const resultTokens = v => v < 0 ? ['(', '−', String(-v), ')'] : [String(v)];
+  const tryEval = () => { try { return evaluate(tokens, deg); } catch (e) { return null; } };
+  const fit = len => mainEl.style.fontSize = len > 18 ? '24px' : len > 13 ? '30px' : len > 9 ? '36px' : '42px';
+
+  function render() {
+    if (shownResult !== null) {
+      const t = fmt(shownResult); mainEl.textContent = t; fit(t.length); prevw.textContent = '';
+    } else {
+      const ghosts = Math.max(0, openCount());
+      mainEl.innerHTML = tokens.length ? toText(tokens, true) + (ghosts ? `<span class="ghost">${')'.repeat(ghosts)}</span>` : '') : '0';
+      fit(toText(tokens, false).length + ghosts);
+      const v = tokens.some(t => !isNum(t)) ? tryEval() : null;
+      prevw.classList.remove('bad');
+      prevw.textContent = v !== null ? '= ' + fmt(v) : '';
+      mainEl.scrollLeft = mainEl.scrollWidth;
+    }
+    $('degBtn').textContent = deg ? 'DEG' : 'RAD';
+    $('degBtn').classList.toggle('on', sci);
+    $('degBtn').style.display = sci ? '' : 'none';
+    $('sciBtn').classList.toggle('on', sci);
+    calcView.classList.toggle('sci-on', sci);
+    const mt = $('memTag');
+    mt.style.display = mem ? '' : 'none'; mt.textContent = 'M ' + fmt(mem);
+    mt.setAttribute('aria-label', 'memory holds ' + fmt(mem));
+    $('memRow').classList.toggle('has', !!mem);
+  }
+  const SECOND = {
+    sin: ['sin', 'sin⁻¹'], cos: ['cos', 'cos⁻¹'], tan: ['tan', 'tan⁻¹'], sqrt: ['√', '∛'],
+    sq: ['x²', '1/x'], ln: ['ln', 'eˣ'], log: ['log', '10ˣ'], pi: ['π', 'τ'],
+  };
+  function drawSecond() {
+    $('k2nd').classList.toggle('on', second);
+    document.querySelectorAll('[data-s]').forEach(b => b.textContent = SECOND[b.dataset.s][second ? 1 : 0]);
+  }
+
+  function startFresh(keep) { if (!fresh) return; fresh = false; shownResult = null; if (!keep) tokens = []; }
+  function pushValueStart(arr) {          // things that start a new value (π, Ans, 10^…)
+    startFresh(false);
+    if (isNum(last())) tokens.push('×');
+    tokens.push(...arr);
+  }
+  function insert(k) {
+    if (/^[0-9.]$/.test(k)) {
+      startFresh(false);
+      const r = runStr();
+      if (k === '.') { if (r.includes('.') || r.includes('e')) return; if (!r) { tokens.push('0', '.'); return render(); } }
+      else if (r.replace('.', '').length >= 15 || r.includes('e')) return;
+      if (r === '0' && k !== '.') tokens[tokens.length - 1] = k; else tokens.push(k);
+    } else if (isOp(k)) {
+      startFresh(true);
+      const l = last();
+      if (!tokens.length) { if (k === '−') tokens.push(k); else { tokens.push(...resultTokens(ans), k); } }
+      else if (isOp(l)) {
+        if (k === '−' && ['×', '÷', '^'].includes(l)) tokens.push(k);
+        else {
+          while (isOp(last())) tokens.pop();
+          const l2 = last();
+          if (tokens.length && l2 !== '(' && !isFn(l2)) tokens.push(k); else if (k === '−') tokens.push(k);
+        }
+      }
+      else if (l === '(' || isFn(l)) { if (k === '−') tokens.push(k); else return; }
+      else tokens.push(k);
+    } else if (k === ')') {
+      startFresh(true);
+      if (openCount() > 0 && endsValue(last())) tokens.push(k); else return;
+    } else if (k === '!' || k === '%') {
+      startFresh(true);
+      if (endsValue(last())) tokens.push(k); else return;
+    } else if (k === 'e' || k === 'π') {
+      pushValueStart([k]);
+    } else { startFresh(false); tokens.push(k); }   // ( and functions
+    render();
+  }
+  function sciKey(s) {
+    const alt = second;
+    if (second) { second = false; drawSecond(); }
+    const fnMap = { sin: ['sin(', 'sin⁻¹('], cos: ['cos(', 'cos⁻¹('], tan: ['tan(', 'tan⁻¹('], sqrt: ['√(', '∛('], ln: ['ln(', null], log: ['log(', null] };
+    if (s === 'sq') {
+      startFresh(true);
+      if (!endsValue(last())) return;
+      tokens.push(...(alt ? ['^', '(', '−', '1', ')'] : ['^', '2']));
+    } else if (s === 'pi') { pushValueStart(alt ? ['2', '×', 'π'] : ['π']); return; }
+    else if (s === 'ln' && alt) { pushValueStart(['e', '^']); return render(); }
+    else if (s === 'log' && alt) { pushValueStart(['1', '0', '^']); return render(); }
+    else { startFresh(false); tokens.push(fnMap[s][alt ? 1 : 0]); }
+    render();
+  }
+  function action(a) {
+    if (a === 'clear') { tokens = []; fresh = false; shownResult = null; prevEl.textContent = ''; }
+    else if (a === 'back') { if (fresh) { tokens = []; fresh = false; shownResult = null; } else tokens.pop(); }
+    else if (a === 'eq') return equals();
+    else if (a === 'deg') { deg = !deg; store.set('deg', deg); }
+    else if (a === '2nd') { second = !second; drawSecond(); return; }
+    else if (a === 'ans') { pushValueStart(resultTokens(ans)); }
+    else if (a === 'mc') { if (mem) toast('Memory cleared 🧹'); mem = 0; store.set('mem', mem); }
+    else if (a === 'mr') { if (!mem) { toast('Memory is empty. Tap M+ to save a number'); return; } pushValueStart(resultTokens(mem)); }
+    else if (a === 'mplus' || a === 'mminus') {
+      const v = shownResult !== null ? shownResult : tryEval();
+      if (v === null) { toast('Finish the sum first, then tap ' + (a === 'mplus' ? 'M+' : 'M−')); return; }
+      const nv = parseFloat((mem + (a === 'mplus' ? v : -v)).toPrecision(12));
+      if (!isFinite(nv)) { toast('Too big for memory'); return; }
+      mem = Math.abs(nv) < 1e-300 ? 0 : nv; store.set('mem', mem);
+      toast(`${a === 'mplus' ? '➕' : '➖'} ${fmt(v)} · memory is now ${fmt(mem)}`);
+    }
+    else if (a === 'neg') {
+      startFresh(true);
+      let s = tokens.length; while (s > 0 && isNum(tokens[s - 1])) s--;
+      if (s === tokens.length) {
+        const l = last();
+        if (!tokens.length || isOp(l) || l === '(' || isFn(l)) { if (l === '−') tokens.pop(); else tokens.push('−'); }
+      } else {
+        const before = tokens[s - 1], b2 = tokens[s - 2];
+        const unary = before === '−' && (s - 1 === 0 || isOp(b2) || b2 === '(' || isFn(b2));
+        if (unary) tokens.splice(s - 1, 1);
+        else if (before === '+') tokens[s - 1] = '−';
+        else if (before === '−') tokens[s - 1] = '+';
+        else tokens.splice(s, 0, '−');
+      }
+    }
+    render();
+  }
+  function equals() {
+    if (!tokens.length || fresh) return;
+    let v;
+    try { v = evaluate(tokens, deg); } catch (e) {
+      shake(screen); prevw.classList.add('bad'); prevw.textContent = "Hmm, that doesn't work"; beep(160, .14, 'square'); buzz([30, 40, 30]); return;
+    }
+    const line = toText(tokens, false) + ')'.repeat(Math.max(0, openCount()));
+    prevEl.textContent = '\u200E' + line + ' =\u200E';
+    lastExpr = tokens.slice();
+    stats.calcs++; saveStats(); award('first_calc'); if (stats.calcs >= 100) award('calc_100');
+    if (tokens.some(isFn) || tokens.includes('!')) award('sci');
+    history.unshift({ e: line, v }); history = history.slice(0, 80); store.set('h', history);
+    ans = v; store.set('ans', v);
+    tokens = resultTokens(v); fresh = true; shownResult = v;
+    render();
+    mainEl.classList.remove('pop'); void mainEl.offsetWidth; mainEl.classList.add('pop');
+  }
+  function handleKey(btn) {
+    const d = btn.dataset;
+    if (d.k !== undefined) { insert(d.k); beep(/^[0-9.]$/.test(d.k) ? 620 : 760); }
+    else if (d.s) { sciKey(d.s); beep(760); }
+    else if (d.a) { action(d.a); beep(d.a === 'eq' ? 980 : 520, d.a === 'eq' ? .09 : .045); }
+    buzz(8);
+  }
+  calcView.addEventListener('click', e => { const b = e.target.closest('button.k, #degBtn'); if (b) handleKey(b); });
+  let sw0 = null;
+  screen.style.touchAction = 'pan-y';
+  screen.addEventListener('pointerdown', e => { if (e.target.closest('.pill')) return; sw0 = { x: e.clientX, y: e.clientY }; });
+  screen.addEventListener('pointerup', e => {
+    if (!sw0) return;
+    const dx = e.clientX - sw0.x, dy = e.clientY - sw0.y; sw0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dy) < 50) {
+      action('back'); beep(500); buzz(8);
+      mainEl.animate && mainEl.animate([{ transform: `translateX(${dx > 0 ? 10 : -10}px)` }, { transform: 'none' }], { duration: 150 });
+    }
+  });
+  $('sciBtn').onclick = () => { sci = !sci; store.set('sci', sci); render(); beep(700); };
+  let lastExpr = null;
+  function showSteps() {
+    const src = shownResult !== null ? lastExpr : tokens;
+    const list = $('stepList'); list.innerHTML = '';
+    let res = null;
+    if (src && src.some(t => !isNum(t))) { try { res = stepsOf(src, deg); } catch (e) { res = null; } }
+    const add = (cls, no, lb, cl, ex) => {
+      const d = document.createElement('div'); d.className = 'stp ' + cls;
+      d.innerHTML = `<div class="no"></div><div style="min-width:0"><div class="lb"></div><div class="cl"></div><div class="ex"></div></div>`;
+      d.querySelector('.no').textContent = no; d.querySelector('.lb').textContent = lb; d.querySelector('.cl').textContent = cl; d.querySelector('.ex').textContent = ex || '';
+      list.appendChild(d);
+    };
+    if (!res) {
+      add('start', '?', 'Nothing to explain yet', 'Type a sum like 2 + 3 × 4', 'then tap STEPS to see how it works');
+    } else {
+      const st = res.steps;
+      add('start', '▶', 'The question', st[0].expr);
+      st.slice(1).forEach((x, i) => add('', i + 1, x.label, x.calc, i < st.length - 2 ? 'Now it is:  ' + x.expr : ''));
+      if (st.length === 1) add('', 1, 'Work it out', st[0].expr + ' = ' + fmt(res.value));
+      add('final', '✓', 'Answer', '= ' + fmt(res.value));
+      award('steps');
+    }
+    openSheet('stepsSheet'); beep(760);
+  }
+  $('stepsBtn').onclick = showSteps;
+  $('copyBtn').onclick = () => { const v = shownResult !== null ? shownResult : tryEval(); v === null ? toast('Nothing to copy yet') : copy(String(v)); };
+
+  // ================= history =================
+  function drawHist() {
+    const list = $('histList');
+    if (!history.length) { list.innerHTML = '<div class="empty">No calculations yet!</div>'; return; }
+    list.innerHTML = '';
+    history.forEach(h => {
+      const d = document.createElement('div'); d.className = 'hrow';
+      d.innerHTML = '<div class="e"></div><div class="v"></div>';
+      d.querySelector('.e').textContent = h.e + ' =';
+      d.querySelector('.v').textContent = fmt(h.v);
+      d.onclick = () => {
+        go('calc'); tokens = resultTokens(h.v); fresh = true; shownResult = h.v; prevEl.textContent = '\u200E' + h.e + ' =\u200E';
+        render(); $('histSheet').classList.remove('open');
+      };
+      list.appendChild(d);
+    });
+  }
+  $('histBtn').onclick = () => { drawHist(); openSheet('histSheet'); };
+  $('clearHist').onclick = () => { history = []; store.set('h', history); drawHist(); };
+
+  // ================= keyboard =================
+  const keyMap = { '+': '+', '-': '−', '*': '×', 'x': '×', '/': '÷', '^': '^', '(': '(', ')': ')', '!': '!', '%': '%', 'p': 'π', 'e': 'e' };
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (view === 'quiz' && Q.running) {
+      if (/^[0-9]$/.test(e.key)) quizKey(e.key); else if (e.key === 'Backspace') quizKey('back'); else if (e.key === 'Enter' || e.key === ' ') quizKey('skip'); else return;
+      e.preventDefault(); press(document.querySelector(`[data-q="${/^[0-9]$/.test(e.key) ? e.key : e.key === 'Backspace' ? 'back' : 'skip'}"]`)); return;
+    }
+    if (view !== 'calc') return;
+    let sel = null;
+    if (/^[0-9.]$/.test(e.key)) sel = `[data-k="${e.key}"]`;
+    else if (keyMap[e.key]) sel = `[data-k="${keyMap[e.key]}"]`;
+    else if (e.key === 'Enter' || e.key === '=') sel = '[data-a="eq"]';
+    else if (e.key === 'Backspace') sel = '[data-a="back"]';
+    else if (e.key === 'Escape' || e.key === 'Delete') sel = '[data-a="clear"]';
+    if (!sel) return;
+    e.preventDefault();
+    const btn = calcView.querySelector(sel);
+    if (btn && btn.offsetParent) { handleKey(btn); press(btn); } else if (keyMap[e.key]) insert(keyMap[e.key]);
+  });
+
+  // ================= CONVERTER =================
+  const CATS = {
+    length: { n: 'Length', i: '📏', u: [['mm', 'Millimetres', .001], ['cm', 'Centimetres', .01], ['m', 'Metres', 1], ['km', 'Kilometres', 1000], ['in', 'Inches', .0254], ['ft', 'Feet', .3048], ['yd', 'Yards', .9144], ['mi', 'Miles', 1609.344]], d: ['km', 'mi'] },
+    weight: { n: 'Weight', i: '⚖️', u: [['mg', 'Milligrams', 1e-6], ['g', 'Grams', .001], ['kg', 'Kilograms', 1], ['t', 'Tonnes', 1000], ['oz', 'Ounces', .028349523125], ['lb', 'Pounds', .45359237], ['st', 'Stone', 6.35029318]], d: ['kg', 'lb'] },
+    temp: { n: 'Temperature', i: '🌡️', u: [['°C', 'Celsius'], ['°F', 'Fahrenheit'], ['K', 'Kelvin']], d: ['°C', '°F'], temp: true },
+    area: { n: 'Area', i: '🟩', u: [['cm²', 'Square cm', 1e-4], ['m²', 'Square metres', 1], ['ha', 'Hectares', 1e4], ['km²', 'Square km', 1e6], ['in²', 'Square inches', .00064516], ['ft²', 'Square feet', .09290304], ['ac', 'Acres', 4046.8564224]], d: ['m²', 'ft²'] },
+    volume: { n: 'Volume', i: '🧪', u: [['mL', 'Millilitres', .001], ['L', 'Litres', 1], ['m³', 'Cubic metres', 1000], ['tsp', 'Teaspoons (US)', .00492892159], ['tbsp', 'Tablespoons (US)', .0147867648], ['cup', 'Cups (US)', .2365882365], ['fl oz', 'Fluid oz (US)', .0295735296], ['gal', 'Gallons (US)', 3.785411784]], d: ['L', 'cup'] },
+    speed: { n: 'Speed', i: '🏎️', u: [['m/s', 'Metres / sec', 1], ['km/h', 'Km / hour', 1 / 3.6], ['mph', 'Miles / hour', .44704], ['kn', 'Knots', .514444444], ['ft/s', 'Feet / sec', .3048]], d: ['km/h', 'mph'] },
+    time: { n: 'Time', i: '⏱️', u: [['ms', 'Milliseconds', .001], ['s', 'Seconds', 1], ['min', 'Minutes', 60], ['h', 'Hours', 3600], ['day', 'Days', 86400], ['wk', 'Weeks', 604800], ['mo', 'Months (avg)', 2629746], ['yr', 'Years', 31556952]], d: ['h', 'min'] },
+    data: { n: 'Data', i: '💾', u: [['bit', 'Bits', .125], ['B', 'Bytes', 1], ['KB', 'Kilobytes', 1e3], ['MB', 'Megabytes', 1e6], ['GB', 'Gigabytes', 1e9], ['TB', 'Terabytes', 1e12]], d: ['GB', 'MB'] },
+    money: { n: 'Currency', i: '💱', u: [], d: ['SGD', 'INR'], money: true },
+  };
+  // Mid-market rates per 1 US dollar, checked 18 Nov 2026 (USD/INR ~94.0, USD/SGD ~1.28)
+  const FX_DATE = '18 Nov 2026';
+  const FX = { SGD: ['Singapore $', 1.28], USD: ['US $', 1], INR: ['Indian ₹', 94.0], EUR: ['Euro €', 0.866], GBP: ['British £', 0.743],
+    JPY: ['Japanese ¥', 158.4], AUD: ['Australian $', 1.42], MYR: ['Malaysian RM', 3.96], CNY: ['Chinese ¥', 6.75] };
+  let fxCustom = store.get('fxCustom', {});
+  const fxRate = k => fxCustom[k] || FX[k][1];
+  function buildMoney() {
+    CATS.money.u = Object.keys(FX).map(k => [k, FX[k][0], 1 / fxRate(k)]);
+    const n = Object.keys(fxCustom).length;
+    CATS.money.note = n ? `✏️ Using your own rate${n > 1 ? 's' : ''}. Tap "Reset" to go back to the ${FX_DATE} rates.`
+                        : `Rates checked ${FX_DATE}. Real rates move every day, so banks may differ a little. You can set your own rate below.`;
+  }
+  buildMoney();
+  let cat = store.get('cvCat', 'length'), cvSel = store.get('cvSel', {});
+  if (!CATS[cat]) cat = 'length';
+  const fmtC = n => {
+    if (!isFinite(n)) return '—';
+    if (CATS[cat] && CATS[cat].money && Math.abs(n) >= 0.01) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (n !== 0 && (Math.abs(n) >= 1e13 || Math.abs(n) < 1e-7)) return n.toExponential(5).replace('e+', 'e');
+    return parseFloat(n.toPrecision(10)).toLocaleString('en-US', { maximumFractionDigits: 8 });
+  };
+  function conv(v, f, t, c) {
+    if (c.temp) {
+      const C = f === '°C' ? v : f === '°F' ? (v - 32) * 5 / 9 : v - 273.15;
+      return t === '°C' ? C : t === '°F' ? C * 9 / 5 + 32 : C + 273.15;
+    }
+    const fu = c.u.find(u => u[0] === f), tu = c.u.find(u => u[0] === t);
+    return v * fu[2] / tu[2];
+  }
+  function cvInput() {
+    const s = $('cvIn').value.trim();
+    if (!s) return 0;
+    try { const v = evaluate(parseText(s), false); return v; } catch (e) { return NaN; }
+  }
+  function drawCats() {
+    $('cats').innerHTML = '';
+    Object.entries(CATS).forEach(([k, c]) => {
+      const b = document.createElement('button'); b.className = 'chip' + (k === cat ? ' on' : '');
+      b.textContent = c.i + ' ' + c.n;
+      b.onclick = () => { cat = k; store.set('cvCat', k); drawCats(); fillSelects(); beep(700); };
+      $('cats').appendChild(b);
+    });
+  }
+  function fillSelects() {
+    const c = CATS[cat], sel = cvSel[cat] || c.d;
+    ['cvFrom', 'cvTo'].forEach((id, i) => {
+      const el = $(id); el.innerHTML = '';
+      c.u.forEach(u => { const o = document.createElement('option'); o.value = u[0]; o.textContent = u[0]; el.appendChild(o); });
+      el.value = sel[i];
+    });
+    $('cvNote').textContent = c.note || '';
+    $('cvNote').style.display = c.note ? '' : 'none';
+    calcConv();
+  }
+  function calcConv() {
+    const c = CATS[cat], f = $('cvFrom').value, t = $('cvTo').value, v = cvInput();
+    cvSel[cat] = [f, t]; store.set('cvSel', cvSel);
+    const bad = isNaN(v);
+    $('cvIn').parentElement.parentElement.style.borderColor = bad ? 'var(--bad)' : '';
+    const r = bad ? NaN : conv(v, f, t, c);
+    $('cvOut').textContent = fmtC(r);
+    const one = conv(1, f, t, c);
+    $('cvEq').textContent = c.temp ? '' : `1 ${f} = ${c.money ? parseFloat(one.toPrecision(6)).toLocaleString('en-US', { maximumFractionDigits: 6 }) : fmtC(one)} ${t}`;
+    if (c.temp) $('cvEq').textContent = f === t ? '' : (f === '°C' && t === '°F') ? '°F = °C × 9/5 + 32' : (f === '°F' && t === '°C') ? '°C = (°F − 32) × 5/9' : '';
+    $('fxEdit').classList.toggle('on', !!c.money);
+    if (c.money) {
+      $('fxL').textContent = '1 ' + f + ' ='; $('fxR').textContent = t;
+      if (document.activeElement !== $('fxIn')) $('fxIn').value = parseFloat(one.toPrecision(6));
+      $('fxReset').style.display = Object.keys(fxCustom).length ? '' : 'none';
+    }
+    const all = $('cvAll'); all.innerHTML = '';
+    c.u.forEach(u => {
+      if (u[0] === f) return;
+      const d = document.createElement('div'); d.className = 'r' + (u[0] === t ? ' on' : '');
+      d.innerHTML = `<span></span><b></b>`;
+      d.querySelector('span').textContent = u[1];
+      d.querySelector('b').textContent = (bad ? '—' : fmtC(conv(v, f, u[0], c))) + ' ' + u[0];
+      d.onclick = () => { $('cvTo').value = u[0]; calcConv(); beep(700); };
+      all.appendChild(d);
+    });
+  }
+  const cvUser = () => { calcConv(); if (CATS[cat].money && !isNaN(cvInput()) && cvInput()) award('convert'); };
+  $('cvIn').addEventListener('input', cvUser);
+  $('cvFrom').onchange = cvUser; $('cvTo').onchange = cvUser;
+  $('cvSwap').onclick = () => {
+    const f = $('cvFrom').value; $('cvFrom').value = $('cvTo').value; $('cvTo').value = f;
+    $('cvSwap').classList.toggle('spin'); calcConv(); beep(760); buzz(8);
+  };
+  $('fxSave').onclick = () => {
+    const f = $('cvFrom').value, t = $('cvTo').value, v = parseFloat($('fxIn').value);
+    if (!(v > 0) || f === t) return toast('Type a rate bigger than 0');
+    if (t === 'USD') fxCustom[f] = 1 / v; else fxCustom[t] = v * fxRate(f);
+    store.set('fxCustom', fxCustom); buildMoney(); fillSelects(); $('cvFrom').value = f; $('cvTo').value = t; calcConv();
+    toast(`Saved: 1 ${f} = ${v} ${t} ✓`); beep(980, .08);
+  };
+  $('fxReset').onclick = () => { fxCustom = {}; store.set('fxCustom', fxCustom); buildMoney(); const f = $('cvFrom').value, t = $('cvTo').value; fillSelects(); $('cvFrom').value = f; $('cvTo').value = t; calcConv(); toast('Back to built-in rates'); };
+  $('cvOut').onclick = () => { const t = $('cvOut').textContent; if (t !== '—') copy(t.replace(/,/g, '')); };
+
+  // ================= GRAPH =================
+  const cv = $('gc'), g2 = cv.getContext('2d');
+  const G = { cx: 0, cy: 0, s: 0, tx: null };
+  let fns = store.get('fns', ['sin(x)', 'x^2/4 - 2']).slice(0, 3).map(src => ({ src }));
+  const slotColor = i => getComputedStyle(document.documentElement).getPropertyValue(['--a1', '--a2', '--fn'][i]).trim() || '#22e4ff';
+  function compileFn(f) {
+    f.fn = null; f.err = false;
+    if (!f.src.trim()) return;
+    try { f.fn = compile(parseText(f.src)); } catch (e) { f.err = true; }
+  }
+  function drawFnList() {
+    const list = $('fnList'); list.innerHTML = '';
+    fns.forEach((f, i) => {
+      compileFn(f);
+      const row = document.createElement('div'); row.className = 'fnRow' + (f.err ? ' bad' : '');
+      row.innerHTML = `<span class="cd" style="background:${slotColor(i)};box-shadow:0 0 8px ${slotColor(i)}"></span><span class="y">y =</span><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 2x + 1"><button title="Remove">✕</button>`;
+      const inp = row.querySelector('input'); inp.value = f.src;
+      inp.oninput = () => { f.src = inp.value; compileFn(f); row.classList.toggle('bad', f.err); saveFns(); drawGraph(); if (f.fn) award('graph'); };
+      row.querySelector('button').onclick = () => { fns.splice(i, 1); if (!fns.length) fns.push({ src: '' }); saveFns(); drawFnList(); drawGraph(); };
+      list.appendChild(row);
+    });
+    $('addFn').style.display = fns.length >= 3 ? 'none' : '';
+  }
+  const saveFns = () => store.set('fns', fns.map(f => f.src));
+  $('addFn').onclick = () => { if (fns.length < 3) { fns.push({ src: '' }); drawFnList(); $('fnList').lastChild.querySelector('input').focus(); } };
+  ['sin(x)', 'x^2', 'x^3 - 3x', '1/x', 'sqrt(x)', 'abs(x)', 'cos(x)·x'.replace('·', '*'), 'e^x', 'ln(x)', 'tan(x)'].forEach(p => {
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = p;
+    b.onclick = () => {
+      const empty = fns.find(f => !f.src.trim());
+      if (empty) empty.src = p; else if (fns.length < 3) fns.push({ src: p }); else fns[2].src = p;
+      saveFns(); drawFnList(); drawGraph(); beep(700); award('graph');
+    };
+    $('presets').appendChild(b);
+  });
+
+  function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p; return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * p; }
+  const lab = v => { const r = parseFloat(v.toPrecision(10)); return Math.abs(r) >= 1e5 || (Math.abs(r) < 1e-3 && r) ? r.toExponential(0) : String(r); };
+  function drawGraph() {
+    if (view !== 'graph') return;
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (!W || !H) return;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    if (!G.s) G.s = W / 16;
+    g2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g2.clearRect(0, 0, W, H);
+    const sx = x => W / 2 + (x - G.cx) * G.s, sy = y => H / 2 - (y - G.cy) * G.s;
+    const xmin = G.cx - W / 2 / G.s, xmax = G.cx + W / 2 / G.s, ymin = G.cy - H / 2 / G.s, ymax = G.cy + H / 2 / G.s;
+    const step = niceStep(70 / G.s);
+    // grid
+    g2.lineWidth = 1;
+    for (let k = Math.floor(xmin / step / 5) * 5; k * step / 5 <= xmax; k++) { const X = Math.round(sx(k * step / 5)) + .5; g2.strokeStyle = k % 5 ? '#ffffff07' : '#ffffff12'; g2.beginPath(); g2.moveTo(X, 0); g2.lineTo(X, H); g2.stroke(); }
+    for (let k = Math.floor(ymin / step / 5) * 5; k * step / 5 <= ymax; k++) { const Y = Math.round(sy(k * step / 5)) + .5; g2.strokeStyle = k % 5 ? '#ffffff07' : '#ffffff12'; g2.beginPath(); g2.moveTo(0, Y); g2.lineTo(W, Y); g2.stroke(); }
+    // axes
+    const ax = Math.min(Math.max(sx(0), 0), W), ay = Math.min(Math.max(sy(0), 0), H);
+    g2.strokeStyle = '#ffffff55'; g2.lineWidth = 1.4;
+    g2.beginPath(); g2.moveTo(0, Math.round(ay) + .5); g2.lineTo(W, Math.round(ay) + .5); g2.moveTo(Math.round(ax) + .5, 0); g2.lineTo(Math.round(ax) + .5, H); g2.stroke();
+    g2.fillStyle = '#8a8db8'; g2.font = '600 10.5px Inter, sans-serif';
+    g2.textAlign = 'center'; g2.textBaseline = 'top';
+    const ly = ay > H - 18 ? H - 16 : ay + 4;
+    for (let k = Math.ceil(xmin / step); k * step <= xmax; k++) { if (!k) continue; g2.fillText(lab(k * step), sx(k * step), ly); }
+    g2.textAlign = ax > W - 40 ? 'right' : 'left'; g2.textBaseline = 'middle';
+    const lx = ax > W - 40 ? W - 4 : ax + 5;
+    for (let k = Math.ceil(ymin / step); k * step <= ymax; k++) { if (!k) continue; g2.fillText(lab(k * step), lx, sy(k * step)); }
+    // functions
+    const traces = [];
+    fns.forEach((f, i) => {
+      if (!f.fn) return;
+      const col = slotColor(i);
+      g2.strokeStyle = col; g2.lineWidth = 2.6; g2.lineJoin = 'round';
+      g2.shadowColor = col; g2.shadowBlur = 10;
+      g2.beginPath();
+      let prev = null;
+      for (let px = 0; px <= W; px += 0.5) {
+        const x = xmin + px / G.s;
+        let y; try { y = f.fn({ x, deg: false }); } catch (e) { y = NaN; }
+        if (!isFinite(y)) { prev = null; continue; }
+        const py = Math.max(-1e5, Math.min(1e5, sy(y)));
+        if (prev === null || Math.abs(py - prev) > H * 1.2) g2.moveTo(px, py); else g2.lineTo(px, py);
+        prev = py;
+      }
+      g2.stroke(); g2.shadowBlur = 0;
+      if (G.tx !== null) {
+        let y; try { y = f.fn({ x: G.tx, deg: false }); } catch (e) { y = NaN; }
+        if (isFinite(y)) { g2.fillStyle = col; g2.beginPath(); g2.arc(sx(G.tx), sy(y), 5, 0, 7); g2.fill(); g2.strokeStyle = '#000'; g2.lineWidth = 2; g2.stroke(); }
+        traces.push({ col, txt: `x = ${fmt(parseFloat(G.tx.toPrecision(6)))},  y = ${isFinite(y) ? fmt(parseFloat(y.toPrecision(6))) : 'undefined'}` });
+      }
+    });
+    if (G.tx !== null) {
+      g2.setLineDash([4, 4]); g2.strokeStyle = '#ffffff40'; g2.lineWidth = 1;
+      g2.beginPath(); g2.moveTo(sx(G.tx), 0); g2.lineTo(sx(G.tx), H); g2.stroke(); g2.setLineDash([]);
+    }
+    $('trace').innerHTML = '';
+    traces.forEach(t => { const d = document.createElement('div'); d.style.borderColor = t.col; d.textContent = t.txt; $('trace').appendChild(d); });
+  }
+  let raf = 0; const redraw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawGraph(); }); };
+  function zoomAt(px, py, k) {
+    const W = cv.clientWidth, H = cv.clientHeight;
+    const wx = G.cx + (px - W / 2) / G.s, wy = G.cy - (py - H / 2) / G.s;
+    G.s = Math.min(50000, Math.max(.5, G.s * k));
+    G.cx = wx - (px - W / 2) / G.s; G.cy = wy + (py - H / 2) / G.s; redraw();
+  }
+  const ptrs = new Map(); let moved = false, pinchD = 0;
+  const hideHint = () => $('gHint').style.opacity = 0;
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = ptrs.size > 1; pinchD = 0; hideHint(); });
+  cv.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    const p = ptrs.get(e.pointerId), nx = e.offsetX, ny = e.offsetY;
+    if (ptrs.size === 1) {
+      if (Math.abs(nx - p.x) + Math.abs(ny - p.y) > 0) { G.cx -= (nx - p.x) / G.s; G.cy += (ny - p.y) / G.s; }
+      if (Math.abs(nx - p.x) + Math.abs(ny - p.y) > 2) moved = true;
+      p.x = nx; p.y = ny; redraw();
+    } else if (ptrs.size === 2) {
+      p.x = nx; p.y = ny;
+      const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchD) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / pinchD);
+      pinchD = d;
+    }
+  });
+  const up = e => {
+    if (!ptrs.has(e.pointerId)) return;
+    if (!moved && ptrs.size === 1) { G.tx = G.cx + (e.offsetX - cv.clientWidth / 2) / G.s; redraw(); beep(900, .03); }
+    ptrs.delete(e.pointerId); pinchD = 0;
+  };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { e.preventDefault(); hideHint(); zoomAt(e.offsetX, e.offsetY, e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+  $('gIn').onclick = () => zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1.5);
+  $('gOut').onclick = () => zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1 / 1.5);
+  $('gHome').onclick = () => { G.cx = 0; G.cy = 0; G.s = cv.clientWidth / 16; G.tx = null; redraw(); };
+  try { new ResizeObserver(redraw).observe($('gWrap')); } catch (e) { window.addEventListener('resize', redraw); }
+
+  // ================= SPLIT =================
+  let tipPct = 15, people = 1;
+  const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function billVal() { const s = $('bill').value.trim(); if (!s) return 0; try { const v = evaluate(parseText(s), false); return v > 0 ? v : 0; } catch (e) { return 0; } }
+  function calcTip() {
+    const bill = billVal(), sg = $('sgTax').checked, ru = $('roundUp').checked;
+    const charges = sg ? bill * 1.1 * 1.09 - bill : 0, tip = bill * tipPct / 100, total = bill + charges + tip;
+    const raw = total / people, each = ru ? Math.ceil(raw - 1e-9) : raw;
+    $('oBill').textContent = money(bill);
+    $('oTaxRow').style.display = sg ? 'flex' : 'none';
+    $('oTax').textContent = money(charges);
+    $('oTip').textContent = money(tip) + ` (${tipPct}%)`;
+    $('oTotal').textContent = money(total);
+    $('people').textContent = people;
+    $('eachLbl').textContent = people > 1 ? 'Each person pays' : 'You pay';
+    $('oEach').textContent = money(each);
+    $('oSub').textContent = ru && each !== raw && bill ? `Rounded up from ${money(raw)} · ${money(each * people - total)} extra in total` : '';
+  }
+  ['bill'].forEach(id => $(id).addEventListener('input', calcTip));
+  $('sgTax').onchange = calcTip; $('roundUp').onchange = calcTip;
+  $('tipChips').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c || c.id === 'customChip') return;
+    document.querySelectorAll('#tipChips .chip').forEach(x => x.classList.toggle('on', x === c));
+    $('customTip').value = ''; tipPct = +c.dataset.t; calcTip(); beep(700);
+  });
+  $('customTip').addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    document.querySelectorAll('#tipChips .chip').forEach(x => x.classList.toggle('on', x.id === 'customChip'));
+    tipPct = isFinite(v) && v >= 0 ? Math.min(v, 100) : 0; calcTip();
+  });
+  $('pMinus').onclick = () => { people = Math.max(1, people - 1); calcTip(); beep(520); buzz(6); };
+  $('pPlus').onclick = () => { people = Math.min(50, people + 1); calcTip(); beep(760); buzz(6); };
+
+  // ================= TOOLS HUB =================
+  const TOOL_NAMES = { hub: 'TOOLS', split: 'BILL SPLIT', disc: 'DISCOUNT', pct: 'PERCENTAGE', days: 'DAYS & AGE', loan: 'LOAN / EMI', save: 'SAVINGS GOAL', stats: 'STATISTICS', frac: 'FRACTIONS', base: 'NUMBER BASES' };
+  let tool = store.get('tool', 'hub');
+  function openTool(t) {
+    if (!TOOL_NAMES[t]) t = 'hub';
+    tool = t; store.set('tool', t);
+    if (t !== 'hub' && !stats.tools.includes(t)) { stats.tools.push(t); saveStats(); if (stats.tools.length >= 7) award('tools'); }
+    document.querySelectorAll('#v-tools .tp').forEach(p => p.classList.toggle('on', p.id === 'tp-' + t));
+    $('tTitle').textContent = TOOL_NAMES[t];
+    $('tBack').classList.toggle('on', t !== 'hub');
+    $('v-tools').scrollTop = 0;
+    ({ split: calcTip, disc: calcDisc, pct: calcPct, days: calcDays, loan: calcLoan, save: calcSave, stats: calcStats, frac: calcFrac, base: calcBase }[t] || (() => {}))();
+  }
+  document.querySelectorAll('.tcard').forEach(c => c.onclick = () => { openTool(c.dataset.tool); beep(760); buzz(6); });
+  $('tBack').onclick = () => { openTool('hub'); beep(600); };
+  const num = id => { const s = $(id).value.trim(); if (!s) return NaN; try { return evaluate(parseText(s), false); } catch (e) { return NaN; } };
+  const nice = n => parseFloat(n.toPrecision(10)).toLocaleString('en-US', { maximumFractionDigits: 4 });
+  const onInput = (ids, fn) => ids.forEach(id => $(id).addEventListener('input', fn));
+
+  // ---- discount
+  let dPct = 20;
+  function calcDisc() {
+    const p = Math.max(0, num('dPrice') || 0), ex = Math.min(100, Math.max(0, num('dExtra') || 0)), gst = $('dGst').checked;
+    const after = p * (1 - dPct / 100) * (1 - ex / 100), save = p - after, g = gst ? after * 0.09 : 0;
+    $('dOrig').textContent = money(p);
+    $('dSave').textContent = money(save) + (p ? ` (${nice(save / p * 100)}% off)` : '');
+    $('dGstRow').style.display = gst ? 'flex' : 'none'; $('dGstV').textContent = money(g);
+    $('dFinal').textContent = money(after + g);
+    $('dSub').textContent = ex > 0 && p ? `${dPct}% then ${ex}% more is not ${dPct + ex}% off. It works out to ${nice(save / p * 100)}%!` : '';
+  }
+  onInput(['dPrice', 'dExtra'], calcDisc); $('dGst').onchange = calcDisc;
+  $('dChips').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c || c.id === 'dOwnChip') return;
+    document.querySelectorAll('#dChips .chip').forEach(x => x.classList.toggle('on', x === c));
+    $('dOwn').value = ''; dPct = +c.dataset.d; calcDisc(); beep(700);
+  });
+  $('dOwn').addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    document.querySelectorAll('#dChips .chip').forEach(x => x.classList.toggle('on', x.id === 'dOwnChip'));
+    dPct = isFinite(v) ? Math.min(100, Math.max(0, v)) : 0; calcDisc();
+  });
+
+  // ---- percentage
+  function calcPct() {
+    const [a1, b1, a2, b2, a3, b3, a4, b4] = ['p1a', 'p1b', 'p2a', 'p2b', 'p3a', 'p3b', 'p4a', 'p4b'].map(num);
+    $('p1r').textContent = isFinite(a1 * b1) ? nice(a1 / 100 * b1) : '';
+    $('p2r').textContent = isFinite(a2) && b2 ? nice(a2 / b2 * 100) + '%' : '';
+    const r3 = $('p3r');
+    r3.classList.remove('up', 'down');
+    if (isFinite(a3) && isFinite(b3) && a3) {
+      const ch = (b3 - a3) / Math.abs(a3) * 100;
+      r3.textContent = (ch > 0 ? '▲ +' : ch < 0 ? '▼ ' : '') + nice(ch) + '%';
+      r3.classList.add(ch > 0 ? 'up' : ch < 0 ? 'down' : 'x');
+      $('p3s').textContent = ch > 0 ? `Went up by ${nice(b3 - a3)}` : ch < 0 ? `Went down by ${nice(a3 - b3)}` : 'No change';
+    } else { r3.textContent = ''; $('p3s').textContent = ''; }
+    if (isFinite(a4) && isFinite(b4)) { $('p4r').textContent = nice(a4 * (1 + b4 / 100)); $('p4s').textContent = `With a ${nice(b4)}% fall instead: ${nice(a4 * (1 - b4 / 100))}`; }
+    else { $('p4r').textContent = ''; $('p4s').textContent = ''; }
+  }
+  onInput(['p1a', 'p1b', 'p2a', 'p2b', 'p3a', 'p3b', 'p4a', 'p4b'], calcPct);
+
+  // ---- days & age
+  const DAY = 86400000;
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const parseD = v => { if (!v) return null; const [y, m, dd] = v.split('-').map(Number); return new Date(y, m - 1, dd); };
+  const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+  const dayDiff = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / DAY);
+  const longDate = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  function ymd(a, b) {             // years, months, days from a to b (a <= b)
+    let y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate();
+    if (d < 0) { m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    return [y, m, d];
+  }
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const ymdText = ([y, m, d]) => [y && plural(y, 'year'), m && plural(m, 'month'), (d || (!y && !m)) && plural(d, 'day')].filter(Boolean).join(', ');
+  function calcDays() {
+    const a = parseD($('dyA').value), b = parseD($('dyB').value);
+    if (a && b) {
+      const n = dayDiff(a, b), abs = Math.abs(n);
+      $('dyR').textContent = plural(abs, 'day') + (n < 0 ? ' ago' : '');
+      const w = Math.floor(abs / 7), r = abs % 7;
+      const parts = n < 0 ? ymd(b, a) : ymd(a, b);
+      $('dyS').textContent = `${w ? plural(w, 'week') + (r ? ' ' + plural(r, 'day') : '') : ''}${w ? ' · ' : ''}${ymdText(parts)} · ${(abs * 24).toLocaleString()} hours`;
+    } else { $('dyR').textContent = ''; $('dyS').textContent = 'Pick two dates'; }
+    const bd = parseD($('ageIn').value), t = today();
+    if (bd && bd <= t) {
+      const [y, m, d] = ymd(bd, t);
+      $('ageR').textContent = `${y} years old`;
+      let nb = new Date(t.getFullYear(), bd.getMonth(), bd.getDate()); if (nb < t) nb = new Date(t.getFullYear() + 1, bd.getMonth(), bd.getDate());
+      const until = dayDiff(t, nb);
+      $('ageS').textContent = `${ymdText([y, m, d])} · ${dayDiff(bd, t).toLocaleString()} days alive · ` +
+        (until === 0 ? '🎉 Happy birthday, it\'s TODAY!' : `next birthday in ${plural(until, 'day')} (${nb.toLocaleDateString('en-GB', { weekday: 'long' })})`);
+    } else { $('ageR').textContent = ''; $('ageS').textContent = bd ? 'That date is in the future!' : 'Pick a birthday'; }
+    const s0 = parseD($('adA').value), k = parseInt($('adN').value, 10);
+    if (s0 && isFinite(k)) { const r = new Date(s0.getFullYear(), s0.getMonth(), s0.getDate() + k); $('adR').textContent = r.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); $('adS').textContent = longDate(r); }
+    else { $('adR').textContent = ''; $('adS').textContent = ''; }
+  }
+  (function initDays() {
+    const t = today();
+    $('dyA').value = iso(t); $('adA').value = iso(t);
+    const y = t.getFullYear();
+    const next = (m, d) => { const x = new Date(y, m, d); return x < t ? new Date(y + 1, m, d) : x; };
+    const quick = [['🎄 Christmas', next(11, 25)], ['🎆 New Year', next(0, 1)], ['📆 In 30 days', new Date(y, t.getMonth(), t.getDate() + 30)], ['🗓️ End of year', next(11, 31)]];
+    quick.forEach(([n, d]) => {
+      const c = document.createElement('button'); c.className = 'chip'; c.textContent = n;
+      c.onclick = () => { $('dyA').value = iso(today()); $('dyB').value = iso(d); calcDays(); beep(700); };
+      $('dyChips').appendChild(c);
+    });
+    $('dyB').value = iso(next(11, 25));
+    $('ageIn').value = store.get('bday', '');
+  })();
+  ['dyA', 'dyB', 'adA', 'adN'].forEach(id => $(id).addEventListener('input', calcDays));
+  $('ageIn').addEventListener('input', () => { store.set('bday', $('ageIn').value); calcDays(); });
+
+  // ---- loan
+  function calcLoan() {
+    const P = Math.max(0, num('lAmt') || 0), R = Math.max(0, num('lRate') || 0), Y = Math.max(0, num('lYrs') || 0);
+    const n = Math.round(Y * 12), r = R / 1200;
+    if (!P || !n) { ['lEmi', 'lInt', 'lTot'].forEach(id => $(id).textContent = money(0)); $('lBarP').style.width = '100%'; $('lBarI').style.width = '0'; $('lPp').textContent = $('lIp').textContent = ''; return; }
+    const emi = r ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n, tot = emi * n, intr = tot - P;
+    $('lEmi').textContent = money(emi); $('lInt').textContent = money(intr); $('lTot').textContent = money(tot);
+    const pp = P / tot * 100;
+    $('lBarP').style.width = pp + '%'; $('lBarI').style.width = (100 - pp) + '%';
+    $('lPp').textContent = Math.round(pp) + '%'; $('lIp').textContent = Math.round(100 - pp) + '%';
+  }
+  onInput(['lAmt', 'lRate', 'lYrs'], calcLoan);
+
+  // ---- savings goal
+  let sFreq = 7;
+  function calcSave() {
+    const goal = Math.max(0, num('sGoal') || 0), have = Math.max(0, num('sHave') || 0), each = Math.max(0, num('sEach') || 0);
+    const pct = goal ? Math.min(100, have / goal * 100) : 0;
+    $('sBar').style.width = pct + '%';
+    const left = goal - have, unit = sFreq === 7 ? 'week' : 'month';
+    if (!goal) { $('sR').textContent = ''; $('sS').textContent = 'How much does it cost?'; return; }
+    if (left <= 0) { $('sR').textContent = '🎉 You can buy it now!'; $('sS').textContent = `You have ${money(have - goal)} extra`; return; }
+    if (!each) { $('sR').textContent = `${money(left)} to go`; $('sS').textContent = `${Math.round(pct)}% there. Add how much you can save to see when.`; return; }
+    const periods = Math.ceil(left / each - 1e-9);
+    const d = new Date(today().getTime() + Math.round(periods * sFreq) * DAY);
+    $('sR').textContent = plural(periods, unit);
+    $('sS').textContent = `${Math.round(pct)}% there · ${money(left)} to go · ready around ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} 🎯`;
+  }
+  onInput(['sGoal', 'sHave', 'sEach'], calcSave);
+  $('sFreq').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sFreq = +b.dataset.f; document.querySelectorAll('#sFreq button').forEach(x => x.classList.toggle('on', x === b)); calcSave(); beep(700); });
+
+  // ---- statistics
+  function statsOf(xs) {
+    const n = xs.length, s = [...xs].sort((a, b) => a - b);
+    const sum = xs.reduce((a, b) => a + b, 0), mean = sum / n;
+    const q = p => { const h = (n - 1) * p, lo = Math.floor(h), hi = Math.ceil(h); return s[lo] + (s[hi] - s[lo]) * (h - lo); };
+    const ss = xs.reduce((a, b) => a + (b - mean) * (b - mean), 0);
+    const cnt = new Map(); xs.forEach(v => cnt.set(v, (cnt.get(v) || 0) + 1));
+    const top = Math.max(...cnt.values());
+    const modes = top > 1 ? [...cnt.entries()].filter(e => e[1] === top).map(e => e[0]).sort((a, b) => a - b) : [];
+    return { n, s, sum, mean, median: q(.5), q1: q(.25), q3: q(.75), min: s[0], max: s[n - 1], modes, top,
+      popSd: Math.sqrt(ss / n), smpSd: n > 1 ? Math.sqrt(ss / (n - 1)) : NaN };
+  }
+  const stNum = v => isFinite(v) ? nice(v) : '—';
+  function calcStats() {
+    const raw = $('stIn').value, parts = raw.split(/[\s,;]+/).filter(Boolean);
+    const xs = [], bad = [];
+    parts.forEach(p => { const v = Number(p.replace(/[−–]/g, '-')); if (p !== '' && isFinite(v)) xs.push(v); else bad.push(p); });
+    $('stIn').parentElement.style.borderColor = bad.length ? 'var(--bad)' : '';
+    const grid = $('stGrid'); grid.innerHTML = ''; $('stBars').innerHTML = '';
+    if (!xs.length) { $('stMean').textContent = '—'; $('stNote').textContent = bad.length ? `Couldn't read: ${bad.slice(0, 3).join(', ')}` : 'Type some numbers to see the stats ✨'; return; }
+    const r = statsOf(xs);
+    $('stMean').textContent = stNum(r.mean);
+    const cells = [['Count', r.n], ['Sum', r.sum], ['Median', r.median], ['Mode', r.modes.length ? r.modes.map(nice).join(', ') : 'none'],
+      ['Smallest', r.min], ['Biggest', r.max], ['Range', r.max - r.min], ['Q1 / Q3', r.n > 1 ? nice(r.q1) + ' / ' + nice(r.q3) : '—'],
+      ['Std dev (pop.)', r.popSd], ['Std dev (sample)', r.smpSd]];
+    cells.forEach(([k, v]) => {
+      const txt = typeof v === 'number' ? stNum(v) : v;
+      const c = document.createElement('button'); c.className = 'stCell'; c.title = 'Tap to copy';
+      c.innerHTML = '<span></span><b></b>'; c.querySelector('span').textContent = k; c.querySelector('b').textContent = txt;
+      c.onclick = () => { if (txt !== '—' && txt !== 'none') { copy(String(txt).replace(/,(?=\d{3})/g, '')); beep(840); } };
+      grid.appendChild(c);
+    });
+    const show = r.s.length > 60 ? r.s.filter((_, i) => i % Math.ceil(r.s.length / 60) === 0) : r.s;
+    const lo = Math.min(0, r.min), span = (Math.max(0, r.max) - lo) || 1;
+    show.forEach(v => { const b = document.createElement('i'); b.style.height = Math.max(4, (v - lo) / span * 100) + '%'; $('stBars').appendChild(b); });
+    $('stNote').textContent = (bad.length ? `⚠️ Skipped ${bad.length} thing${bad.length > 1 ? 's' : ''} that ${bad.length > 1 ? "aren't numbers" : "isn't a number"} (${bad.slice(0, 3).join(', ')}) · ` : '') +
+      `Sorted: ${r.s.slice(0, 12).map(nice).join(', ')}${r.n > 12 ? ' …' : ''}` + (r.modes.length ? ` · mode appears ${r.top}×` : '');
+  }
+  $('stIn').value = store.get('stats', '4, 8, 15, 16, 23, 42');
+  $('stIn').addEventListener('input', () => { store.set('stats', $('stIn').value); calcStats(); });
+  [['🎲 Example', '4, 8, 15, 16, 23, 42'], ['📝 Test scores', '72, 85, 90, 66, 85, 78, 94, 85'], ['🌡️ Week temps', '31, 30.5, 32, 29, 31, 33, 30'], ['🧹 Clear', '']].forEach(([n, v]) => {
+    const c = document.createElement('button'); c.className = 'chip'; c.textContent = n;
+    c.onclick = () => { $('stIn').value = v; store.set('stats', v); calcStats(); beep(700); if (!v) $('stIn').focus(); };
+    $('stChips').appendChild(c);
+  });
+
+  // ---- fractions
+  let fOp = '+';
+  const intIn = id => { const v = num(id); return Number.isInteger(v) && Math.abs(v) <= 1e6 ? v : NaN; };
+  function drawFrac(el, n, d) {
+    el.innerHTML = '';
+    const big = (cls, txt) => { const b = document.createElement('span'); b.className = cls; b.textContent = txt; return b; };
+    if (d === 1) { el.appendChild(big('whole', sN(n))); return; }
+    const f = document.createElement('div'); f.className = 'frac';
+    f.innerHTML = '<b></b><i></i><b></b>';
+    f.querySelectorAll('b')[0].textContent = sN(n); f.querySelectorAll('b')[1].textContent = d.toLocaleString('en-US');
+    el.appendChild(f);
+    const mx = mixedTxt(n, d);
+    if (mx) { el.appendChild(big('eqs', '=')); el.appendChild(big('whole', mx)); el.lastChild.style.fontSize = '24px'; }
+  }
+  const fracCopy = (n, d) => (n < 0 ? '-' : '') + Math.abs(n) + (d === 1 ? '' : '/' + d);
+  function calcFrac() {
+    $('fOpS').textContent = fOp;
+    const [a, b, c, d] = ['fA', 'fB', 'fC', 'fD'].map(intIn);
+    const res = $('fRes'); $('fBar').innerHTML = ''; $('fW').textContent = ''; res.onclick = null;
+    let r = null, err = '';
+    if ([a, b, c, d].some(isNaN)) err = 'Use whole numbers (up to 1,000,000) on the top and bottom';
+    else { try { r = fracOp(a, b, fOp, c, d); } catch (e) { err = typeof e === 'string' ? e : "Hmm, that doesn't work"; } }
+    if (!r) { res.innerHTML = ''; $('fS').textContent = '⚠️ ' + err; return; }
+    drawFrac(res, r.n, r.d);
+    $('fS').textContent = r.d === 1 ? 'A whole number!' : `≈ ${nice(r.n / r.d)}`;
+    $('fW').textContent = '🪜 ' + r.work;
+    if (r.d > 1 && r.d <= 24) {
+      const fill = Math.abs(r.n) % r.d;
+      for (let k = 0; k < r.d; k++) { const s = document.createElement('i'); if (k < fill) s.className = 'on'; $('fBar').appendChild(s); }
+    }
+    res.onclick = () => { copy(fracCopy(r.n, r.d)); beep(840); };
+  }
+  function calcDec() {
+    const s = $('fDec').value, v = num('fDec'), res = $('fDecR'); res.onclick = null; $('fDecW').textContent = '';
+    if (!s.trim()) { res.innerHTML = ''; $('fDecS').textContent = 'Type a decimal like 0.75'; return; }
+    let r = null;
+    try { if (isNaN(v)) throw 0; r = decToFrac(s, v); } catch (e) { res.innerHTML = ''; $('fDecS').textContent = '⚠️ ' + (typeof e === 'string' ? e : "Couldn't read that number"); return; }
+    drawFrac(res, r.n, r.d);
+    if (!r.exact) res.insertBefore(Object.assign(document.createElement('span'), { className: 'eqs', textContent: '≈' }), res.firstChild);
+    const bits = [];
+    if (r.d === 1 && r.exact) bits.push('That is a whole number');
+    else if (r.exact) bits.push('Simplest form ✓');
+    if (r.near) bits.push(`Close to ${fracTxt(r.near[0], r.near[1])}`);
+    $('fDecS').textContent = bits.join(' · ');
+    if (r.work) $('fDecW').textContent = '🪜 ' + r.work;
+    res.onclick = () => { copy(fracCopy(r.n, r.d)); beep(840); };
+  }
+  onInput(['fA', 'fB', 'fC', 'fD'], calcFrac);
+  $('fDec').addEventListener('input', calcDec);
+  $('fOp').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    fOp = b.dataset.o; document.querySelectorAll('#fOp button').forEach(x => x.classList.toggle('on', x === b));
+    calcFrac(); beep(700); buzz(6);
+  });
+  calcDec();
+
+  // ---- number bases
+  let bBase = +store.get('baseIn', 10); if (!BASES[bBase]) bBase = 10;
+  const BLABEL = { 10: 'Decimal number', 16: 'Hex number (0–9, A–F)', 8: 'Octal number (0–7)', 2: 'Binary number (0s and 1s)' };
+  const BROWS = [[10, 'Decimal', 3, ','], [16, 'Hex', 4, ' '], [8, 'Octal', 3, ' '], [2, 'Binary', 4, ' ']];
+  function setBase(v, base) { $('bIn').value = toBase(v, base); store.set('base', $('bIn').value); calcBase(); }
+  function calcBase() {
+    document.querySelectorAll('#bSeg button').forEach(b => b.classList.toggle('on', +b.dataset.base === bBase));
+    $('bLbl').textContent = BLABEL[bBase];
+    $('bIn').inputMode = bBase === 16 ? 'text' : 'numeric';
+    const res = $('bRes'), bits = $('bBits'); res.innerHTML = ''; bits.innerHTML = ''; $('bW').textContent = '';
+    let v;
+    try { v = parseBase($('bIn').value, bBase); } catch (e) {
+      $('bIn').parentElement.style.borderColor = $('bIn').value.trim() ? 'var(--bad)' : '';
+      $('bS').textContent = '⚠️ ' + (typeof e === 'string' ? e : "Couldn't read that number");
+      res.style.display = 'none'; $('bBitsCard').style.display = 'none'; return;
+    }
+    $('bIn').parentElement.style.borderColor = ''; res.style.display = '';
+    BROWS.forEach(([b, name, n, sep]) => {
+      const plain = toBase(v, b), d = document.createElement('div'); d.className = 'r' + (b === bBase ? ' on' : '');
+      d.innerHTML = '<span></span><b></b>'; d.querySelector('span').textContent = name; d.querySelector('b').textContent = groupDigits(plain, n, sep);
+      d.title = 'Tap to copy'; d.onclick = () => { copy(plain); beep(840); };
+      res.appendChild(d);
+    });
+    const abs = v < 0n ? -v : v, nBits = abs === 0n ? 1 : abs.toString(2).length;
+    $('bS').textContent = v < 0n ? 'Negative numbers keep their minus sign in every base'
+      : `Needs ${plural(nBits, 'bit')} · fits in ${plural(Math.ceil(nBits / 8), 'byte')}`;
+    if (v >= 0n && v < (1n << 32n)) {
+      const nb = v < 256n ? 8 : v < 65536n ? 16 : 32;
+      $('bBitsLbl').textContent = `${nb} bits · tap one to flip it`; $('bBitsCard').style.display = '';
+      for (let i = nb - 1; i >= 0; i--) {
+        const on = ((v >> BigInt(i)) & 1n) === 1n, place = 1n << BigInt(i);
+        const c = document.createElement('button'); c.className = 'bit' + (on ? ' on' : '');
+        c.innerHTML = `<span>${on ? 1 : 0}</span><small>${nb === 8 ? place : 'b' + i}</small>`;
+        c.setAttribute('aria-label', `bit ${i}, worth ${place.toLocaleString('en-US')}, is ${on ? 'on' : 'off'}`);
+        c.onclick = () => { setBase(v ^ place, bBase); beep(on ? 520 : 880); buzz(6); };
+        bits.appendChild(c);
+      }
+    } else $('bBitsCard').style.display = 'none';
+    if (v > 0n && v < 65536n) {
+      const parts = []; for (let i = 15; i >= 0; i--) if ((v >> BigInt(i)) & 1n) parts.push((1n << BigInt(i)).toLocaleString('en-US'));
+      $('bW').textContent = parts.length > 1 ? `🪜 ${v.toLocaleString('en-US')} = ${parts.join(' + ')}, so in binary it is ${toBase(v, 2)}` : `🪜 ${v.toLocaleString('en-US')} is a power of 2, so in binary it is a 1 then ${plural(nBits - 1, 'zero')}: ${toBase(v, 2)}`;
+      if (v === 1n) $('bW').textContent = '🪜 1 is 1 in every base';
+    } else if (v === 0n) $('bW').textContent = '🪜 0 is 0 in every base';
+  }
+  $('bIn').value = store.get('base', '42');
+  $('bIn').addEventListener('input', () => { store.set('base', $('bIn').value); calcBase(); });
+  $('bSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const nb = +b.dataset.base; let v = null;
+    try { v = parseBase($('bIn').value, bBase); } catch (err) {}
+    bBase = nb; store.set('baseIn', nb);
+    if (v !== null) setBase(v, nb); else calcBase();
+    beep(700); buzz(6);
+  });
+  [['42', 42], ['255', 255], ['1024', 1024], ['65,535', 65535], ['🎲 Random', -1]].forEach(([n, val]) => {
+    const c = document.createElement('button'); c.className = 'chip'; c.textContent = n;
+    c.onclick = () => { setBase(BigInt(val < 0 ? Math.floor(Math.random() * 256) : val), bBase); beep(700); };
+    $('bChips').appendChild(c);
+  });
+
+  // ================= QUIZ: MATH BLITZ =================
+  const Q = { running: false, mode: store.get('qmode', 'blitz'), lvl: 'easy', score: 0, right: 0, streak: 0, bestStreak: 0, ans: 0, typed: '',
+    end: 0, timer: 0, lives: 3, qMs: 10000, qEnd: 0, lock: false };
+  let bests = store.get('bests', {}), xp = store.get('xp', 0);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  function makeQ(l) {
+    const t = rnd(0, l === 'easy' ? 2 : l === 'medium' ? 3 : 5);
+    let a, b, c, q, ans;
+    if (l === 'easy') {
+      if (t === 0) { a = rnd(1, 20); b = rnd(1, 20); q = `${a} + ${b}`; ans = a + b; }
+      else if (t === 1) { a = rnd(2, 20); b = rnd(1, a); q = `${a} − ${b}`; ans = a - b; }
+      else { a = rnd(1, 5); b = rnd(1, 10); q = `${a} × ${b}`; ans = a * b; }
+    } else if (l === 'medium') {
+      if (t === 0) { a = rnd(10, 99); b = rnd(10, 99); q = `${a} + ${b}`; ans = a + b; }
+      else if (t === 1) { a = rnd(20, 100); b = rnd(5, a); q = `${a} − ${b}`; ans = a - b; }
+      else if (t === 2) { a = rnd(2, 12); b = rnd(2, 12); q = `${a} × ${b}`; ans = a * b; }
+      else { b = rnd(2, 12); ans = rnd(2, 12); q = `${b * ans} ÷ ${b}`; }
+    } else {
+      if (t === 0) { a = rnd(100, 999); b = rnd(100, 999); q = `${a} + ${b}`; ans = a + b; }
+      else if (t === 1) { a = rnd(200, 999); b = rnd(100, a); q = `${a} − ${b}`; ans = a - b; }
+      else if (t === 2) { a = rnd(12, 30); b = rnd(3, 12); q = `${a} × ${b}`; ans = a * b; }
+      else if (t === 3) { b = rnd(3, 15); ans = rnd(3, 15); q = `${b * ans} ÷ ${b}`; }
+      else if (t === 4) { a = rnd(4, 20); q = `${a}²`; ans = a * a; }
+      else { a = rnd(2, 12); b = rnd(2, 12); c = rnd(1, 30); q = `${a} × ${b} + ${c}`; ans = a * b + c; }
+    }
+    return { q, ans };
+  }
+  // XP + levels: level L starts at 50·L·(L−1) XP
+  const xpFor = L => 50 * L * (L - 1);
+  const levelOf = x => { let L = 1; while (xpFor(L + 1) <= x) L++; return L; };
+  const RANKS = [[1, 'Rookie'], [3, 'Number Ninja'], [5, 'Math Wizard'], [8, 'Calculator Brain'], [12, 'Speed Demon'], [16, 'Legend']];
+  const rankOf = L => RANKS.filter(r => L >= r[0]).pop()[1];
+  function drawXP() {
+    const L = levelOf(xp), lo = xpFor(L), hi = xpFor(L + 1);
+    $('lvlNum').textContent = L; $('rankName').textContent = `Level ${L} · ${rankOf(L)}`;
+    $('xpFill').style.width = ((xp - lo) / (hi - lo) * 100) + '%';
+    $('xpTxt').textContent = `${(xp - lo).toLocaleString()} / ${(hi - lo).toLocaleString()} XP to level ${L + 1}`;
+  }
+  const bestKey = l => (Q.mode === 'surv' ? 'surv-' : '') + l;
+  const qPanel = id => document.querySelectorAll('.qPanel').forEach(p => p.classList.toggle('on', p.id === id));
+  function drawBests() { document.querySelectorAll('[data-b]').forEach(el => { const v = bests[bestKey(el.dataset.b)]; el.textContent = v ? '★ ' + v : ''; }); }
+  function drawMode() {
+    document.querySelectorAll('#qMode button').forEach(b => b.classList.toggle('on', b.dataset.m === Q.mode));
+    $('modeDesc').textContent = Q.mode === 'surv' ? '3 lives. Each question gets FASTER. How long can you last?' : 'Answer as many as you can in 60 seconds!';
+    drawBests();
+  }
+  $('qMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Q.mode = b.dataset.m; store.set('qmode', Q.mode); drawMode(); beep(700); });
+  function nextQ() {
+    const n = makeQ(Q.lvl); Q.ans = n.ans; Q.typed = ''; Q.lock = false;
+    $('qQ').textContent = n.q; $('qA').classList.remove('reveal');
+    if (Q.mode === 'surv') Q.qEnd = performance.now() + Q.qMs;
+    drawA();
+  }
+  function drawA() {
+    $('qA').textContent = Q.typed; $('qA').classList.toggle('empty', !Q.typed);
+    $('qScore').textContent = Q.score + ' pts';
+    $('qStreak').textContent = Q.streak >= 2 ? '🔥 ×' + Q.streak : '';
+    if (Q.mode === 'surv') $('qTime').innerHTML = `<span class="hearts">${'❤️'.repeat(Q.lives)}${'🖤'.repeat(3 - Q.lives)}</span>`;
+  }
+  function startQuiz(l) {
+    Object.assign(Q, { running: true, lvl: l, score: 0, right: 0, streak: 0, bestStreak: 0, lives: 3, lock: false,
+      qMs: l === 'easy' ? 10000 : l === 'medium' ? 12000 : 15000, end: performance.now() + 60000 });
+    document.querySelector('[data-q="skip"]').textContent = Q.mode === 'surv' ? 'Pass' : 'Skip';
+    qPanel('qGame'); nextQ();
+    clearInterval(Q.timer); Q.timer = setInterval(tick, 50); tick();
+    beep(520, .08); setTimeout(() => beep(780, .08), 90); setTimeout(() => beep(1040, .12), 180);
+  }
+  function tick() {
+    const now = performance.now();
+    if (Q.mode === 'surv') {
+      if (Q.lock) return;
+      const left = Math.max(0, Q.qEnd - now);
+      $('tfill').style.width = (left / Q.qMs * 100) + '%';
+      $('tbar').classList.toggle('low', left < Q.qMs * 0.3);
+      if (left <= 0) loseLife("⏰ Too slow!");
+    } else {
+      const left = Math.max(0, Q.end - now);
+      $('tfill').style.width = (left / 600) + '%';
+      $('qTime').textContent = Math.ceil(left / 1000) + 's';
+      $('tbar').classList.toggle('low', left < 10000);
+      if (left <= 0) endQuiz(false);
+    }
+  }
+  function flash(cls) { const c = $('qCard'); c.classList.remove('good', 'badc'); void c.offsetWidth; c.classList.add(cls); setTimeout(() => c.classList.remove(cls), 260); }
+  function loseLife(why) {
+    Q.lock = true; Q.lives--; Q.streak = 0;
+    flash('badc'); shake($('qCard')); beep(160, .18, 'square'); buzz([40, 40, 40]);
+    $('qA').textContent = `${why} It was ${Q.ans}`; $('qA').classList.remove('empty'); $('qA').classList.add('reveal');
+    drawA(); $('qA').textContent = `${why} It was ${Q.ans}`; $('qA').classList.remove('empty');
+    setTimeout(() => { if (!Q.running) return; if (Q.lives <= 0) endQuiz(false); else nextQ(); }, 1100);
+  }
+  function quizKey(k) {
+    if (!Q.running || Q.lock) return;
+    if (k === 'back') { Q.typed = Q.typed.slice(0, -1); drawA(); beep(500); return; }
+    if (k === 'skip') { if (Q.mode === 'surv') return loseLife('Passed.'); Q.streak = 0; nextQ(); beep(300, .06); return; }
+    if (Q.typed.length >= 6) return;
+    Q.typed += k; beep(620); buzz(6);
+    const target = String(Q.ans);
+    if (Q.typed === target) {
+      Q.streak++; Q.right++; Q.bestStreak = Math.max(Q.bestStreak, Q.streak);
+      if (Q.streak >= 10) award('streak10'); if (Q.streak >= 25) award('streak25');
+      const pts = 10 + Math.min(Q.streak - 1, 10) * 2;
+      Q.score += pts; flash('good');
+      if (Q.mode === 'surv') Q.qMs = Math.max(2500, Q.qMs * 0.94);
+      const f = document.createElement('div'); f.className = 'floatPts'; f.textContent = '+' + pts; $('qCard').appendChild(f); setTimeout(() => f.remove(), 800);
+      beep(880, .06); setTimeout(() => beep(1320, .08), 60);
+      Q.lock = true; drawA(); setTimeout(nextQ, 160);
+    } else if (Q.typed.length >= target.length) {
+      if (Q.mode === 'surv') { drawA(); return loseLife('❌'); }
+      Q.streak = 0; flash('badc'); shake($('qCard')); beep(160, .14, 'square'); buzz([25, 30, 25]);
+      drawA(); setTimeout(() => { Q.typed = ''; drawA(); }, 280);
+    } else drawA();
+  }
+  function endQuiz(silent) {
+    clearInterval(Q.timer); Q.running = false;
+    if (silent) { qPanel('qStart'); return; }
+    const key = bestKey(Q.lvl), prev = bests[key] || 0, isBest = Q.score > prev;
+    if (isBest) { bests[key] = Q.score; store.set('bests', bests); }
+    const L0 = levelOf(xp), gain = Q.score + Q.right * 2; xp += gain; store.set('xp', xp); const L1 = levelOf(xp);
+    $('eScore').textContent = Q.score; $('eRight').textContent = Q.right; $('eStreak').textContent = Q.bestStreak; $('eBest').textContent = bests[key] || 0;
+    $('newBest').style.display = isBest && Q.score > 0 ? '' : 'none';
+    $('lvlUp').style.display = L1 > L0 ? '' : 'none';
+    $('lvlUp').textContent = `⬆ LEVEL UP! You're now level ${L1}: ${rankOf(L1)}`;
+    $('xpLine').textContent = `+${gain} XP`;
+    $('endTitle').textContent = Q.mode === 'surv' ? 'GAME OVER' : "TIME'S UP!";
+    const r = Q.right, s = Q.mode === 'surv' ? 1.6 : 1;
+    $('endEmoji').textContent = r >= 25 / s ? '🏆' : r >= 15 / s ? '🥇' : r >= 8 / s ? '🔥' : '💪';
+    $('endMsg').textContent = r >= 25 / s ? 'Absolute legend. Lightning brain!' : r >= 15 / s ? 'Super fast. Seriously impressive!' : r >= 8 / s ? 'Nice work! Can you beat it?' : 'Good start. Practice makes you faster!';
+    qPanel('qEnd'); drawBests(); drawXP();
+    award('quiz1');
+    if (Q.mode === 'blitz' && Q.right >= 30) award('blitz30');
+    if (Q.mode === 'surv' && Q.right >= 20) award('surv20');
+    if (Q.lvl === 'hard' && Q.score >= 200) award('hard');
+    if (L1 >= 5) award('lvl5'); if (L1 >= 10) award('lvl10');
+    [660, 880, 1100, 1320].forEach((f, i) => setTimeout(() => beep(f, .1), i * 90));
+    if (L1 > L0) setTimeout(() => { [1046, 1318, 1568, 2093].forEach((f, i) => setTimeout(() => beep(f, .12, 'triangle'), i * 110)); buzz([60, 40, 60]); }, 450);
+  }
+  document.querySelectorAll('.lvl').forEach(b => b.onclick = () => startQuiz(b.dataset.l));
+  $('qPad').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) quizKey(b.dataset.q); });
+  $('again').onclick = () => startQuiz(Q.lvl);
+  $('toLevels').onclick = () => { qPanel('qStart'); beep(600); };
+
+  // ================= settings extras =================
+  let rmo = store.get('rm', false);
+  const applyRM = () => document.documentElement.classList.toggle('rm', rmo);
+  $('optRM').checked = rmo; $('optRM').onchange = e => { rmo = e.target.checked; store.set('rm', rmo); applyRM(); };
+  const drawDP = () => document.querySelectorAll('#dpSeg button').forEach(b => b.classList.toggle('on', b.dataset.dp === String(dp)));
+  $('dpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; dp = b.dataset.dp; store.set('dp', dp); drawDP(); render(); beep(700); });
+  const openTrophies = () => { drawTrophies(); openSheet('trSheet'); beep(760); };
+  $('trBtn').onclick = openTrophies;
+  $('trBtn2').onclick = () => { $('setSheet').classList.remove('open'); openTrophies(); };
+  let resetArmed = 0;
+  $('resetBtn').onclick = () => {
+    if (Date.now() - resetArmed > 3000) { resetArmed = Date.now(); $('resetBtn').textContent = '⚠️ Tap again to erase everything'; setTimeout(() => $('resetBtn').textContent = 'Reset all data', 3000); return; }
+    try { Object.keys(localStorage).filter(k => k.startsWith('quanta-')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    location.reload();
+  };
+
+  // ================= onboarding =================
+  const slides = [...document.querySelectorAll('.slide')]; let slideI = 0;
+  slides.forEach(() => $('onbDots').appendChild(document.createElement('i')));
+  function drawSlide() {
+    slides.forEach((s, i) => s.classList.toggle('on', i === slideI));
+    [...$('onbDots').children].forEach((d, i) => d.classList.toggle('on', i === slideI));
+    $('onbNext').textContent = slideI === slides.length - 1 ? "Let's go!" : 'Next';
+  }
+  const showTour = () => { slideI = 0; drawSlide(); $('onb').classList.add('on'); };
+  const endTour = () => { $('onb').classList.remove('on'); store.set('onb', true); beep(980, .1); };
+  $('onbNext').onclick = () => { if (slideI < slides.length - 1) { slideI++; drawSlide(); beep(700); } else endTour(); };
+  $('onbSkip').onclick = endTour;
+  $('tourBtn').onclick = () => { $('setSheet').classList.remove('open'); showTour(); };
+
+  // ================= accessibility labels =================
+  const ARIA = { '÷': 'divide', '×': 'multiply', '−': 'minus', '+': 'plus', '.': 'decimal point', '%': 'percent', '^': 'to the power of', '(': 'open bracket', ')': 'close bracket', '!': 'factorial', 'π': 'pi', 'e': 'e',
+    clear: 'all clear', back: 'delete', neg: 'plus or minus', eq: 'equals', ans: 'previous answer', '2nd': 'second functions', deg: 'degrees or radians' };
+  document.querySelectorAll('[data-k],[data-a]').forEach(b => { const l = ARIA[b.dataset.k || b.dataset.a]; if (l) b.setAttribute('aria-label', l); });
+  document.querySelectorAll('[title]').forEach(b => { if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', b.title); });
+  document.querySelectorAll('[data-q="back"]').forEach(b => b.setAttribute('aria-label', 'delete'));
+  $('main').setAttribute('aria-live', 'polite');
+
+  // ================= start =================
+  applyRM(); drawDP(); drawTrophyBtn();
+  if (!store.get('onb', false)) showTour();
+  applyTheme(); drawSecond(); render();
+  drawCats(); fillSelects();
+  drawFnList(); calcTip(); drawMode(); drawXP();
+  openTool(tool);
+  go(view);
+})();
+</script>
+</body>
+</html>
+
+</body></html>
