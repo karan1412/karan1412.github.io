@@ -1957,7 +1957,6 @@ const today=()=>new Date().toISOString().slice(0,10);
 let SAVE={coins:500,owned:{},wins:0,kills:0,streak:0,best:0,tasks:{day:'',p:{},c:{}},pass:{},event:{day:'',got:{}},board:{},last:null,fovAdd:0,sens:1,showTasks:true};
 try{const sv=JSON.parse(localStorage.getItem('duelzone-save')||'null');if(sv&&typeof sv==='object')SAVE=Object.assign(SAVE,sv)}catch(e){}
 function saveGame(){try{localStorage.setItem('duelzone-save',JSON.stringify(SAVE))}catch(e){}}
-if(!SAVE.gift100m){SAVE.gift100m=true;SAVE.coins+=100000000;saveGame()}
 function dayCheck(){const d=today();if(!SAVE.tasks||SAVE.tasks.day!==d)SAVE.tasks={day:d,p:{},c:{}};if(!SAVE.event||SAVE.event.day!==d)SAVE.event={day:d,got:{}}}
 const owns=id=>!!(FREE[id]||SAVE.owned[id]);
 const RANKS=[['Bronze',0,'#cd7f32','🥉'],['Silver',600,'#c0c8d4','🥈'],['Gold',1800,'#ffcf3a','🥇'],['Platinum',4000,'#5fe0d0','💠'],['Diamond',8000,'#7fb8ff','💎'],['Onyx',14000,'#a855ff','🔮'],['Champion',22000,'#ff4f7b','👑']];
