@@ -228,6 +228,24 @@
     .pill{padding:5px 11px;font-size:13px} .iconBtn{width:34px;height:34px;font-size:16px}
     .mDock{padding:3px 8px 5px;max-width:480px} .mDock button i{font-size:18px} .mDock button{font-size:10px;padding:3px 2px}
   }
+  /* ===== v3 layout ===== */
+  #wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;width:min(1000px,96vw);max-width:none}
+  .wcard{width:auto;padding:11px 12px 10px;gap:5px;border-radius:16px;overflow:hidden;position:relative}
+  .wcard > *{position:relative}
+  .wcard::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0%,var(--c),transparent 62%);opacity:.16;pointer-events:none}
+  .wcard svg{height:36px} .wcard b{font-size:16px} .wcard small{font-size:11.5px;min-height:30px;line-height:1.3}
+  .wcard .stat{font-size:10.5px;gap:6px} .wcard .stat span{width:54px} .wcard .bar{height:5px}
+  #weapons h2{font-size:clamp(22px,5vw,34px);letter-spacing:3px}
+  @media (max-width:560px){ #wcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .wcard{padding:9px 10px} .wcard svg{height:28px} .wcard b{font-size:14px} .wcard small{display:none} .wcard .stat span{width:46px} }
+  @media (max-height:520px){
+    #wcards{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:7px;width:98vw}
+    .wcard{width:auto;padding:7px 9px;gap:3px} .wcard svg{height:22px} .wcard b{font-size:13px} .wcard .stat{font-size:9.5px} .wcard .stat span{width:44px} .wcard .bar{height:4px}
+    #weapons h2{font-size:20px} #weapons{gap:6px}
+    #dashBtn{right:14px;bottom:16px;width:64px;height:64px}
+    #nadeBtn{right:20px;bottom:90px;width:52px;height:52px;font-size:22px}
+    #abBtn{right:20px;bottom:152px;width:52px;height:52px;font-size:22px}
+    #reloadBtn{right:23px;bottom:214px;width:46px;height:46px;font-size:20px}
+  }
 </style>
 </head>
 <body>
@@ -260,7 +278,7 @@
       <div class="seg" id="mapSeg"><button data-act="map" data-m="grid">Neon Grid</button><button data-act="map" data-m="cross">Crossfire</button><button data-act="map" data-m="bunker">Bunker</button><button data-act="map" data-m="portal">Portal</button><button data-act="map" data-m="yard">Crate Yard</button><button data-act="map" data-m="bounce">🟡 Bounce Park</button><button data-act="map" data-m="ice">❄️ Frozen Lake</button></div>
       <p id="mapDesc" class="tag"></p>
       <div class="optH">🎲 MUTATOR</div>
-      <div class="seg" id="mutSeg"><button data-act="mut" data-u="none">Off</button><button data-act="mut" data-u="big">🎈 Big Heads</button><button data-act="mut" data-u="turbo">⚡ Turbo</button><button data-act="mut" data-u="inf">♾️ No Reload</button><button data-act="mut" data-u="glass">💥 Glass Cannon</button><button data-act="mut" data-u="rand">🎲 Random</button></div>
+      <div class="seg" id="mutSeg"><button data-act="mut" data-u="none">Off</button><button data-act="mut" data-u="big">🎈 Big Heads</button><button data-act="mut" data-u="turbo">⚡ Turbo</button><button data-act="mut" data-u="inf">♾️ No Reload</button><button data-act="mut" data-u="glass">💥 Glass Cannon</button><button data-act="mut" data-u="bounce">🏀 Bouncy Bullets</button><button data-act="mut" data-u="rand">🎲 Random</button></div>
       <p id="mutDesc" class="tag"></p>
       <div class="optH">🤖 BOTS</div>
       <div class="seg" id="diffSeg"><button data-act="diff" data-d="easy">😊 Easy</button><button data-act="diff" data-d="normal" class="on">😎 Normal</button><button data-act="diff" data-d="hard">😈 Hard</button></div>
@@ -296,20 +314,11 @@
     <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · mouse aims · click to shoot · <kbd>Shift</kbd> dash · <kbd>E</kbd> grenade · <kbd>R</kbd> reload · <kbd>Esc</kbd> pause
     <h3>📰 What's New</h3>
     <ul id="whatsNew">
+      <li><b>18 Dec:</b> 🏀 New mutator: <b>Bouncy Bullets!</b> Your bullets bounce off walls up to 2 times, so you can shoot around corners. Pick it under 🎲 MUTATOR on the menu.</li>
+      <li><b>11 Dec:</b> 💥 <b>Boom Barrels!</b> Shoot a red barrel to blow up enemies next to it, and set off chain reactions. Plus a new mission and the <b>Boom Master</b> achievement.</li>
+      <li><b>7 Dec:</b> 📦 <b>Supply drops</b> parachute in with a power weapon (grab it first!), arrows point to off-screen enemies, spinning team rings, punchier kills, and a cleaner gun picker and phone layout.</li>
+      <li><b>4 Dec:</b> 🪅 <b>Party Piñata!</b> A star piñata floats into matches. Pop it first for coins, health orbs and a surprise boost. Plus a new mission and the <b>Piñata Popper</b> achievement.</li>
       <li><b>28 Nov:</b> 🎉 <b>Neon Weekend</b> event! Every Saturday and Sunday you earn <b>2× coins</b>, grab a free 🎁 weekend gift on the menu, and golden 💰 <b>coin drops</b> pop up in matches. Plus the <b>Weekend Warrior</b> and <b>Gold Digger</b> achievements.</li>
-      <li><b>27 Nov:</b> 👑 New Survival boss: the <b>Hive Queen</b>! She summons 🐝 drone swarms and fires rings of stingers. She takes turns with the Titan on boss waves. Plus a new mission and the <b>Queen Slayer</b> and <b>Bug Squasher</b> achievements.</li>
-      <li><b>26 Nov:</b> 💎 New <b>Gem Grab</b> mode! Gems pop out of the middle. Grab them, and if your team holds 10 gems for 10 seconds you win. Knock out an enemy and they drop ALL their gems! Plus a new mission and the <b>Gem Hoarder</b> achievement.</li>
-      <li><b>22 Nov:</b> ❄️ New <b>Frozen Lake</b> map! Run onto the ice and you <b>slide</b> like on skates. Dash on ice for a super slide, and grenades glide further too. Plus a new mission and the <b>Ice Skater</b> achievement.</li>
-      <li><b>21 Nov:</b> 🎲 <b>Mutators</b>! Pick a party twist on the menu: 🎈 Big Heads, ⚡ Turbo, ♾️ No Reload, 💥 Glass Cannon or 🎲 Random. Plus a new mission and the <b>Party Animal</b> achievement.</li>
-      <li><b>20 Nov:</b> 💚 Defeated players drop a <b>health orb</b> (+30 HP), 💢 <b>Revenge</b> kills give bonus coins, Railgun aim laser, and all guns in Online 1v1.</li>
-      <li><b>20 Nov:</b> 🔫 4 new guns: <b>Minigun</b>, <b>Hand Cannon</b>, <b>Double Barrel</b> and the <b>Railgun</b> (shoots through enemies!). Plus ⭐ critical hits and a ❤️ low-health warning.</li>
-      <li><b>20 Nov:</b> ❄️ New gun: the <b>Frost Blaster</b>! Icy shots slow enemies down so they can't run away. Plus a new mission and the <b>Brain Freeze</b> achievement.</li>
-      <li><b>19 Nov:</b> 🟡 New <b>Bounce Park</b> map! Step on the glowing launch pads to fly across the arena. Plus a new mission and the <b>Frequent Flyer</b> achievement.</li>
-      <li><b>18 Nov:</b> 🌐 Online 1v1 with a friend on another phone (room codes)!</li>
-      <li><b>18 Nov:</b> 🔫 New <b>Gun Game</b> mode! Every kill gives you the next gun. Get a kill with all 6 to win. Plus the <b>Gun Master</b> achievement and a new mission.</li>
-      <li><b>17 Nov:</b> ⭐ Abilities, 📦 breakable crates, new <b>Crate Yard</b> map, 🎟 Neon Pass, 💬 quick chat and a spectate picker!</li>
-      <li><b>15 Nov:</b> 🦾 Titan boss, kill effects, dash trails, ranks and settings.</li>
-      <li><b>14 Nov:</b> 🧟 Survival mode, perks, killstreaks, profile and achievements.</li>
     </ul>
     <h3>⭐ Abilities</h3>
     Pick one under the guns. Phone: tap the ⭐ ability button. Computer: press <kbd>F</kbd>. Quick chat: tap 💬 (or press <kbd>T</kbd>).<br>
@@ -319,7 +328,9 @@
     <b>🔫 Gun Game:</b> everyone starts with the Assault Rifle. Each kill swaps you to the next gun: AR → SMG → Shotgun → Burst Rifle → Rockets → Sniper. Get a kill with the Sniper to win!<br>
     <b>💎 Gem Grab:</b> purple gems pop out of the gem mine in the middle. Walk over them to carry them. When your team has <b>10 gems</b>, a 10 second countdown starts. Hold on and you win! If you get knocked out you drop every gem you carry, so protect your gem carrier.<br>
     <b>🎉 Neon Weekend:</b> every Saturday and Sunday, all coins from matches are doubled. Tap the gold weekend button on the menu for a free 🎁 gift (once per weekend). Golden 💰 coin drops appear in matches: grab them before the other team steals them!<br>
-    <b>🎲 Mutators</b> change the rules for a whole match (not Online): 🎈 Big Heads (giant heads, just for laughs), ⚡ Turbo (everyone runs 40% faster and dashes more), ♾️ No Reload (never run out of ammo) and 💥 Glass Cannon (all damage doubled!).<br>
+    <b>🪅 Party Piñata:</b> shoot the floating star (not in Online). Whoever lands the last hit wins the prize for their team: health orbs, a boost, and coins if it's Blue. Follow the pink arrow to find it. Bots want it too!<br>
+    <b>💥 Boom Barrels:</b> shoot a red barrel (grenades and rockets work too) to hurt every enemy nearby. It never hurts you or your team, but enemies can set them off against you! They come back after a while. Not in Online.<br>
+    <b>🎲 Mutators</b> change the rules for a whole match (not Online): 🎈 Big Heads (giant heads, just for laughs), ⚡ Turbo (everyone runs 40% faster and dashes more), ♾️ No Reload (never run out of ammo) and 💥 Glass Cannon (all damage doubled!). New: 🏀 Bouncy Bullets, where bullets bounce off walls up to 2 times (rockets, sniper and railgun don't bounce).<br>
     Every 5th wave in Survival is a <b>BOSS WAVE</b>. The bosses take turns: the giant <b>Titan</b> (rocket blasts) and the <b>👑 Hive Queen</b>. The Queen sends out buzzing <b>drones</b> and shoots rings of purple stingers, so look for the gaps and slip through! Take her down and all her drones go POP.<br>
     Win matches to climb the <b>ranks</b>: Bronze → Silver → Gold → Platinum → Diamond → Master → Champion.<br>
     Pick a <b>perk</b> under the guns (more unlock as you level up).<br>
@@ -1009,6 +1020,66 @@ function onlineRematch(){
   me = null; fighters = []; gameMode = 'rounds';
   setState('online'); show('online'); renderOnline(); onStatus('Rematch! Waiting for your friend…');
 }
+/* ---- supply drops + hit-stop ---- */
+let airdrops = [], dropTimer = 30, hitStop = 0;
+const DROP_GUNS = ['rg', 'lmg', 'rl', 'hc', 'db'];
+function updateAirdrops(dt){
+  if (gameMode === 'online' || gameMode === 'gun') return;
+  dropTimer -= dt;
+  if (dropTimer <= 0 && airdrops.length < 1){
+    dropTimer = rand(30, 40);
+    let x = AW / 2, y = AH / 2;
+    for (let i = 0; i < 40; i++){ x = rand(520, AW - 520); y = rand(160, AH - 160); if (!inWall(x, y, 44)) break; }
+    airdrops.push({ x, y, fall: 3, t: 0, gun: DROP_GUNS[Math.floor(Math.random() * DROP_GUNS.length)] });
+    showBanner('📦 SUPPLY DROP', '#ffd166', 'A power weapon is landing. Grab it first!');
+  }
+  for (const d of airdrops){
+    if (d.fall > 0){
+      d.fall -= dt;
+      if (d.fall <= 0){ explode(d.x, d.y, '#ffd166', 18, 26); rings.push({ x: d.x, y: d.y, r: 10, max: 100, life: .5, maxl: .5, col: '#ffd166' }); const v = clamp(1 - Math.hypot(d.x - camX, d.y - camY) / 900, 0, 1); shake = Math.max(shake, 7 * v); if (v > 0) sfx(90, .35, 'square', .06 * v, -40); }
+      continue;
+    }
+    d.t += dt; lights.push({ x: d.x, y: d.y, r: 45, col: '#ffd166', life: .02, max: .04 });
+    if (d.t > 30){ d.dead = true; continue; }
+    for (const f of fighters){
+      if (!f.alive || f.remote || Math.hypot(f.x - d.x, f.y - d.y) > f.r + 22) continue;
+      const w = WEAPONS[d.gun];
+      if (!f.prevWeapon) f.prevWeapon = f.weapon;
+      f.weapon = d.gun; f.ammo = w.mag; f.reload = 0; f.cool = .2; f.burstLeft = 0; d.dead = true;
+      rings.push({ x: d.x, y: d.y, r: 10, max: 80, life: .5, maxl: .5, col: w.col });
+      if (f === me){ showBanner('📦 ' + w.name.toUpperCase() + '!', w.col, 'Power weapon until you go down'); sfx(660, .1, 'triangle', .06, 300); setTimeout(() => sfx(990, .25, 'triangle', .06, 300), 90); }
+      else addText('📦 ' + w.short, f.x, f.y - 46, w.col, 15, 1.2);
+      break;
+    }
+  }
+  airdrops = airdrops.filter(d => !d.dead);
+}
+function drawAirdrops(){
+  for (const d of airdrops){
+    const w = WEAPONS[d.gun];
+    if (d.fall > 0){
+      const k = clamp(d.fall / 3, 0, 1), py = d.y - k * 260;
+      cx.strokeStyle = hexA('#ffd166', .45 + .3 * Math.sin(time * 10)); cx.lineWidth = 2; cx.setLineDash([8, 6]); circle(d.x, d.y, 34); cx.stroke(); cx.setLineDash([]);
+      cx.fillStyle = 'rgba(0,0,0,' + (.55 - k * .35) + ')'; ellipse(d.x, d.y + 6, 24 * (1 - k * .5), 11 * (1 - k * .5)); cx.fill();
+      cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(d.x - 14, py - 12); cx.lineTo(d.x - 30, py - 46); cx.moveTo(d.x + 14, py - 12); cx.lineTo(d.x + 30, py - 46); cx.moveTo(d.x, py - 14); cx.lineTo(d.x, py - 78); cx.stroke();
+      cx.fillStyle = '#ff3b78'; cx.beginPath(); cx.arc(d.x, py - 46, 32, Math.PI, 0); cx.closePath(); cx.fill();
+      cx.fillStyle = '#ffd166'; cx.beginPath(); cx.moveTo(d.x, py - 46); cx.arc(d.x, py - 46, 32, Math.PI * 1.33, Math.PI * 1.67); cx.closePath(); cx.fill();
+      cx.drawImage(crateSprite(), d.x - 18, py - 18, 36, 36);
+      continue;
+    }
+    const bob = Math.sin(time * 3) * 3, fade = d.t > 26 ? (Math.sin(time * 18) > 0 ? 1 : .35) : 1;
+    cx.globalCompositeOperation = 'lighter';
+    const g = cx.createLinearGradient(0, d.y - 260, 0, d.y); g.addColorStop(0, 'rgba(255,209,102,0)'); g.addColorStop(1, 'rgba(255,209,102,.16)');
+    cx.globalAlpha = 1; cx.fillStyle = g; cx.fillRect(d.x - 12, d.y - 260, 24, 260);
+    glow(d.x, d.y, 60, w.col, .2);
+    cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = fade;
+    cx.strokeStyle = hexA(w.col, .8); cx.lineWidth = 2; circle(d.x, d.y, 28 + Math.sin(time * 4) * 3); cx.stroke();
+    cx.drawImage(crateSprite(), d.x - 20, d.y - 20, 40, 40);
+    drawGunIcon(d.gun, d.x - 32, d.y - 52 + bob, 64, w.col, false);
+    cx.globalAlpha = fade; cx.font = '900 11px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineWidth = 3; cx.strokeStyle = 'rgba(0,0,0,.7)'; cx.strokeText(w.name.toUpperCase(), d.x, d.y - 62 + bob); cx.fillStyle = w.col; cx.fillText(w.name.toUpperCase(), d.x, d.y - 62 + bob);
+    cx.globalAlpha = 1;
+  }
+}
 /* ---- spectating ---- */
 let specTarget = null;
 function specList(){ return fighters.filter(f => f.alive && f !== me).sort((a, b) => (a.team === me.team ? 0 : 1) - (b.team === me.team ? 0 : 1)); }
@@ -1077,9 +1148,10 @@ const MUTATORS = {
   turbo: { name: 'Turbo',        icon: '⚡', desc: 'Everyone runs 40% faster and dash recharges twice as fast.' },
   inf:   { name: 'No Reload',    icon: '♾️', desc: 'Magazines never run out. Keep that trigger down!' },
   glass: { name: 'Glass Cannon', icon: '💥', desc: 'All damage is doubled. Fights end FAST.' },
-  rand:  { name: 'Random',       icon: '🎲', desc: 'A surprise mutator every match.' }
+  bounce: { name: 'Bouncy Bullets', icon: '🏀', desc: 'Bullets bounce off walls up to 2 times. Try some bank shots!' },
+  rand: { name: 'Random',       icon: '🎲', desc: 'A surprise mutator every match.' }
 };
-const MUT_POOL = ['big', 'turbo', 'inf', 'glass'];
+const MUT_POOL = ['big', 'turbo', 'inf', 'glass', 'bounce'];
 let mutPick = 'none', activeMut = 'none';
 try { mutPick = localStorage.getItem('nc_mut') || 'none'; if (!MUTATORS[mutPick]) mutPick = 'none'; } catch(e){}
 const mutOn = id => activeMut === id && gameMode !== 'online';
@@ -1147,7 +1219,7 @@ function updateStreaks(dt){
       rings.push({ x: st.x, y: st.y, r: 10, max: R + 10, life: .5, maxl: .5, col: '#ffcf7a' });
       const vol = clamp(1 - Math.hypot(st.x - camX, st.y - camY) / 1100, 0, 1); shake = Math.max(shake, 14 * vol);
       if (vol > 0){ sfx(60, .6, 'sawtooth', .08 * vol, -30); sfx(130, .3, 'square', .05 * vol, -90); }
-      damageCratesAt(st.x, st.y, R, 60, true);
+      damageCratesAt(st.x, st.y, R, 60, true); damageBarrelsAt(st.x, st.y, R, me);
       for (const f of fighters){ if (!f.alive || f.team === me.team) continue; const d = Math.hypot(f.x - st.x, f.y - st.y); if (d < R + f.r) hurt(f, { dmg: Math.round(80 * (1 - clamp(d / R, 0, 1)) + 25), owner: me, wk: 'air', x: st.x, y: st.y, sx: st.x, sy: st.y }); }
     }
   }
@@ -1316,6 +1388,8 @@ const ACH = [
   { id: 'gem',    name: 'Gem Hoarder',   desc: 'Grab 200 gems in Gem Grab',      goal: 200, val: () => stats.gems || 0, reward: 250 },
   { id: 'wkend',  name: 'Weekend Warrior', desc: 'Play 5 matches on a Neon Weekend', goal: 5, val: () => stats.wkMatches || 0, reward: 300 },
   { id: 'gold15', name: 'Gold Digger',   desc: 'Grab 15 💰 coin drops on Neon Weekends', goal: 15, val: () => stats.coinDrops || 0, reward: 250 },
+  { id: 'pinata', name: 'Piñata Popper', desc: 'Pop 10 party piñatas',           goal: 10,  val: () => stats.pinatas || 0, reward: 250 },
+  { id: 'barrel', name: 'Boom Master',   desc: 'Knock out 10 enemies with boom barrels', goal: 10, val: () => stats.barrelKills || 0, reward: 250 },
   { id: 'lvl10',  name: 'Veteran',       desc: 'Reach level 10',                 goal: 10,  val: () => level, reward: 400 }
 ];
 function checkAch(){
@@ -1380,7 +1454,9 @@ const MISSION_POOL = [
   { id: 'mutkill', text: 'Get 8 kills with a mutator on',     goal: 8,    ev: 'mutkill', reward: 110 },
   { id: 'icekill', text: 'Get 6 kills on Frozen Lake',         goal: 6,    ev: 'icekill', reward: 110 },
   { id: 'gems',    text: 'Grab 25 gems in Gem Grab',           goal: 25,   ev: 'gem',   reward: 110 },
-  { id: 'drones',  text: 'Squash 8 Hive Queen drones in Survival', goal: 8, ev: 'drone', reward: 120 }
+  { id: 'drones',  text: 'Squash 8 Hive Queen drones in Survival', goal: 8, ev: 'drone', reward: 120 },
+  { id: 'pinata',  text: 'Pop 2 party piñatas',                goal: 2,    ev: 'pinata', reward: 120 },
+  { id: 'barrel',  text: 'Set off 8 boom barrels',             goal: 8,    ev: 'barrel', reward: 110 }
 ];
 function todayKey(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 let missions = null;
@@ -1497,8 +1573,9 @@ function startRound(){
     if (f.ai){ f.ai.target = null; f.ai.wander = null; f.ai.wanderT = 0; f.ai.react = .6; f.ai.lx = x; f.ai.ly = y; }
   }
   packs = PACK_SPOTS.map(([x, y]) => ({ x, y, active: true, t: 0 }));
+  airdrops = []; dropTimer = rand(24, 32); for (const f of fighters) f.prevWeapon = null;
   camX = me.x; camY = me.y;
-  countdown = 3; resetCrates(); barriersAb = []; gems = []; gemMineT = 2; gemCd = { team: null, t: 0 }; specTarget = null; me.abCd = 0; me.cloak = 0; me.rage = 0;
+  countdown = 3; pinata = null; pinTimer = rand(9, 13); resetCrates(); barriersAb = []; gems = []; gemMineT = 2; gemCd = { team: null, t: 0 }; specTarget = null; me.abCd = 0; me.cloak = 0; me.rage = 0; resetBarrels();
   document.getElementById('abBtn').textContent = abOf(myAbility).icon;
   if (gameMode === 'surv'){ surv.breakT = 1; teamScore.blue = 0; teamScore.red = 0; }
   setState('play');
@@ -1709,6 +1786,123 @@ function drawGemHud(){
     cx.strokeText(t2, W / 2, y); cx.fillStyle = '#e0b3ff'; cx.fillText(t2, W / 2, y);
   }
 }
+/* ---------- party pinata: a floating star that bursts into prizes ---------- */
+const PIN_HP = 260, PIN_R = 24, PIN_COLS = ['#ff4fd8', '#ffd166', '#3df5ff', '#3dffb0', '#ff8a3d', '#b388ff'];
+let pinata = null, pinTimer = 10;
+function spawnPinata(){
+  let x = 0, y = 0, ok = false;
+  for (let i = 0; i < 60 && !ok; i++){ x = rand(600, AW - 600); y = rand(250, AH - 250); ok = !inWall(x, y, 50); }
+  if (!ok) return;
+  pinata = { x, y, vx: rand(-35, 35), vy: rand(-35, 35), hp: PIN_HP, t: 0, hitT: 0 };
+  rings.push({ x, y, r: 6, max: 90, life: .6, maxl: .6, col: '#ff4fd8' });
+  showBanner('🪅 PIÑATA TIME!', '#ff7bf2', 'Pop it first to win the prize');
+}
+function updatePinata(dt){
+  if (gameMode === 'online') return;
+  if (!pinata){ pinTimer -= dt; if (pinTimer <= 0){ pinTimer = 4; spawnPinata(); } return; }
+  const p = pinata; p.t += dt; p.hitT -= dt;
+  if (inWall(p.x + p.vx * dt, p.y, PIN_R) || Math.abs(p.x + p.vx * dt - AW / 2) > 420) p.vx *= -1; else p.x += p.vx * dt;
+  if (inWall(p.x, p.y + p.vy * dt, PIN_R) || Math.abs(p.y + p.vy * dt - AH / 2) > 420) p.vy *= -1; else p.y += p.vy * dt;
+}
+function candy(x, y, n){ for (let i = 0; i < n; i++){ const a = Math.random() * TAU, sp = rand(80, 280); parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(.5, 1.2), max: 1.2, col: PIN_COLS[i % PIN_COLS.length], size: rand(3, 6) }); } }
+function damagePinata(dmg, k){
+  const p = pinata; if (!p || !k || state !== 'play' || dmg <= 0) return;
+  p.hp -= dmg; p.hitT = .1; candy(p.x, p.y, 3);
+  if (k === me){ hitMarker = .15; sfx(900 + (1 - p.hp / PIN_HP) * 700, .05, 'triangle', .04, 200); }
+  if (p.hp > 0) return;
+  pinata = null; pinTimer = rand(28, 38);
+  candy(p.x, p.y, 70); rings.push({ x: p.x, y: p.y, r: 10, max: 150, life: .6, maxl: .6, col: '#ffd166' });
+  for (let i = 0; i < 3; i++){ const a = i * TAU / 3, x = p.x + Math.cos(a) * 46, y = p.y + Math.sin(a) * 46; if (!inWall(x, y, 14)) packs.push({ x, y, active: true, t: 0, orb: true, life: 12 }); }
+  const prize = ['speed', 'dmg', 'shield'][Math.floor(Math.random() * 3)], pt = PU_TYPES[prize];
+  if (k.alive){ if (prize === 'speed') k.buffSpeed = pt.dur; else if (prize === 'dmg') k.buffDmg = pt.dur; else k.shield = 50; addText(pt.icon + ' ' + pt.name, k.x, k.y - 50, pt.col, 17, 1.4); }
+  const mine = k.team === me.team;
+  showBanner('🪅 POPPED!', mine ? '#ffd166' : '#ff6b78', k === me ? 'You got it! Candy, coins and prizes!' : k.name + (mine ? ' got it for your team!' : ' got the prize. Get the next one!'));
+  if (mine){ addCoins(30, p.x, p.y - 40); addXP(30); }
+  if (k === me){ stats.pinatas = (stats.pinatas || 0) + 1; missionEvent('pinata', 1); checkAch(); }
+  [784, 988, 1175, 1568].forEach((f, i) => setTimeout(() => sfx(f, .14, 'square', .04), i * 70));
+}
+function drawPinata(){
+  const p = pinata; if (!p) return;
+  const bob = Math.sin(time * 4) * 4, sc = Math.min(1, p.t * 3) * (p.hitT > 0 ? 1.15 : 1);
+  cx.fillStyle = 'rgba(0,0,0,.4)'; ellipse(p.x + 4, p.y + 28, 22, 8); cx.fill();
+  cx.save(); cx.translate(p.x, p.y + bob); cx.scale(sc, sc); cx.rotate(Math.sin(time * 2.2) * .35);
+  for (let i = 0; i < 6; i++){
+    const a = i * TAU / 6; cx.fillStyle = PIN_COLS[i];
+    cx.beginPath(); cx.moveTo(Math.cos(a - .45) * 18, Math.sin(a - .45) * 18); cx.lineTo(Math.cos(a) * 38, Math.sin(a) * 38); cx.lineTo(Math.cos(a + .45) * 18, Math.sin(a + .45) * 18); cx.fill();
+  }
+  circle(0, 0, 21); cx.fillStyle = p.hitT > 0 ? '#ffffff' : '#ff4fd8'; cx.fill(); cx.strokeStyle = '#ffffff'; cx.lineWidth = 2; cx.stroke();
+  cx.strokeStyle = '#ffd166'; cx.lineWidth = 4; circle(0, 0, 14); cx.stroke();
+  cx.fillStyle = '#2a0b30'; circle(-6, -3, 2.6); cx.fill(); circle(6, -3, 2.6); cx.fill();
+  cx.strokeStyle = '#2a0b30'; cx.lineWidth = 2; cx.beginPath(); cx.arc(0, 2, 6, .3, Math.PI - .3); cx.stroke();
+  cx.restore();
+  cx.fillStyle = 'rgba(5,7,18,.75)'; cx.fillRect(p.x - 26, p.y - 52, 52, 7);
+  cx.fillStyle = '#ff7bf2'; cx.fillRect(p.x - 25, p.y - 51, 50 * Math.max(0, p.hp) / PIN_HP, 5);
+  // pink arrow next to you when the pinata is far away
+  if (me && me.alive){ const d = Math.hypot(p.x - me.x, p.y - me.y); if (d > 260){ cx.save(); cx.translate(me.x, me.y); cx.rotate(Math.atan2(p.y - me.y, p.x - me.x)); cx.fillStyle = '#ff7bf2'; cx.beginPath(); cx.moveTo(74, 0); cx.lineTo(58, -9); cx.lineTo(58, 9); cx.fill(); cx.restore(); } }
+}
+/* ---------- boom barrels: shoot one and it blows up the other team (not Online) ---------- */
+const BAR_R = 16, BAR_BLAST = 135, BAR_HP = 30;
+let barrels = [], barHint = 0;
+function resetBarrels(){
+  barrels = []; barHint = 10; if (gameMode === 'online') return;
+  const near = (list, x, y, d) => list.some(p => Math.hypot(p[0] - x, p[1] - y) < d);
+  for (let i = 0; i < 300 && barrels.length < 6; i++){
+    const x = rand(430, 840), y = rand(90, AH - 90), spots = [[x, y], [AW - x, AH - y]];
+    if (spots.some(([a, b]) => inWall(a, b, 40) || near(CRATE_SPOTS, a, b, 55) || near(PACK_SPOTS, a, b, 70) || near(PADS, a, b, 80) || PORTALS.some(p => near(p.slice(0, 2), a, b, 80)) || barrels.some(o => Math.hypot(o.x - a, o.y - b) < 220))) continue;
+    for (const [a, b] of spots) barrels.push({ x: a, y: b, hp: BAR_HP, fuse: 0, gone: 0, hitT: 0, by: null });
+  }
+}
+function damageBarrel(br, dmg, by){
+  if (br.gone > 0 || br.fuse > 0 || !by || state !== 'play') return;
+  br.hp -= dmg; br.hitT = .1; br.by = by; spark(br.x, br.y, '#ffb347', 4);
+  if (br.hp <= 0){ br.fuse = .22; if (by === me) sfx(1500, .12, 'square', .04, 500); }
+}
+function damageBarrelsAt(x, y, R, by){ for (const br of barrels) if (Math.hypot(br.x - x, br.y - y) < R + BAR_R) damageBarrel(br, BAR_HP, by); }
+function boomBarrel(br){
+  const by = br.by, x = br.x, y = br.y; br.gone = 18;
+  explode(x, y, '#ff8a3d', 34, 36); explode(x, y, '#ffd166', 12, 14); decal(x, y, '#ff6b3d', true);
+  rings.push({ x, y, r: 10, max: BAR_BLAST, life: .5, maxl: .5, col: '#ffcf7a' });
+  addText('BOOM!', x, y - 30, '#ffd166', 28, .9);
+  const vol = clamp(1 - Math.hypot(x - camX, y - camY) / 1100, 0, 1); shake = Math.max(shake, 13 * vol);
+  if (vol > 0){ sfx(75, .55, 'sawtooth', .09 * vol, -40); sfx(190, .3, 'square', .05 * vol, -140); }
+  damageCratesAt(x, y, BAR_BLAST, 60, by === me); damageBarrelsAt(x, y, BAR_BLAST, by);
+  if (pinata && Math.hypot(pinata.x - x, pinata.y - y) < BAR_BLAST) damagePinata(90, by);
+  if (by === me){ missionEvent('barrel', 1); }
+  for (const f of fighters){
+    if (!f.alive || f.team === by.team) continue;
+    const d = Math.hypot(f.x - x, f.y - y);
+    if (d >= BAR_BLAST + f.r || !los(x, y, f.x, f.y)) continue;
+    hurt(f, { dmg: Math.round(70 * (1 - clamp(d / BAR_BLAST, 0, 1)) + 25), owner: by, wk: 'barrel', x, y, sx: x, sy: y });
+    if (by === me && !f.alive){ stats.barrelKills = (stats.barrelKills || 0) + 1; checkAch(); }
+  }
+}
+function updateBarrels(dt){
+  barHint -= dt;
+  for (const br of barrels){
+    br.hitT -= dt;
+    if (br.gone > 0){ br.gone -= dt; if (br.gone <= 0){ if (fighters.some(f => f.alive && Math.hypot(f.x - br.x, f.y - br.y) < 70)) br.gone = 1; else { br.hp = BAR_HP; rings.push({ x: br.x, y: br.y, r: 4, max: 34, life: .4, maxl: .4, col: '#ff6b3d' }); } } continue; }
+    if (br.fuse > 0){ br.fuse -= dt; if (br.fuse <= 0) boomBarrel(br); continue; }
+    for (const f of fighters){ if (!f.alive) continue; const dx = f.x - br.x, dy = f.y - br.y, d = Math.hypot(dx, dy), m = f.r + BAR_R; if (d > 0 && d < m){ f.x = br.x + dx / d * m; f.y = br.y + dy / d * m; collide(f); } }
+  }
+}
+/* a barrel worth shooting: you can see it and an enemy is standing next to it */
+function boomTarget(range){
+  return barrels.find(br => br.gone <= 0 && br.fuse <= 0 && Math.hypot(br.x - me.x, br.y - me.y) < range && los(me.x, me.y, br.x, br.y) &&
+    fighters.some(o => o.alive && o.team !== me.team && !(o.cloak > 0) && Math.hypot(o.x - br.x, o.y - br.y) < BAR_BLAST * .75 && los(br.x, br.y, o.x, o.y))) || null;
+}
+function drawBarrels(){
+  for (const br of barrels){
+    if (br.gone > 0) continue;
+    const lit = br.fuse > 0, sc = lit ? 1.25 : br.hitT > 0 ? 1.12 : 1;
+    cx.fillStyle = 'rgba(0,0,0,.45)'; ellipse(br.x + 4, br.y + 7, 17, 12); cx.fill();
+    cx.save(); cx.translate(br.x, br.y); cx.scale(sc, sc);
+    circle(0, 0, BAR_R); cx.fillStyle = lit ? '#fff4c2' : '#d9362f'; cx.fill(); cx.strokeStyle = '#ffd166'; cx.lineWidth = 2.5; cx.stroke();
+    circle(0, 0, 10.5); cx.strokeStyle = 'rgba(0,0,0,.45)'; cx.lineWidth = 2; cx.stroke();
+    cx.font = '13px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#fff'; cx.fillText('💥', 0, 1);
+    cx.restore();
+    if (barHint > 0){ cx.font = '900 11px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineWidth = 3; cx.strokeStyle = 'rgba(0,0,0,.7)'; const ty = br.y - 28 + Math.sin(time * 6) * 2; cx.strokeText('SHOOT ME!', br.x, ty); cx.fillStyle = '#ffd166'; cx.fillText('SHOOT ME!', br.x, ty); }
+  }
+}
 /* ---------- bounce pads ---------- */
 const PAD_SPEED = 1050, PAD_TIME = .34;
 function updatePads(dt){
@@ -1828,7 +2022,7 @@ function hurt(v, b){
   spark(v.x, v.y, v.color, 6);
   if (b.owner === me){ hitMarker = .15; sfx(1400, .04, 'square', .03); }
   if (v === me){ shake = Math.max(shake, 8); sfx(150, .1, 'sawtooth', .05, -70); hitDirs.push({ a: Math.atan2(b.owner.y - me.y, b.owner.x - me.x), t: 1 }); if (hitDirs.length > 6) hitDirs.shift(); }
-  if (v.hp <= 0) kill(v, b.owner, b.wk === 'nade' ? '💣' : b.wk === 'sentry' ? '🤖' : b.wk === 'air' ? '✈️' : null);
+  if (v.hp <= 0) kill(v, b.owner, b.wk === 'nade' ? '💣' : b.wk === 'sentry' ? '🤖' : b.wk === 'air' ? '✈️' : b.wk === 'barrel' ? '💥' : null);
   else if (v.bot && Math.random() < DIFF[difficulty].dash) dash(v, -Math.sin(v.a) * v.ai.strafe, Math.cos(v.a) * v.ai.strafe);
 }
 function showBanner(txt, col, sub){
@@ -1837,6 +2031,8 @@ function showBanner(txt, col, sub){
 }
 function kill(v, k, label){
   v.alive = false; v.hp = 0; v.deaths++; v.respawn = 3; v.killer = k;
+  if (v.prevWeapon){ v.weapon = v.prevWeapon; v.prevWeapon = null; }
+  if (k === me && v !== me) hitStop = .07;
   if (v === me){ me.lifeKills = 0; stats.deaths++; saveStats(); }
   if (k){
     k.kills++; k.roundKills++;
@@ -1846,7 +2042,7 @@ function kill(v, k, label){
     else if (k === me && k.streak === 3) showBanner('TRIPLE KILL', '#ffb347');
     else if (k === me && k.streak === 2) showBanner('DOUBLE KILL', '#ffd166');
     if (k === me){
-      addXP(25); missionEvent('kill', 1, label === '💣' ? 'nade' : me.weapon); if (k.streak === 2) missionEvent('double', 1); if (activeMut !== 'none') missionEvent('mutkill', 1); if (loadedMap === 'ice') missionEvent('icekill', 1);
+      addXP(25); missionEvent('kill', 1, label === '💣' ? 'nade' : label === '💥' ? 'barrel' : me.weapon); if (k.streak === 2) missionEvent('double', 1); if (activeMut !== 'none') missionEvent('mutkill', 1); if (loadedMap === 'ice') missionEvent('icekill', 1);
       const gun = label === '💣' ? 'nade' : (label ? 'other' : me.weapon);
       stats.kills++; stats.gunKills[gun] = (stats.gunKills[gun] || 0) + 1; if (gun === 'nade') stats.nadeKills++;
       me.lifeKills++; stats.bestStreak = Math.max(stats.bestStreak, me.lifeKills); streakReward(me.lifeKills);
@@ -1926,8 +2122,10 @@ function playerNade(){
 }
 function detonate(n){
   damageCratesAt(n.x, n.y, n.R || NADE_R, 60, n.owner === me);
+  if (!n.visual) damageBarrelsAt(n.x, n.y, n.R || NADE_R, n.owner);
   explode(n.x, n.y, '#ffb347', 40, 46); explode(n.x, n.y, '#fff', 14, 16); decal(n.x, n.y, '#ff7b3a', true);
   const NR = n.R || NADE_R;
+  if (pinata && !n.visual && Math.hypot(pinata.x - n.x, pinata.y - n.y) < NR) damagePinata(100, n.owner);
   rings.push({ x: n.x, y: n.y, r: 10, max: NR, life: .5, maxl: .5, col: '#ffcf7a' });
   for (let i = 0; i < 8; i++){ const a = Math.random() * TAU; smoke.push({ x: n.x, y: n.y, vx: Math.cos(a) * rand(20, 90), vy: Math.sin(a) * rand(20, 90), r: rand(10, 20), life: rand(1, 1.8), max: 1.8 }); }
   const dc = Math.hypot(n.x - camX, n.y - camY), vol = clamp(1 - dc / 1100, 0, 1);
@@ -1953,7 +2151,9 @@ function updateNades(dt){
 }
 function rocketBoom(b){
   const R = 115; damageCratesAt(b.x, b.y, R, 60, b.owner === me);
+  if (!b.visual) damageBarrelsAt(b.x, b.y, R, b.owner);
   if (b.visual){ explode(b.x, b.y, '#ff8a3d', 32, 38); rings.push({ x: b.x, y: b.y, r: 8, max: R, life: .45, maxl: .45, col: '#ffb070' }); const vv = clamp(1 - Math.hypot(b.x - camX, b.y - camY) / 1100, 0, 1); shake = Math.max(shake, 10 * vv); if (vv > 0) sfx(80, .5, 'sawtooth', .08 * vv, -45); return; }
+  if (pinata && Math.hypot(pinata.x - b.x, pinata.y - b.y) < R + PIN_R) damagePinata(90, b.owner);
   explode(b.x, b.y, '#ff8a3d', 32, 38); explode(b.x, b.y, '#fff', 10, 12); decal(b.x, b.y, '#ff6b3d', true);
   rings.push({ x: b.x, y: b.y, r: 8, max: R, life: .45, maxl: .45, col: '#ffb070' });
   for (let i = 0; i < 6; i++){ const a = Math.random() * TAU; smoke.push({ x: b.x, y: b.y, vx: Math.cos(a) * rand(20, 80), vy: Math.sin(a) * rand(20, 80), r: rand(10, 18), life: rand(.9, 1.6), max: 1.6 }); }
@@ -2111,6 +2311,8 @@ function botUpdate(f, dt){
   }
   // Gem Grab: go pick up gems when nobody is in sight (or one is very close)
   if (gameMode === 'gem' && ai.wanderT <= 0){ let bg = null, bd = ai.vis ? 130 : 900; for (const g of gems){ const d = Math.hypot(g.x - f.x, g.y - f.y); if (d < bd && !inWall(g.x, g.y, 10)){ bd = d; bg = g; } } if (bg){ ai.wander = { x: bg.x, y: bg.y }; ai.wanderT = .8; } else if (!ai.vis && (f.gems || 0) < 3 && Math.hypot(f.x - AW / 2, f.y - AH / 2) > 330){ const p = randomOpenPoint(); if (Math.hypot(p.x - AW / 2, p.y - AH / 2) < 380){ ai.wander = p; ai.wanderT = 1.5; } } }
+  // race for supply drops
+  if (ai.wanderT <= 0){ for (const d of airdrops) if (d.fall <= 0 && Math.hypot(d.x - f.x, d.y - f.y) < 700){ ai.wander = { x: d.x, y: d.y }; ai.wanderT = 1.5; break; } }
   // grab nearby power-ups when nobody is in sight
   if (!ai.vis && ai.wanderT <= 0){ for (const p of powerups) if (Math.hypot(p.x - f.x, p.y - f.y) < 600){ ai.wander = { x: p.x, y: p.y }; ai.wanderT = 1.2; break; } }
   // go heal if hurt and a pack is nearby
@@ -2122,6 +2324,11 @@ function botUpdate(f, dt){
     if (n.team === f.team) continue;
     const dx = f.x - n.x, dy = f.y - n.y, d = Math.hypot(dx, dy) || 1;
     if (d < NADE_R + 30){ mx += dx / d * 2.2; my += dy / d * 2.2; if (d < 70 && f.dashCd <= 0 && Math.random() < DIFF[difficulty].dash * .1) dash(f, dx, dy); }
+  }
+  // take a shot at the pinata when no enemy is in sight (after a head start for you)
+  if (pinata && pinata.t > 4 && !ai.vis){
+    const d = Math.hypot(pinata.x - f.x, pinata.y - f.y);
+    if (d < w.range * .8 && los(f.x, f.y, pinata.x, pinata.y)){ const want = Math.atan2(pinata.y - f.y, pinata.x - f.x); f.a += clamp(angDiff(f.a, want), -12 * dt, 12 * dt); if (Math.abs(angDiff(f.a, want)) < .12) shoot(f); }
   }
   // get back inside the zone
   if (Math.hypot(f.x - AW / 2, f.y - AH / 2) > zoneR() - 70){ const [zx, zy] = pathDir(f, AW / 2, AH / 2); mx = mx * .3 + zx * 1.5; my = my * .3 + zy * 1.5; }
@@ -2232,6 +2439,8 @@ function playerUpdate(dt){
       const d = Math.hypot(o.x - me.x, o.y - me.y);
       if (d < w.range * .92 && d < td && los(me.x, me.y, o.x, o.y)){ td = d; tgt = o; }
     }
+    if (!tgt && pinata && Math.hypot(pinata.x - me.x, pinata.y - me.y) < w.range * .92 && los(me.x, me.y, pinata.x, pinata.y)) tgt = pinata;
+    { const br = boomTarget(w.range * .92); if (br && Math.hypot(br.x - me.x, br.y - me.y) < td + 90) tgt = br; } // never ignore a much closer enemy
     if (tgt) me.a += clamp(angDiff(me.a, Math.atan2(tgt.y - me.y, tgt.x - me.x)), -6 * dt, 6 * dt);
     else if (Math.hypot(mx, my) > .2) me.a += clamp(angDiff(me.a, Math.atan2(my, mx)), -8 * dt, 8 * dt);
   }
@@ -2245,6 +2454,8 @@ function playerUpdate(dt){
       if (Math.abs(angDiff(me.a, Math.atan2(o.y - me.y, o.x - me.x))) < Math.max(tol, Math.atan2(o.r, d)) && los(me.x, me.y, o.x, o.y)){ firing = true; break; }
     }
   }
+  if (!firing && pinata){ const d = Math.hypot(pinata.x - me.x, pinata.y - me.y); if (d < w.range * .92 && Math.abs(angDiff(me.a, Math.atan2(pinata.y - me.y, pinata.x - me.x))) < Math.atan2(PIN_R, d) && los(me.x, me.y, pinata.x, pinata.y)) firing = true; }
+  if (!firing){ const br = boomTarget(w.range * .92); if (br && Math.abs(angDiff(me.a, Math.atan2(br.y - me.y, br.x - me.x))) < Math.atan2(BAR_R, Math.hypot(br.x - me.x, br.y - me.y))) firing = true; }
   if (firing) shoot(me);
   moveFighter(me, mx, my, dt);
 }
@@ -2334,6 +2545,9 @@ function update(dt){
   if (state === 'play' && countdown <= 0 && isRespawnMode()) updateObjective(dt);
   if (state === 'play' && countdown <= 0 && gameMode === 'surv') updateSurvival(dt);
   if (state === 'play' && countdown <= 0 && gameMode === 'gem') updateGems(dt);
+  if (state === 'play' && countdown <= 0) updatePinata(dt);
+  if (state === 'play' && countdown <= 0) updateAirdrops(dt);
+  if (state === 'play' && countdown <= 0) updateBarrels(dt);
   if (state === 'play' || state === 'end') updateStreaks(dt);
   if (state === 'play' && countdown <= 0 && gameMode === 'rounds'){
     const before = roundClock; roundClock += dt;
@@ -2395,7 +2609,9 @@ function update(dt){
     if (b.wk === 'rl' && Math.random() < .8) smoke.push({ x: b.x - b.vx * .02 + rand(-3, 3), y: b.y - b.vy * .02 + rand(-3, 3), vx: rand(-15, 15), vy: rand(-15, 15), r: rand(4, 7), life: rand(.5, .9), max: .9 });
     const nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
     let tHit = 1, who = null;
-    for (const w of SOLID){ const t = segRect(b.x, b.y, nx, ny, w); if (t !== null && t < tHit){ tHit = t; who = null; } }
+    let wallHit = null;
+    for (const w of SOLID){ const t = segRect(b.x, b.y, nx, ny, w); if (t !== null && t < tHit){ tHit = t; who = null; wallHit = w; } }
+    const wallT = tHit;
     let crateHit = null;
     for (const c of crates){ if (c.hp <= 0) continue; const t = segRect(b.x, b.y, nx, ny, crateRect(c)); if (t !== null && t < tHit){ tHit = t; crateHit = c; } }
     for (const br of barriersAb){ if (br.team === b.owner.team) continue; const [x1, y1, x2, y2] = barrierEnds(br); const t = segX(b.x, b.y, nx, ny, x1, y1, x2, y2); if (t !== null && t < tHit){ tHit = t; crateHit = null; br.flash = .1; } }
@@ -2404,11 +2620,23 @@ function update(dt){
       const t = segCircle(b.x, b.y, nx, ny, f.x, f.y, f.r + 2);
       if (t !== null && t < tHit){ tHit = t; who = f; }
     }
+    let pinHit = false;
+    if (pinata && !b.visual){ const t = segCircle(b.x, b.y, nx, ny, pinata.x, pinata.y, PIN_R + 4); if (t !== null && t < tHit){ tHit = t; who = null; crateHit = null; pinHit = true; } }
+    let barHit = null;
+    if (!b.visual) for (const br of barrels){ if (br.gone > 0) continue; const t = segCircle(b.x, b.y, nx, ny, br.x, br.y, BAR_R + 2); if (t !== null && t < tHit){ tHit = t; who = null; crateHit = null; pinHit = false; barHit = br; } }
     b.px = b.x; b.py = b.y;
     b.x += (nx - b.x) * tHit; b.y += (ny - b.y) * tHit;
     b.life -= dt;
     if (tHit < 1 && who && !b.visual && WEAPONS[b.wk] && WEAPONS[b.wk].pierce){ hurt(who, b); (b.hitSet || (b.hitSet = [])).push(who); b.dmg = Math.round(b.dmg * .8); spark(b.x, b.y, '#00ffa3', 10); continue; }
-    if (tHit < 1){ b.dead = true; if (b.wk === 'rl') rocketBoom(b); else if (who){ if (b.visual) spark(b.x, b.y, b.col, 6); else hurt(who, b); } else if (crateHit) damageCrate(crateHit, b.dmg, b.owner === me); else { spark(b.x, b.y, b.col, 5); if (Math.random() < .5) decal(b.x, b.y, b.col, false); } }
+    if (tHit < 1 && wallHit && tHit === wallT && mutOn('bounce') && !b.visual && !['rl', 'sr', 'rg'].includes(b.wk) && (b.bn || 0) < 2){
+      // Bouncy Bullets: flip the bullet off the wall it hit
+      const w = wallHit, dl = Math.abs(b.x - w.x), dr = Math.abs(b.x - w.x - w.w), dtp = Math.abs(b.y - w.y), dbt = Math.abs(b.y - w.y - w.h), m = Math.min(dl, dr, dtp, dbt);
+      if (m === dl || m === dr) b.vx = -b.vx; else b.vy = -b.vy;
+      const sp = Math.hypot(b.vx, b.vy) || 1; b.x += b.vx / sp * 2; b.y += b.vy / sp * 2; b.bn = (b.bn || 0) + 1;
+      spark(b.x, b.y, '#ffd166', 4); const bv = clamp(1 - Math.hypot(b.x - camX, b.y - camY) / 900, 0, 1); if (bv > 0) sfx(900 + b.bn * 250, .05, 'sine', .03 * bv, 300);
+      continue;
+    }
+    if (tHit < 1){ b.dead = true; if (b.wk === 'rl') rocketBoom(b); else if (who){ if (b.visual) spark(b.x, b.y, b.col, 6); else hurt(who, b); } else if (barHit) damageBarrel(barHit, b.dmg, b.owner); else if (pinHit) damagePinata(b.dmg, b.owner); else if (crateHit) damageCrate(crateHit, b.dmg, b.owner === me); else { spark(b.x, b.y, b.col, 5); if (Math.random() < .5) decal(b.x, b.y, b.col, false); } }
     if (b.life <= 0 && !b.dead){ b.dead = true; if (b.wk === 'rl') rocketBoom(b); }
   }
   bullets = bullets.filter(b => !b.dead);
@@ -3036,6 +3264,7 @@ function drawFighter(f){
   }
   // shadow + team light
   cx.fillStyle = 'rgba(0,0,0,.45)'; ellipse(f.x + 5, f.y + 8, f.r + 3, f.r * .85); cx.fill();
+  { cx.save(); cx.translate(f.x, f.y); cx.rotate(time * (f.team === 'blue' ? 1.2 : -1.2)); cx.strokeStyle = hexA(TEAM_COL[f.team], f === me ? .8 : .45); cx.lineWidth = f === me ? 2.5 : 2; cx.setLineDash([9, 7]); circle(0, 0, f.r * (f.r / 16) + 9); cx.stroke(); cx.setLineDash([]); cx.restore(); }
   cx.globalCompositeOperation = 'lighter'; glow(f.x, f.y, 50, col, .18);
   cx.save(); cx.translate(f.x, f.y + f.r + 10); cx.scale(.7, 1.9); glow(0, 0, 16, col, .22); cx.restore();
   cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
@@ -3128,6 +3357,7 @@ function crateSprite(){
   });
 }
 function drawCrates(){
+  drawAirdrops();
   const spr = crateSprite();
   for (const c of crates){
     if (c.hp <= 0) continue;
@@ -3165,7 +3395,7 @@ function drawIceFx(){
   cx.globalAlpha = 1;
 }
 function drawUnder(){
-  drawHill(); drawPortals(); drawPads(); drawIceFx(); drawCrates(); drawGems();
+  drawHill(); drawPortals(); drawPads(); drawIceFx(); drawCrates(); drawBarrels(); drawGems(); drawPinata();
   // casings and smoke sit on the floor under the players
   for (const c of casings){
     cx.save(); cx.translate(c.x, c.y); cx.rotate(c.rot); cx.globalAlpha = Math.min(1, c.life);
@@ -3360,6 +3590,8 @@ function drawLighting(sx, sy){
   for (const f of fighters) if (f.alive) L(f.x, f.y, 200, .95);
   for (const p of packs) if (p.active) L(p.x, p.y, 110, .7);
   for (const p of powerups) L(p.x, p.y, 140, .9);
+  if (pinata) L(pinata.x, pinata.y, 130, .85);
+  for (const br of barrels) if (br.gone <= 0) L(br.x, br.y, 70, .6);
   for (const [a, b] of PORTALS){ L(a[0], a[1], 120, .8); L(b[0], b[1], 120, .8); }
   for (const [px, py] of PADS) L(px, py, 100, .7);
   for (const r of ICE) L(r.x + r.w / 2, r.y + r.h / 2, Math.max(r.w, r.h) * .62, .45);
@@ -3553,7 +3785,8 @@ function drawHud(){
   }
   // loadouts under the scoreboard: who is holding what
   const blues = fighters.filter(f => f.team === 'blue'), reds = gameMode === 'surv' ? [] : fighters.filter(f => f.team === 'red');
-  const nRows = Math.max(1, blues.length, reds.length), lw = Math.min(W - 16, 310), lx = W / 2 - lw / 2, ly = 74, lh = nRows * 22 + 8;
+  const compactHud = H < 520, nRows = Math.max(1, blues.length, reds.length), lw = Math.min(W - 16, 310), lx = W / 2 - lw / 2, ly = 74, lh = compactHud ? 0 : nRows * 22 + 8;
+  if (!compactHud){
   panel(lx, ly, lw, lh, 10);
   cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(W / 2 - .5, ly + 5, 1, lh - 10);
   cx.font = '900 10px system-ui,sans-serif'; cx.textAlign = 'center'; cx.fillStyle = 'rgba(232,236,255,.55)'; cx.fillText('VS', W / 2, ly - 3 + lh / 2 + 3);
@@ -3577,6 +3810,7 @@ function drawHud(){
     cx.globalAlpha = 1;
   };
   blues.forEach((f, i) => entry(f, i, false)); reds.forEach((f, i) => entry(f, i, true));
+  }
   if (gameMode === 'surv'){ cx.textAlign = 'center'; cx.font = '900 13px system-ui,sans-serif'; cx.fillStyle = '#ff6b78'; cx.fillText('☠ ' + teamScore.red + ' ENEMIES LEFT', W / 2 + lw / 4, ly + lh / 2); cx.font = '700 10px system-ui,sans-serif'; cx.fillStyle = 'rgba(232,236,255,.6)'; cx.fillText('Best: wave ' + bestWave, W / 2 + lw / 4, ly + lh / 2 + 14); }
   let feedY = (W / 2 + lw / 2 + 150 > W - 10) ? ly + lh + 18 : 84;
   { const boss = fighters.find(f => f.boss && f.alive);
@@ -3627,10 +3861,13 @@ function drawHud(){
     }
     if (gameMode === 'koth'){ cx.strokeStyle = hill.owner ? TEAM_COL[hill.owner] : '#e8ecff'; cx.lineWidth = 2; circle(mx0 + AW / 2 * ms, my0 + AH / 2 * ms, HILL_R * ms); cx.stroke(); }
     for (const [px, py] of PADS){ cx.fillStyle = '#ffd166'; cx.fillRect(mx0 + px * ms - 2, my0 + py * ms - 2, 4, 4); }
+    for (const d of airdrops){ cx.fillStyle = Math.sin(time * 8) > 0 ? '#ffd166' : '#ffffff'; cx.fillRect(mx0 + d.x * ms - 3, my0 + d.y * ms - 3, 6, 6); }
     for (const [a, b, col] of PORTALS){ cx.fillStyle = col; circle(mx0 + a[0] * ms, my0 + a[1] * ms, 2.5); cx.fill(); circle(mx0 + b[0] * ms, my0 + b[1] * ms, 2.5); cx.fill(); }
     for (const c of crates) if (c.hp > 0){ cx.fillStyle = 'rgba(255,179,71,.7)'; cx.fillRect(mx0 + c.x * ms - 1.5, my0 + c.y * ms - 1.5, 3, 3); }
+    for (const br of barrels) if (br.gone <= 0){ cx.fillStyle = '#ff5a3d'; circle(mx0 + br.x * ms, my0 + br.y * ms, 2.2); cx.fill(); }
     for (const p of powerups){ cx.fillStyle = PU_TYPES[p.type].col; cx.save(); cx.translate(mx0 + p.x * ms, my0 + p.y * ms); cx.rotate(Math.PI / 4); cx.fillRect(-3, -3, 6, 6); cx.restore(); }
     for (const n of nades){ cx.fillStyle = Math.sin(time * 20) > 0 ? '#ffb347' : '#ff3b4e'; cx.fillRect(mx0 + n.x * ms - 1.5, my0 + n.y * ms - 1.5, 3, 3); }
+    if (pinata){ cx.fillStyle = '#ff7bf2'; circle(mx0 + pinata.x * ms, my0 + pinata.y * ms, 3.5 + Math.sin(time * 8)); cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 1; cx.stroke(); }
     for (const sn of sentries){ cx.fillStyle = '#7fb2ff'; cx.fillRect(mx0 + sn.x * ms - 2.5, my0 + sn.y * ms - 2.5, 5, 5); }
     for (const st of strikes){ cx.strokeStyle = '#ff8a3d'; cx.lineWidth = 1.5; circle(mx0 + st.x * ms, my0 + st.y * ms, 5); cx.stroke(); }
     if (uavT > 0){ const sw = (time * 1.2) % 1; cx.fillStyle = 'rgba(61,245,255,.18)'; cx.fillRect(mx0 + sw * mw - 6, my0, 6, mh); }
@@ -3694,6 +3931,22 @@ function drawHud(){
     cx.fillStyle = np >= 1 ? '#ffb347' : 'rgba(232,236,255,.4)'; cx.fillText(np >= 1 ? '💣 GRENADE [E]' : '💣 ' + Math.ceil(me.nadeCd) + 's', bx + bw + 20, by - 16);
     { const ab = abOf(myAbility), ready = (me.abCd || 0) <= 0; cx.fillStyle = ready ? '#3dffb0' : 'rgba(232,236,255,.4)'; cx.fillText(ab.icon + ' ' + (ready ? ab.name.toUpperCase() + ' [F]' : Math.ceil(me.abCd) + 's'), bx + bw + 20, by - 35); }
   }
+  // off-screen arrows for spotted enemies and supply drops
+  if (me.alive && state === 'play'){
+    const mk = (x, y, col, icon) => {
+      const sx = (x - camX) * zoom + W / 2, sy = (y - camY) * zoom + H / 2, m = 26;
+      if (sx > m && sx < W - m && sy > m && sy < H - m) return;
+      const dx = sx - W / 2, dy = sy - H / 2, t = Math.min((W / 2 - m) / Math.max(1e-6, Math.abs(dx)), (H / 2 - m) / Math.max(1e-6, Math.abs(dy))), ex = W / 2 + dx * t, ey = H / 2 + dy * t, a = Math.atan2(dy, dx);
+      cx.save(); cx.translate(ex, ey); cx.rotate(a); cx.globalAlpha = .9; cx.fillStyle = col; cx.strokeStyle = 'rgba(0,0,0,.6)'; cx.lineWidth = 1.5;
+      cx.beginPath(); cx.moveTo(13, 0); cx.lineTo(-7, -9); cx.lineTo(-3, 0); cx.lineTo(-7, 9); cx.closePath(); cx.fill(); cx.stroke(); cx.restore(); cx.globalAlpha = 1;
+      if (icon){ cx.font = '15px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(icon, ex - Math.cos(a) * 20, ey - Math.sin(a) * 20); }
+    };
+    for (const f of fighters){
+      if (!f.alive || f.team === me.team || f.cloak > 0) continue;
+      if (f.reveal > 0 || uavT > 0 || fighters.some(o => o.team === me.team && o.alive && Math.hypot(o.x - f.x, o.y - f.y) < 900 && los(o.x, o.y, f.x, f.y))) mk(f.x, f.y, TEAM_COL[f.team]);
+    }
+    for (const d of airdrops) mk(d.x, d.y, '#ffd166', '📦');
+  }
   // which direction you're being shot from
   if (me.alive){
     const sx0 = (me.x - camX) * zoom + W / 2, sy0 = (me.y - camY) * zoom + H / 2;
@@ -3743,8 +3996,9 @@ function drawHud(){
     cx.restore();
   }
   if (isTouch && state === 'play'){
-    drawStick(sticks.move, Math.max(100, W * .16), H - 130, 'MOVE', '#7fb2ff');
-    drawStick(sticks.aim, W - Math.max(100, W * .16), H - 130, 'AIM (optional)', '#3d8bff');
+    { const cmp = H < 520, sy2 = cmp ? H - 100 : H - 130;
+      drawStick(sticks.move, Math.max(100, W * .16), sy2, 'MOVE', '#7fb2ff');
+      drawStick(sticks.aim, cmp ? W - 215 : W - Math.max(100, W * .16), sy2, 'AIM (optional)', '#3d8bff'); }
   }
 }
 function drawMenuBg(){
@@ -4036,6 +4290,7 @@ let last = performance.now(), lastPerf = performance.now();
 function loop(now){
   let dt = Math.min(.033, (now - last) / 1000); last = now;
   if (slowmo > 0 && (state === 'play' || state === 'end')){ slowmo -= dt; dt *= .3; }
+  if (hitStop > 0){ hitStop -= dt; dt *= .12; }
   time += dt;
   if (state === 'play' || state === 'end'){
     update(dt);
@@ -4054,5 +4309,6 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
 
 </body></html>

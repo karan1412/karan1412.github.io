@@ -13,12 +13,17 @@ Base game: canvas neon shooter, nebulas & planets, left/right-only jet with ◀ 
 2026-11-26: 🌈 SUPER STAR power-up (rare rainbow ★ orb) — 6s of rainbow invincibility: your jet glows every colour and SMASHES any enemy or asteroid it touches, enemy bullets bounce off, and ramming a boss hurts it. Also drops from the Lucky UFO. New badge 🌈 Unstoppable! (smash 10 things in one Super Star, +120 coins).
 2026-11-27: 🐙 NEW BOSS: KING KRAKEN — a giant glowing space octopus with wiggly tentacles joins the boss rotation (Mothership → Void Serpent → King Kraken → Laser Titan). Blows slow bubble rings, squirts aimed ink blobs and lets out baby jellies; gets faster when angry. New badge 🐙 Kraken Tamer (+150 coins).
 2026-11-28: ⚡ CHAIN LIGHTNING power-up (bright yellow ⚡ orb) — for 7s your jet shoots zappy lightning bolts that jump from enemy to enemy (up to 5 in a chain!), also zaps asteroids, the Lucky UFO and bosses. Also drops from the Lucky UFO. New badge ⚡ Thunder Pilot (zap 5 things in one chain, +100 coins).
+2026-12-03: 🎄 December Holiday Party (all December) — snow falls, your jet wears a Santa hat, and surprise 🎁 presents float down. Shoot, bump or bomb them for coins, a free power-up or a bonus bomb (+100 points). New badge 🎅 Santa's Helper (open 10 presents, +150 coins). Saved in sb_save (st.g).
+2026-12-10: 🐉 NEW JET: DRAGON FURY (600 coins in the Hangar) — breathes a giant fireball every 2 seconds that blasts THROUGH enemies, asteroids and enemy bullets. One FREE test flight every day. New badge 🐉 Dragon Rider (+100 coins). Saved in sb_save (trialDay).
+2026-12-17: 🎖️ PILOT RANKS — shoot enemies to climb 6 ranks (Rookie → Cadet → Ace → Captain → Commander → Legend). Every new rank pops up a toast and pays bonus coins; your rank + progress bar show on the menu. Counts all enemies you ever destroyed (existing saves catch up). Saved in sb_save (rk).
+2026-12-24: 🎅 SANTA'S SLEIGH (December only) — from wave 2 Santa's sleigh sometimes flies across the top, dropping presents as it goes. Pop it (or bomb it) for a PRESENT SHOWER: 5 presents, 15 coins, +300 points. New badge 🛷 Sleigh Rider (+120 coins). No save changes besides the badge in sb_save (ach).
 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Space Blaster</title>
+<meta name="claude:search" content="Space Blaster is a mobile-first neon arcade space shooter in the browser. You slide a jet left and right while it auto-fires at enemies, asteroids and bosses, collect power-ups and coins, and upgrade jets in a hangar. It has glowing nebula backgrounds, pilot ranks, badges, daily gifts and holiday events. Similar to classic vertical shoot-em-ups.">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;font-family:system-ui,-apple-system,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 canvas{display:block;width:100vw;height:100vh}
@@ -87,11 +92,12 @@ button.alt{background:linear-gradient(90deg,#ffcc33,#ff8800);box-shadow:0 0 20px
 <div class="pad" id="padL">◀</div><div class="pad" id="bombBtn">💣<span id="bombN">1</span><div id="bombBar"><i></i></div></div><div class="pad" id="padR">▶</div>
 <div class="ov" id="menu">
   <h1>SPACE BLASTER</h1>
-  <div class="new">✨ NEW: ⚡ CHAIN LIGHTNING power-up! Grab the yellow ⚡ orb & zap 5 baddies at once! ✨</div>
+  <div class="new">✨ NEW: 🎅 SANTA'S SLEIGH! Pop it for a present shower of coins & gifts! 🛷 ✨</div>
   <img id="menuJet" alt="">
   <p>Tap ◀ ▶ (or drag, or ← → keys) to slide. 💣 or Space = MEGA BOMB.</p>
   <p>🟡 Triple · 🔵 Shield · 🟢 Rapid · 🟠 Homing · 🟣 Drones · 🔴 Laser · ❄️ Freeze · ⚡ Zap · 🌈 Star · ❤️ Life</p><p>Grab 🪙 coins → upgrades & new jets in the Hangar!</p>
   <p id="best1"></p>
+  <div class="mi" id="rank" style="text-align:center"></div>
   <div class="coins" id="menuCoins"></div>
   <button class="go" id="play">PLAY</button>
   <button class="go alt" id="shopBtn">🛒 HANGAR</button>
@@ -142,25 +148,29 @@ let W,H,DPR;
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 let save={coins:0,up:{fire:0,dmg:0,life:0,magnet:0,bomb:0}};
-save.skin='falcon';save.owned=['falcon'];save.ms=[];save.ml={};save.pet=false;save.petOn=true;save.daily={last:'',streak:0};save.ach={};save.st={k:0,r:0,b:0,bt:[],pu:[]};
-try{const d=JSON.parse(localStorage.getItem('sb_save'));if(d){save.coins=d.coins||0;Object.assign(save.up,d.up||{});save.skin=d.skin||'falcon';save.owned=d.owned||['falcon'];save.ms=d.ms||[];save.ml=d.ml||{};save.pet=!!d.pet;save.petOn=d.petOn!==false;if(d.daily&&typeof d.daily==='object')save.daily={last:String(d.daily.last||''),streak:+d.daily.streak||0};if(d.ach&&typeof d.ach==='object')save.ach=d.ach;if(d.st&&typeof d.st==='object'){const t=d.st;save.st={k:+t.k||0,r:+t.r||0,b:+t.b||0,bt:Array.isArray(t.bt)?t.bt:[],pu:Array.isArray(t.pu)?t.pu:[]}}}}catch(e){}
+save.skin='falcon';save.owned=['falcon'];save.ms=[];save.ml={};save.pet=false;save.petOn=true;save.daily={last:'',streak:0};save.rk=0;save.ach={};save.st={k:0,r:0,b:0,g:0,bt:[],pu:[]};
+try{const d=JSON.parse(localStorage.getItem('sb_save'));if(d){save.trialDay=String(d.trialDay||'');save.rk=Math.max(0,Math.floor(+d.rk)||0);save.coins=d.coins||0;Object.assign(save.up,d.up||{});save.skin=d.skin||'falcon';save.owned=d.owned||['falcon'];save.ms=d.ms||[];save.ml=d.ml||{};save.pet=!!d.pet;save.petOn=d.petOn!==false;if(d.daily&&typeof d.daily==='object')save.daily={last:String(d.daily.last||''),streak:+d.daily.streak||0};if(d.ach&&typeof d.ach==='object')save.ach=d.ach;if(d.st&&typeof d.st==='object'){const t=d.st;save.st={k:+t.k||0,r:+t.r||0,b:+t.b||0,g:+t.g||0,bt:Array.isArray(t.bt)?t.bt:[],pu:Array.isArray(t.pu)?t.pu:[]}}}}catch(e){}
 const SKINS={
   falcon:{w1:'#0d2440',w2:'#3c86c4',edge:'#00ffff',edge2:'#5ffcff',acc:'#ff4dff',fin:'#21507e',f1:'#5a7890',f2:'#f0f8ff',nose:'#ff2d8a',c1:'#aaf6ff',c2:'#1d7fb0',flame:'#66e8ff',flame2:'#2060ff',glowc:'#00ccff'},
   viper:{w1:'#2a0508',w2:'#c42030',edge:'#ff2a2a',edge2:'#ff6a5a',acc:'#ffcc00',fin:'#701018',f1:'#3a3a44',f2:'#c8c8d0',nose:'#ffcc00',c1:'#ffd0a0',c2:'#b04010',flame:'#ff8a50',flame2:'#ff2000',glowc:'#ff5522'},
   phoenix:{w1:'#4a2a00',w2:'#ffb020',edge:'#ffcc00',edge2:'#ffe680',acc:'#ff5500',fin:'#a05a00',f1:'#a07020',f2:'#fff4d0',nose:'#ff3300',c1:'#fff0a0',c2:'#d07000',flame:'#ffdd55',flame2:'#ff6600',glowc:'#ffaa00'},
   stealth:{w1:'#0a0614',w2:'#3a2a5a',edge:'#9955ff',edge2:'#bb88ff',acc:'#33ffcc',fin:'#1a1030',f1:'#1a1a26',f2:'#5a5a70',nose:'#33ffcc',c1:'#c0a0ff',c2:'#4a1a8a',flame:'#bb88ff',flame2:'#5522ff',glowc:'#9955ff'},
+  dragon:{w1:'#063a14',w2:'#2fcf55',edge:'#7dff4a',edge2:'#c4ff9a',acc:'#ff8800',fin:'#0f6a2a',f1:'#1d7a38',f2:'#a8ffb0',nose:'#ff5500',c1:'#fff0a0',c2:'#ff6600',flame:'#ffbb33',flame2:'#ff3300',glowc:'#ff8800'},
   nova:{w1:'#203040',w2:'#e8f4ff',edge:'#ffffff',edge2:'#ffffff',acc:'#ff66cc',fin:'#7a8aa0',f1:'#b0c0d0',f2:'#ffffff',nose:'#66ffcc',c1:'#ffffff',c2:'#ff66cc',flame:'#ffffff',flame2:'#ff66cc',glowc:'#ffccff'}};
-const JETS=[{k:'falcon',nm:'Cyan Falcon',perk:'Balanced starter jet',cost:0},{k:'viper',nm:'Crimson Viper',perk:'Shoots 15% faster',cost:300},
+const JETS=[{k:'falcon',nm:'Cyan Falcon',perk:'Balanced starter jet',cost:0},{k:'dragon',nm:'🐉 Dragon Fury',perk:'Breathes giant fireballs!',cost:600},{k:'viper',nm:'Crimson Viper',perk:'Shoots 15% faster',cost:300},
   {k:'phoenix',nm:'Gold Phoenix',perk:'Starts with shield + extra bomb',cost:500},{k:'stealth',nm:'Shadow Stealth',perk:'Moves faster + bigger coin magnet',cost:800},
   {k:'nova',nm:'Nova Star',perk:'Triple shot ALWAYS on',cost:1500}];
 const SECTORS=[{n:'VIOLET EXPANSE',c:['#3a0a78','#0a2a78','#6a0a52','#0a5068','#2a0060']},{n:'CRIMSON NEBULA',c:['#780a1a','#5a0a3a','#7a2a0a','#3a0a20','#600020']},
   {n:'EMERALD VOID',c:['#0a5a2a','#0a4a5a','#2a6a0a','#004030','#0a3a20']},{n:'GOLDEN STORM',c:['#6a4a0a','#5a2a0a','#7a6a0a','#3a2000','#604010']},
   {n:'FROZEN RIFT',c:['#0a4a7a','#2a6a8a','#0a2a6a','#4a7a9a','#103050']}];
 let curSec=0;
-function persist(){try{localStorage.setItem('sb_save',JSON.stringify(save))}catch(e){}}
+let realSkin=null; // your own jet while on a test flight
+function persist(){try{localStorage.setItem('sb_save',JSON.stringify(realSkin?{...save,skin:realSkin}:save))}catch(e){}}
 const UPG=[{k:'fire',ic:'⚡',nm:'Fire Rate',ds:'Shoot faster',max:5,cost:50},{k:'dmg',ic:'💥',nm:'Laser Power',ds:'Lasers hit harder',max:5,cost:60},
   {k:'life',ic:'❤️',nm:'Armor',ds:'+1 starting life',max:3,cost:150},{k:'magnet',ic:'🧲',nm:'Coin Magnet',ds:'Pull coins from further away',max:3,cost:40},
   {k:'bomb',ic:'💣',nm:'Bomb Bay',ds:'+1 starting mega bomb',max:3,cost:100}];
+const RANKS=[{e:'🐣',n:'Rookie',k:0,c:0},{e:'🚀',n:'Cadet',k:50,c:40},{e:'⭐',n:'Ace',k:150,c:80},{e:'🎖️',n:'Captain',k:400,c:150},{e:'🦸',n:'Commander',k:900,c:250},{e:'👑',n:'Legend',k:2000,c:500}];
+function rankIdx(n){let i=0;RANKS.forEach((r,j)=>{if(n>=r.k)i=j});return i}
 const PTS={diver:25,shooter:50,charger:40,tank:120,splitter:30,mini:10};
 const BNAME={mother:'MOTHERSHIP',titan:'LASER TITAN',serpent:'VOID SERPENT',kraken:'KING KRAKEN'};
 const MT={kill:{f:n=>`Destroy ${n} enemies`,n:l=>40*(l+1),r:l=>50+30*l},rock:{f:n=>`Smash ${n} asteroids`,n:l=>20*(l+1),r:l=>40+25*l},
@@ -222,6 +232,13 @@ function makeShip(T){return spr(84,84,g=>{
   g.shadowColor='#20ff80';g.fillStyle='#40ff90';g.beginPath();g.arc(28,14,1.8,0,6.28);g.fill();
 })}
 const SHIPS={};for(const k in SKINS)SHIPS[k]=makeShip(SKINS[k]);
+// dragon wings, horns & eyes
+{const g=SHIPS.dragon.getContext('2d');g.shadowColor='#7dff4a';g.shadowBlur=8;
+  for(const sd of[-1,1]){g.fillStyle='#1fa344';g.beginPath();g.moveTo(sd*7,-4);g.lineTo(sd*34,-8);g.lineTo(sd*30,12);g.lineTo(sd*24,6);g.lineTo(sd*19,14);g.lineTo(sd*14,7);g.lineTo(sd*7,10);g.closePath();g.fill();
+    g.strokeStyle='#c4ff9a';g.lineWidth=1.2;g.stroke();
+    g.fillStyle='#ffcc33';g.beginPath();g.moveTo(sd*3,-24);g.lineTo(sd*11,-36);g.lineTo(sd*7,-18);g.closePath();g.fill();
+    g.fillStyle='#ffee00';g.beginPath();g.ellipse(sd*3.5,-21,2,3,sd*-.5,0,6.28);g.fill();g.fillStyle='#200';g.fillRect(sd*3.5-.5,-23,1,4)}
+  g.shadowBlur=0}
 const JETIMG={};for(const k in SHIPS)JETIMG[k]=SHIPS[k].toDataURL();
 
 // ---------- enemies ----------
@@ -405,6 +422,52 @@ PUPSPR.star=spr(44,44,g=>{g.shadowColor='#ffffff';g.shadowBlur=16;
   g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(-4,-5,5,3,-.6,0,6.28);g.fill();
   g.fillStyle='#ffffff';g.shadowColor='#ffee55';g.shadowBlur=8;g.beginPath();for(let i=0;i<10;i++){const a=i*.628-1.571,r=i%2?3.4:8;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();g.shadowBlur=0});
 
+// ---------- 🎄 December holiday party ----------
+let XMAS=new Date().getMonth()===11;
+const GIFTS=[['#ff3355','#ffee55'],['#22cc66','#ff4466'],['#3388ff','#ffffff']].map(([box,rib])=>spr(44,44,g=>{
+  g.shadowColor=box;g.shadowBlur=14;g.fillStyle=box;g.fillRect(-13,-7,26,20);g.fillRect(-15,-11,30,8);g.shadowBlur=0;
+  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(-13,-3,26,3);g.fillStyle=rib;g.fillRect(-3,-11,6,24);
+  g.strokeStyle=rib;g.lineWidth=3;g.beginPath();g.ellipse(-6,-15,6,3.5,.4,0,6.28);g.stroke();g.beginPath();g.ellipse(6,-15,6,3.5,-.4,0,6.28);g.stroke()}));
+const HAT=spr(34,30,g=>{g.shadowColor='#ff3355';g.shadowBlur=8;g.fillStyle='#e8153a';g.beginPath();g.moveTo(-10,7);g.quadraticCurveTo(-3,-14,13,-6);g.quadraticCurveTo(5,-5,9,7);g.closePath();g.fill();g.shadowBlur=0;
+  g.fillStyle='#ffffff';g.beginPath();g.arc(13,-5,3.5,0,6.28);g.fill();g.fillRect(-12,5,23,6)});
+const flakes=[];for(let i=0;i<45;i++)flakes.push({x:Math.random(),y:Math.random(),r:rnd(.8,2.2),v:rnd(.04,.1),ph:rnd(0,6)});
+function openGift(g){if(g.dead)return;g.dead=1;save.st.g++;S.score+=100;
+  ['#ff3355','#33ff77','#ffee55','#ffffff'].forEach(c=>boom(g.x,g.y,c,9,200,false));S.rings.push({x:g.x,y:g.y,r:6,mr:80,l:.5,ml:.5,c:'#ffee55'});
+  const r=Math.random();
+  if(r<.55){for(let i=0;i<10;i++)dropCoin(g.x,g.y,true);txt(g.x,g.y,'🎁 COINS!','#ffcc33')}
+  else if(r<.88||S.bombs>=5){const t=['triple','shield','rapid','homing','drones','laser','freeze','star','zap'][Math.floor(Math.random()*9)];S.pups.push({x:g.x,y:g.y,t,vy:90,r:13});txt(g.x,g.y,'🎁 SURPRISE!','#ff77ee')}
+  else{S.bombs++;updBomb();txt(g.x,g.y,'🎁 +1 BOMB!','#ff8800')}
+  [1319,1319,1319,1568].forEach((f,i)=>setTimeout(()=>snd(f,.14,'triangle',.06,.98),i*90));metaAch();persist()}
+function updGifts(dt){if(!XMAS)return;const p=S.p;
+  if(S.lives>0&&S.wave>=1){S.giftT-=dt;if(S.giftT<=0){S.giftT=rnd(11,18);S.gifts.push({x:rnd(40,W-40),y:-25,t:rnd(0,6),r:18,hp:3,s:Math.floor(Math.random()*3)})}}
+  S.gifts.forEach(g=>{g.t+=dt;g.y+=75*dt;g.x=Math.max(20,Math.min(W-20,g.x+Math.sin(g.t*2)*35*dt));
+    S.bullets.forEach(b=>{if(!b.dead&&!g.dead&&hit(b,g,g.r)){b.dead=1;boom(b.x,b.y,'#ffffff',3,80,false);if(--g.hp<=0)openGift(g)}});
+    if(S.lives>0&&(hit(g,p,g.r+p.r)||(p.laser>0&&Math.abs(g.x-p.x)<30&&g.y>0&&g.y<p.y)))openGift(g)});
+  S.gifts=S.gifts.filter(g=>!g.dead&&g.y<H+30)}
+// 🛷 Santa's sleigh (faces right; reindeer in front)
+const SLEIGH=spr(120,60,g=>{
+  g.shadowColor='#ff3355';g.shadowBlur=10;g.fillStyle='#e8153a';g.beginPath();g.moveTo(-44,-2);g.lineTo(2,-2);g.quadraticCurveTo(8,12,-6,14);g.lineTo(-40,14);g.quadraticCurveTo(-50,6,-44,-2);g.fill();g.shadowBlur=0;
+  g.strokeStyle='#ffcc33';g.lineWidth=2.5;g.lineCap='round';g.beginPath();g.moveTo(-46,22);g.lineTo(0,22);g.quadraticCurveTo(10,22,8,12);g.moveTo(-36,14);g.lineTo(-36,22);g.moveTo(-10,14);g.lineTo(-10,22);g.stroke();
+  g.fillStyle='#8a5a2a';g.beginPath();g.arc(-36,-8,9,0,6.28);g.fill();g.fillStyle='#ffee55';g.fillRect(-38,-17,4,4);
+  g.fillStyle='#e8153a';g.beginPath();g.ellipse(-16,-4,7,8,0,0,6.28);g.fill();
+  g.fillStyle='#ffd9b0';g.beginPath();g.arc(-16,-15,5,0,6.28);g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(-16,-11,5,3.5,0,0,6.28);g.fill();
+  g.fillStyle='#e8153a';g.beginPath();g.moveTo(-21,-17);g.quadraticCurveTo(-16,-30,-8,-20);g.lineTo(-10,-16);g.closePath();g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-8,-20,2.5,0,6.28);g.fill();
+  g.strokeStyle='#ffcc33';g.lineWidth=1;g.beginPath();g.moveTo(2,8);g.lineTo(24,8);g.stroke();
+  g.fillStyle='#9a6234';g.beginPath();g.ellipse(34,6,13,7,0,0,6.28);g.fill();g.beginPath();g.arc(48,-2,5.5,0,6.28);g.fill();
+  g.fillRect(25,10,3,11);g.fillRect(40,10,3,11);
+  g.strokeStyle='#d9a066';g.lineWidth=1.8;g.beginPath();g.moveTo(47,-6);g.lineTo(44,-15);g.lineTo(48,-12);g.moveTo(44,-15);g.lineTo(41,-12);g.moveTo(50,-6);g.lineTo(54,-14);g.lineTo(50,-12);g.stroke();
+  g.shadowColor='#ff2244';g.shadowBlur=10;g.fillStyle='#ff3355';g.beginPath();g.arc(53,-1,2.6,0,6.28);g.fill();g.shadowBlur=0});
+function spawnSanta(){const d=Math.random()<.5?1:-1,by=rnd(Math.min(95,H*.13),Math.min(140,H*.19));
+  S.santa={x:d>0?-70:W+70,y:by,by,vx:d*95,t:0,r:36,hp:8+Math.floor(S.wave/3),flash:0,dropT:.8};
+  txt(W/2,H*.3,"🎅 SANTA'S SLEIGH! POP IT! 🛷",'#ff7788');[1047,1319,1568,2093].forEach((f,i)=>setTimeout(()=>snd(f,.12,'triangle',.06,1.2),i*100))}
+function santaDown(){const u=S.santa;if(!u)return;S.santa=null;S.santaT=rnd(30,45);
+  ['#ff3355','#33ff77','#ffee55','#ffffff'].forEach((c,i)=>setTimeout(()=>{if(S)boom(u.x+rnd(-25,25),u.y+rnd(-12,12),c,20,240)},i*90));
+  for(let i=0;i<5;i++)S.gifts.push({x:Math.max(30,Math.min(W-30,u.x+(i-2)*34)),y:u.y+rnd(0,20),t:rnd(0,6),r:18,hp:2,s:i%3});
+  for(let i=0;i<15;i++)dropCoin(u.x,u.y,true);S.score+=300;S.flash=.2;
+  txt(u.x,u.y,'🎅 HO HO HO! +300','#ff7788');ach('sleigh');
+  [800,1000,1200,1600].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle',.07,1.2),i*90))}
+function drawSnow(t,dt){cx.fillStyle='rgba(225,245,255,.55)';flakes.forEach(f=>{f.y+=f.v*dt;if(f.y>1){f.y=0;f.x=Math.random()}cx.beginPath();cx.arc(f.x*W+Math.sin(t+f.ph)*12,f.y*H,f.r,0,6.28);cx.fill()})}
+
 // ---------- background ----------
 let neb,planet,nebY=0;
 function makeBg(){
@@ -471,8 +534,8 @@ function musicLabel(){$('musicBtn').textContent=musicOn?'🔊 MUSIC: ON':'🔇 M
 let S,running=false,paused=false,last=0;
 function reset(){
   S={p:{x:W/2,y:H-140,r:16,inv:0,shield:0,triple:0,rapid:0,homing:0,drones:0,laser:0,freeze:0,star:0,zap:0,bank:0,px:W/2},lives:3+save.up.life,coins:[],runCoins:0,bombs:1+save.up.bomb,bombC:0,mag:60+save.up.magnet*60+(save.skin==='stealth'?60:0),dm:1+save.up.dmg*.4,mslT:0,score:0,wave:0,
-     bullets:[],eb:[],enemies:[],rocks:[],parts:[],pups:[],texts:[],rings:[],bolts:[],zapT:0,boss:null,
-     pet:{x:W/2-40,y:H-190},petT:1,ufo:null,ufoT:rnd(14,24),bk:0,starK:0,fireT:0,waveT:1.2,spawnLeft:0,spawnT:0,shake:0,combo:0,comboT:0,flash:0};
+     bullets:[],eb:[],enemies:[],rocks:[],parts:[],pups:[],texts:[],rings:[],bolts:[],zapT:0,fb:[],fbT:.6,boss:null,gifts:[],giftT:rnd(4,7),
+     pet:{x:W/2-40,y:H-190},petT:1,ufo:null,ufoT:rnd(14,24),santa:null,santaT:rnd(9,15),bk:0,starK:0,fireT:0,waveT:1.2,spawnLeft:0,spawnT:0,shake:0,combo:0,comboT:0,flash:0};
 }
 reset();
 
@@ -507,10 +570,16 @@ function useBomb(){if(!running||paused||S.bombs<=0||S.lives<=0)return;
   S.eb.forEach(b=>boom(b.x,b.y,b.c,2,60,false));S.eb=[];
   if(S.boss){S.boss.hp-=S.boss.mhp*.15;S.boss.flash=.25;S.boss.beam=null}
   if(S.ufo&&S.ufo.x>0&&S.ufo.x<W)ufoJackpot();
+  if(S.santa&&S.santa.x>0&&S.santa.x<W)santaDown();
+  S.gifts.forEach(g=>{if(g.y>0)openGift(g)});
   if(S.bk>=10)ach('kaboom');
   txt(W/2,H/2,'💥 MEGA BOMB 💥','#ff8800');snd(50,1.2,'sawtooth',.15,.2);snd(300,.7,'triangle',.08,.2);updBomb()}
 function ensureAudio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
-function refreshCoins(){renderMissions();$('menuCoins').textContent='🪙 '+save.coins+' coins';$('menuJet').src=JETIMG[save.skin]}
+function renderRank(){const n=save.st.k,i=rankIdx(n),r=RANKS[i],x=RANKS[i+1];
+  $('rank').innerHTML=`🎖️ PILOT RANK: <b style="float:none;color:#ffee88">${r.e} ${r.n}</b>`+(x?`<div style="font-size:12px;opacity:.8;margin-top:3px">${n} / ${x.k} enemies → ${x.e} ${x.n} (+${x.c} 🪙)</div><div class="mbar"><i style="width:${Math.min(100,(n-r.k)/(x.k-r.k)*100)}%"></i></div>`:`<div style="font-size:12px;opacity:.8;margin-top:3px">MAX RANK! You are a space legend! 🌟</div>`)}
+function rankCheck(){const i=rankIdx(save.st.k);while(save.rk<i){save.rk++;const r=RANKS[save.rk];save.coins+=r.c;persist();toastQ.push({h:'🎖️ NEW RANK: ',e:r.e,n:r.n+'!',c:r.c});showToast();
+    if(running&&S){S.rings.push({x:S.p.x,y:S.p.y,r:8,mr:100,l:.5,ml:.5,c:'#ffee55'});txt(W/2,H*.3,r.e+' RANK UP: '+r.n+'!','#ffee55')}if(!running)refreshCoins()}}
+function refreshCoins(){renderRank();renderMissions();$('menuCoins').textContent='🪙 '+save.coins+' coins';$('menuJet').src=JETIMG[save.skin]}
 function renderShop(){
   $('shopCoins').textContent='🪙 '+save.coins;
   $('shopList').innerHTML=UPG.map(u=>{const l=save.up[u.k],c=u.cost*(l+1),mx=l>=u.max;
@@ -518,11 +587,12 @@ function renderShop(){
   $('shopList').querySelectorAll('.buy').forEach(b=>b.onclick=()=>{const u=UPG.find(x=>x.k===b.dataset.k),l=save.up[u.k],c=u.cost*(l+1);
     if(l<u.max&&save.coins>=c){save.coins-=c;save.up[u.k]++;persist();ensureAudio();snd(700,.15,'triangle',.07,2);setTimeout(()=>snd(1200,.2,'triangle',.06,1.5),90);renderShop();refreshCoins()}});
   $('jetList').innerHTML=JETS.map(j=>{const own=save.owned.includes(j.k),eq=save.skin===j.k;
-    return `<div class="item${eq?' eq':''}"><img src="${JETIMG[j.k]}" alt=""><div><div class="nm">${j.nm}</div><div class="ds">${j.perk}</div></div><button class="buy${own&&!eq?' eqb':''}" data-j="${j.k}" ${eq||(!own&&save.coins<j.cost)?'disabled':''}>${eq?'EQUIPPED':own?'EQUIP':'🪙 '+j.cost}</button></div>`}).join('');
+    return `<div class="item${eq?' eq':''}"><img src="${JETIMG[j.k]}" alt=""><div><div class="nm">${j.nm}</div><div class="ds">${j.perk}</div></div><div style="margin-left:auto;display:flex;flex-direction:column;gap:5px"><button class="buy${own&&!eq?' eqb':''}" data-j="${j.k}" ${eq||(!own&&save.coins<j.cost)?'disabled':''}>${eq?'EQUIPPED':own?'EQUIP':'🪙 '+j.cost}</button>${j.k==='dragon'&&!own?`<button class="buy eqb" id="tryBtn" ${save.trialDay===dkey(new Date())?'disabled':''}>${save.trialDay===dkey(new Date())?'TOMORROW':'TRY FREE'}</button>`:''}</div></div>`}).join('');
   $('jetList').querySelectorAll('.buy').forEach(b=>b.onclick=()=>{const j=JETS.find(x=>x.k===b.dataset.j);ensureAudio();
     if(save.owned.includes(j.k)){save.skin=j.k;snd(900,.15,'triangle',.06,1.5)}
     else if(save.coins>=j.cost){save.coins-=j.cost;save.owned.push(j.k);save.skin=j.k;snd(600,.2,'triangle',.07,2);setTimeout(()=>snd(1000,.2,'triangle',.07,2),100);setTimeout(()=>snd(1500,.3,'triangle',.07,1.5),200)}
     persist();metaAch();renderShop();refreshCoins()});
+  if($('tryBtn'))$('tryBtn').onclick=()=>{ensureAudio();tryDragon()};
   const PC=250;$('petList').innerHTML=`<div class="item${save.pet&&save.petOn?' eq':''}"><img src="${PET.toDataURL()}" alt=""><div><div class="nm">Sparky the Star Pet</div><div class="ds">Floats by your jet, zaps enemies & grabs coins!</div></div><button class="buy${save.pet?' eqb':''}" id="petBuy" ${!save.pet&&save.coins<PC?'disabled':''}>${save.pet?(save.petOn?'ON ✅':'OFF'):'🪙 '+PC}</button></div>`;
   $('petBuy').onclick=()=>{ensureAudio();if(save.pet){save.petOn=!save.petOn;snd(900,.15,'triangle',.06,1.5)}
     else if(save.coins>=PC){save.coins-=PC;save.pet=true;save.petOn=true;snd(700,.2,'triangle',.07,2);setTimeout(()=>snd(1100,.2,'triangle',.07,2),100);setTimeout(()=>snd(1600,.3,'triangle',.07,1.5),200)}
@@ -569,18 +639,21 @@ const ACH=[
   {k:'lucky',e:'🛸',n:'Treasure Hunter',d:'Shoot down a Golden Lucky UFO',c:150},
   {k:'star10',e:'🌈',n:'Unstoppable!',d:'Smash 10 things in one Super Star',c:120},
   {k:'kraken',e:'🐙',n:'Kraken Tamer',d:'Defeat the King Kraken boss',c:150},
-  {k:'zap5',e:'⚡',n:'Thunder Pilot',d:'Zap 5 things in one lightning chain',c:100}];
+  {k:'zap5',e:'⚡',n:'Thunder Pilot',d:'Zap 5 things in one lightning chain',c:100},
+  {k:'santa',e:'🎅',n:"Santa's Helper",d:'Open 10 holiday presents (December)',c:150},
+  {k:'dragon',e:'🐉',n:'Dragon Rider',d:'Own the Dragon Fury jet',c:100},
+  {k:'sleigh',e:'🛷',n:'Sleigh Rider',d:"Pop Santa's sleigh for a present shower (December)",c:120}];
 let toastQ=[],toastBusy=false;
 function showToast(){if(toastBusy||!toastQ.length)return;toastBusy=true;const a=toastQ.shift(),el=$('toast');
-  el.innerHTML='🏆 BADGE: '+a.e+' '+a.n+'<small>+'+a.c+' 🪙 bonus!</small>';el.classList.add('show');
+  el.innerHTML=(a.h||'🏆 BADGE: ')+a.e+' '+a.n+'<small>+'+a.c+' 🪙 bonus!</small>';el.classList.add('show');
   ensureAudio();snd(900,.15,'triangle',.07,1.5);setTimeout(()=>snd(1350,.2,'triangle',.07,1.5),110);setTimeout(()=>snd(1800,.35,'triangle',.06,1.3),230);
   setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{toastBusy=false;showToast()},400)},2600)}
 function ach(k){if(save.ach[k])return;const a=ACH.find(x=>x.k===k);if(!a)return;
   save.ach[k]=1;save.coins+=a.c;persist();toastQ.push(a);showToast();
   if(running&&S)S.rings.push({x:S.p.x,y:S.p.y,r:8,mr:90,l:.5,ml:.5,c:'#ffcc33'});
   if(!running)refreshCoins();badgeLabel()}
-function metaAch(){if(save.owned.length>=3)ach('jets');if(save.pet)ach('pet');
-  const s=save.st;if(s.k>=1)ach('first');if(s.k>=100)ach('k100');if(s.k>=500)ach('k500');if(s.r>=50)ach('rock50');if(s.b>=1)ach('boss1');if(s.bt.length>=3)ach('boss3');
+function metaAch(){rankCheck();if(save.owned.includes('dragon'))ach('dragon');if(save.owned.length>=3)ach('jets');if(save.pet)ach('pet');
+  const s=save.st;if(s.k>=1)ach('first');if(s.k>=100)ach('k100');if(s.k>=500)ach('k500');if(s.r>=50)ach('rock50');if(s.g>=10)ach('santa');if(s.b>=1)ach('boss1');if(s.bt.length>=3)ach('boss3');
   if(Object.keys(PUPCOL).every(k=>s.pu.includes(k)))ach('pups')}
 function badgeLabel(){const n=ACH.filter(a=>save.ach[a.k]).length;$('badgeBtn').textContent='🏆 BADGES '+n+'/'+ACH.length}
 function renderBadges(){const n=ACH.filter(a=>save.ach[a.k]).length;$('bcount').textContent=n+' / '+ACH.length+' unlocked';
@@ -646,7 +719,7 @@ function hurtPlayer(){const p=S.p;if(p.inv>0||p.star>0)return;
   if(p.shield>0){p.shield=0;p.inv=1;boom(p.x,p.y,'#00aaff',24);snd(300,.3,'triangle',.07,.5);return}
   S.lives--;p.inv=2.2;S.shake=14;S.flash=.35;boom(p.x,p.y,'#00ffff',40,300);snd(80,.6,'sawtooth',.1,.3);S.combo=0;p.triple=0;p.rapid=0;p.homing=0;
   if(S.lives<=0)gameOver()}
-function gameOver(){running=false;showPads(false);padClear();
+function gameOver(){running=false;showPads(false);padClear();if(realSkin){save.skin=realSkin;realSkin=null}
   if(S.score>best){best=S.score;try{localStorage.setItem('sb_best',best)}catch(e){}}
   save.coins+=S.runCoins;persist();metaAch();refreshCoins();$('earned').textContent='+'+S.runCoins+' 🪙  (total '+save.coins+')';
   showBest();$('final').textContent='Score: '+S.score+'  ·  Wave '+S.wave;setTimeout(()=>$('over').classList.remove('hide'),800)}
@@ -693,6 +766,22 @@ function zapChain(p){let fx=p.x,fy=p.y-28,n=0;const done=[];
     fx=tg.x;fy=tg.y}
   if(n){snd(rnd(1100,1600),.12,'sawtooth',.035,.3);if(n>=5)ach('zap5')}}
 function starSmash(){S.starK++;S.shake=Math.max(S.shake,6);snd(rnd(500,900),.12,'triangle',.05,1.8);if(S.starK>=10)ach('star10')}
+// ---------- 🐉 dragon fireballs (they fly THROUGH things) ----------
+function updFire(dt){const p=S.p;
+  if(save.skin==='dragon'&&S.lives>0){S.fbT-=dt;if(S.fbT<=0){S.fbT=2;S.fb.push({x:p.x,y:p.y-40,r:22,seen:new Set()});snd(140,.45,'sawtooth',.07,2.5)}}
+  S.fb.forEach(f=>{f.y-=430*dt;
+    for(let i=0;i<3;i++)S.parts.push({x:f.x+rnd(-14,14),y:f.y+rnd(0,18),vx:rnd(-30,30),vy:rnd(60,160),l:.3,ml:.3,c:['#ff3300','#ff8800','#ffee33'][i],r:rnd(3,6)});
+    const touch=o=>!o.dead&&o.y>0&&hit(f,o,f.r+(o.r||14));
+    const burn=o=>{f.seen.add(o);o.hp-=6*S.dm;o.flash=.1;boom(o.x,o.y,'#ff8800',8,150,false)};
+    S.enemies.forEach(e=>{if(!f.seen.has(e)&&touch(e)){burn(e);if(e.hp<=0)enemyDie(e)}});
+    S.rocks.forEach(r=>{if(!f.seen.has(r)&&touch(r)){burn(r);if(r.hp<=0){r.dead=1;kill(r.x,r.y,10,'#b48cff')}}});
+    const B=S.boss;if(B&&!f.seen.has(B)&&(touch(B)||(B.segs&&B.segs.some(q=>hit(f,q,f.r+12))))){burn(B);S.score+=12}
+    if(S.ufo&&!f.seen.has(S.ufo)&&touch(S.ufo))burn(S.ufo);
+    S.gifts.forEach(g=>{if(touch(g))openGift(g)});
+    S.eb.forEach(b=>{if(hit(f,b,f.r+b.r))b.dead=1})});
+  S.fb=S.fb.filter(f=>f.y>-40)}
+function tryDragon(){const today=dkey(new Date());if(save.trialDay===today)return;
+  save.trialDay=today;realSkin=save.skin;save.skin='dragon';persist();start();txt(W/2,H*.62,'🐉 TEST FLIGHT! ROAR!','#ffbb33')}
 // ---------- update ----------
 function update(dt){
   const p=S.p,sp=save.skin==='stealth'?530:400;
@@ -723,6 +812,7 @@ function update(dt){
   if(p.homing>0&&S.lives>0){S.mslT-=dt;if(S.mslT<=0){S.mslT=.45;for(const sd of[-1,1])S.bullets.push({x:p.x+sd*16,y:p.y,vx:sd*160,vy:-180,h:1,d:2*S.dm,life:0});snd(300,.15,'sawtooth',.02,2)}}
   if(p.zap>0&&S.lives>0){S.zapT-=dt;if(S.zapT<=0){S.zapT=.42;zapChain(p)}}
   S.bolts.forEach(b=>b.l-=dt);S.bolts=S.bolts.filter(b=>b.l>0);
+  updFire(dt);
   // pet
   if(save.pet&&save.petOn&&S.lives>0){const pt=S.pet,tx=p.x+(p.x>W/2?-46:46),ty=p.y-46+Math.sin(performance.now()/300)*6;
     pt.x+=(tx-pt.x)*Math.min(1,dt*5);pt.y+=(ty-pt.y)*Math.min(1,dt*5);S.petT-=dt;
@@ -782,6 +872,17 @@ function update(dt){
     S.bullets.forEach(b=>{if(!b.dead&&S.ufo&&hit(b,U,U.r)){b.dead=1;U.hp-=b.d;U.flash=.08;boom(b.x,b.y,'#ffcc33',3,80,false);snd(1300,.05,'triangle',.03,1.2)}});
     if(U.hp<=0)ufoJackpot();
     else if((U.vx>0&&U.x>W+60)||(U.vx<0&&U.x<-60)){S.ufo=null;S.ufoT=rnd(25,40);txt(W/2,H*.32,'It got away! 👋 Next time!','#ffee88')}}
+
+  // 🛷 santa's sleigh (December)
+  if(XMAS&&!S.santa&&!S.ufo&&!S.boss&&S.wave>=2&&S.lives>0){S.santaT-=dt;if(S.santaT<=0)spawnSanta()}
+  const SA=S.santa;
+  if(SA){SA.t+=dtE;SA.x+=SA.vx*dtE;SA.y=SA.by+Math.sin(SA.t*2)*10;if(SA.flash>0)SA.flash-=dtE;
+    SA.dropT-=dtE;if(SA.dropT<=0&&SA.x>20&&SA.x<W-20){SA.dropT=1.4;S.gifts.push({x:SA.x,y:SA.y+26,t:rnd(0,6),r:18,hp:3,s:Math.floor(Math.random()*3)})}
+    S.bullets.forEach(b=>{if(!b.dead&&S.santa&&hit(b,SA,SA.r)){b.dead=1;SA.hp-=b.d;SA.flash=.08;boom(b.x,b.y,'#ff7788',3,80,false);snd(1300,.05,'triangle',.03,1.2)}});
+    if(SA.hp<=0)santaDown();
+    else if((SA.vx>0&&SA.x>W+80)||(SA.vx<0&&SA.x<-80)){S.santa=null;S.santaT=rnd(30,45);txt(W/2,H*.32,'Merry Christmas! 🎄 See you soon!','#ffee88')}}
+
+  updGifts(dtE);
 
   const B=S.boss;
   if(B){B.t+=dtE;if(B.type==='serpent')serpentMove(B,dtE);else{if(B.y<B.ty)B.y+=60*dtE;if(B.beam)B.x+=(B.beam.x-B.x)*Math.min(1,dtE*5);else B.x+=(W/2+Math.sin(B.t*.8)*Math.max(0,W/2-80)-B.x)*Math.min(1,dtE*3)}B.fire-=dtE;
@@ -863,6 +964,8 @@ function draw(t,dt){
   // coins
   S.coins.forEach(c=>{cx.globalCompositeOperation='lighter';cx.globalAlpha=.6;put(glow('#ffaa00',5),c.x,c.y);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
     put(COIN,c.x,c.y,0,Math.max(.15,Math.abs(Math.cos(t*5+c.ph))))});
+  // holiday presents
+  S.gifts.forEach(g=>{cx.globalCompositeOperation='lighter';put(glow('#ffee88',12),g.x,g.y,0,0,1+Math.sin(t*6)*.12);cx.globalCompositeOperation='source-over';put(GIFTS[g.s],g.x,g.y,Math.sin(g.t*3)*.2||.001)});
   // enemies
   S.enemies.forEach(e=>{
     if(e.k==='charger'&&e.st===1){const a=.35+.35*Math.sin(t*30);cx.strokeStyle=`rgba(255,60,0,${a})`;cx.lineWidth=2;cx.setLineDash([8,8]);cx.beginPath();cx.moveTo(e.tx,e.y+20);cx.lineTo(e.tx,H);cx.stroke();cx.setLineDash([]);
@@ -877,6 +980,11 @@ function draw(t,dt){
     cx.globalCompositeOperation='lighter';put(glow('#ffcc00',22),u.x,u.y,0,0,1+Math.sin(t*8)*.1);cx.globalCompositeOperation='source-over';
     put(GOLDUFO,u.x,u.y,tl||.001);if(u.flash>0){cx.globalCompositeOperation='lighter';put(GOLDUFO,u.x,u.y,tl||.001);cx.globalCompositeOperation='source-over'}
     const ga=.5+.5*Math.sin(t*10);cx.globalAlpha=ga;cx.textBaseline='middle';glowText('★',u.x+Math.cos(t*4)*34,u.y+Math.sin(t*4)*20,12,'#fff6b0');glowText('★',u.x-Math.cos(t*4)*34,u.y-Math.sin(t*4)*20,10,'#fff6b0');cx.globalAlpha=1}
+
+  // santa's sleigh
+  if(S.santa){const u=S.santa,dr=u.vx<0?-1:1,tl=Math.sin(u.t*2)*.05;
+    cx.globalCompositeOperation='lighter';put(glow('#ff3355',24),u.x,u.y,0,0,1+Math.sin(t*8)*.1);put(glow('#ff3355',6),u.x+dr*53,u.y-1);cx.globalCompositeOperation='source-over';
+    put(SLEIGH,u.x,u.y,tl||.001,dr);if(u.flash>0){cx.globalCompositeOperation='lighter';put(SLEIGH,u.x,u.y,tl||.001,dr);cx.globalCompositeOperation='source-over'}}
 
   // boss
   const B=S.boss;
@@ -911,6 +1019,7 @@ function draw(t,dt){
   S.eb.forEach(b=>{put(glow(b.c,b.r+1),b.x,b.y)});
   const ls=S.p.rapid>0?LASER_G:LASER;
   S.bullets.forEach(b=>{if(b.st){put(glow('#ffee55',6),b.x,b.y);put(glow('#ffffff',2),b.x,b.y)}else if(b.h){put(glow('#ff8800',6),b.x,b.y);put(MISSILE,b.x,b.y,Math.atan2(b.vx,-b.vy))}else put(ls,b.x,b.y,b.a||0)});
+  S.fb.forEach(f=>{put(glow('#ff4400',22),f.x,f.y,0,0,1+Math.sin(t*30)*.12);put(glow('#ffcc00',12),f.x,f.y)});
   // particles
   S.parts.forEach(q=>{const k=Math.max(0,q.l/q.ml);cx.globalAlpha=k;const s=glow(q.c,4);const sz=q.r*2*(.4+k*.6);cx.drawImage(s,q.x-sz,q.y-sz,sz*2,sz*2)});
   cx.globalAlpha=1;
@@ -943,6 +1052,7 @@ function draw(t,dt){
     if(p.zap>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=.5+.4*Math.random();put(glow('#ffee33',16),p.x,p.y-24);cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
     put(SHIPS[save.skin],p.x,p.y,p.bank*.12,sq);
     if(p.star>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=.35+.25*Math.sin(t*20);put(SHIPS[save.skin],p.x,p.y,p.bank*.12,sq);cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
+    if(XMAS)put(HAT,p.x+p.bank*3,p.y-27,p.bank*.12-.12);
     if(p.drones>0)for(const sd of[-1,1]){const dx=p.x+sd*38,dy=p.y+6+Math.sin(t*5+sd)*4;
       cx.globalCompositeOperation='lighter';put(glow('#cc66ff',10),dx,dy);cx.globalCompositeOperation='source-over';
       const dg=cx.createRadialGradient(dx-2,dy-2,1,dx,dy,8);dg.addColorStop(0,'#ffffff');dg.addColorStop(.4,'#d9a0ff');dg.addColorStop(1,'#4a1a7a');
@@ -968,6 +1078,8 @@ function draw(t,dt){
     if(!paused&&Math.random()<.5)S.parts.push({x:rnd(0,W),y:rnd(0,H*.8),vx:rnd(-10,10),vy:rnd(20,50),l:.8,ml:.8,c:Math.random()<.5?'#ffffff':'#88eeff',r:rnd(1.5,3)})}
   // vignette
   const vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+
+  if(XMAS)drawSnow(t,dt);
 
   // HUD
   if(running||S.lives<=0){

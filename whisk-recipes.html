@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Whisk Recipes</title>
+<meta name="claude:search" content="Whisk is a colourful recipe app with over 200 recipes, mostly Indian plus dishes from around the world. Browse by meal, diet or spice level, scale servings, cook step by step with timers, plan the week, build a shopping list and chat with Chef Whisk. Also known as a family cooking and meal planner app.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff8f0;--card:#fff;--ink:#2b2118;--muted:#8a7a6c;--line:#f0e4d6;--a:#ff6b35;--a2:#ffb703;--g:#2a9d8f}
@@ -692,6 +693,30 @@ body.dark .rc .pic .pspice{background:rgba(14,13,18,.7);backdrop-filter:blur(8px
 .spbar i.on{background:var(--spc)}
 .spmeter span{font-weight:800;font-size:13px;color:var(--spc);white-space:nowrap}
 .spkid{margin-top:8px;background:color-mix(in srgb,#00b4d8 12%,var(--card));color:var(--ink);border-radius:14px;padding:9px 12px;font-weight:700;font-size:13px;line-height:1.4}
+
+/* ===== round 6: AI recipe maker ===== */
+.genbox{margin-top:14px;background:linear-gradient(135deg,color-mix(in srgb,#b388ff 22%,var(--card)),color-mix(in srgb,var(--a1) 16%,var(--card)));border-radius:24px;padding:16px;box-shadow:var(--sh)}
+.genh{display:flex;gap:12px;align-items:center}.genh>span{font-size:30px;width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#b388ff,var(--a1));display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px -4px #b388ff}
+.genh b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;display:block}.genh small{color:var(--muted);font-weight:700;font-size:12.5px}
+.genf{display:flex;gap:8px;margin-top:12px}.genf input{flex:1;min-width:0;border:0;border-radius:16px;padding:13px 14px;font:inherit;font-size:15px;font-weight:600;background:var(--card);color:var(--ink);outline:0;box-shadow:inset 0 0 0 1.5px var(--line)}
+.genf input:focus{box-shadow:inset 0 0 0 2px var(--a1)}.genf button{border-radius:16px;padding:0 16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8a5cf6,var(--a1));white-space:nowrap}
+.gensug{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}.gensug::-webkit-scrollbar{display:none}.gensug button{flex-shrink:0;background:var(--card);border-radius:14px;padding:7px 11px;font-weight:800;font-size:12px;color:var(--ink)}
+.genload{text-align:center;padding:26px 10px;margin-top:12px;background:var(--card);border-radius:22px;box-shadow:var(--sh)}.genload b{display:block;margin-top:8px;font-size:16px}.genload small{color:var(--muted);font-weight:700}
+.spin{font-size:52px;display:inline-block;animation:whisk .5s ease-in-out infinite alternate}
+.genmsg{margin-top:12px;background:var(--card);border-radius:20px;padding:16px;font-weight:600;line-height:1.5;box-shadow:var(--sh)}
+.genprev{margin-top:12px;background:var(--card);border-radius:24px;padding:14px;box-shadow:var(--sh);animation:msgin .3s}
+.gph{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px;color:#fff}.gph>span{font-size:54px}.gph small{font-size:10px;font-weight:800;letter-spacing:1px;opacity:.9}.gph b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:21px;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.15)}
+.genmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.genmeta span{background:var(--bg);border-radius:12px;padding:5px 9px;font-size:12px;font-weight:800}
+.genprev h3{font-family:'Fredoka',sans-serif;font-weight:600;margin:16px 0 6px}.genprev ul,.genprev ol{padding-left:22px;line-height:1.6;font-weight:600;font-size:14.5px}.genprev li{margin:3px 0}.genprev li b{color:var(--a1)}.genprev li i{font-style:normal;font-size:12px;color:#2bb673;font-weight:800}
+.genbtns{display:flex;flex-direction:column;gap:8px;margin-top:16px}.genbtns>div{display:flex;gap:8px}.genbtns>div .btn{flex:1;font-size:14px;padding:12px}
+.aipromo{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:14px;border-radius:20px;text-align:left;background:linear-gradient(135deg,color-mix(in srgb,#8a5cf6 30%,var(--card)),color-mix(in srgb,var(--a1) 22%,var(--card)));box-shadow:var(--sh)}
+.aipromo>span{font-size:28px}.aipromo div{flex:1}.aipromo b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;display:block}.aipromo small{color:var(--muted);font-weight:700;font-size:12.5px}.aipromo i{font-style:normal;font-size:24px;color:var(--muted)}
+body.dark .genbox,body.dark .aipromo{border:1px solid var(--edge);box-shadow:0 16px 34px -20px rgba(138,92,246,.7)!important}
+body.dark .genprev,body.dark .genload,body.dark .genmsg{border:1px solid var(--edge)}
+/* ===== combine doubles (2026-12-10) ===== */
+.combo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 4px;padding:12px 14px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#8a5cf6,#ff5d8f);box-shadow:0 10px 20px -10px #8a5cf6}
+.combo>span{font-size:28px}.combo b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px}.combo small{font-weight:800;font-size:12px}
+.combo.undo{background:linear-gradient(135deg,#2bb673,#1aa3d4)}
 </style>
 </head>
 <body>
@@ -1167,6 +1192,20 @@ const R=[
   i:[[8,'','rice paper sheets'],[100,'g','rice vermicelli'],[1,'','carrot, thin strips'],[1,'','cucumber, thin strips'],[1,'cup','lettuce'],[0.5,'cup','mint & coriander'],[100,'g','tofu, strips (optional)'],[3,'tbsp','peanut butter'],[1,'tbsp','soy sauce'],[1,'tbsp','honey'],[1,'tbsp','lime juice']],
   st:[['Soak the vermicelli in hot water until soft, then drain.',5],['Mix peanut butter, soy sauce, honey, lime and a little warm water for the dip.'],['Dip one rice paper in water for a few seconds until bendy.'],['Lay it flat, add noodles, veggies, herbs and tofu in a line.'],['Fold in the sides and roll up tight like a burrito.'],['Dip in peanut sauce and crunch!']]},
 
+ // ---- 2026-12-03: Indian weekend drop ----
+ {id:'misalpav',nw:1,t:'Misal Pav',e:'🍲',c:'Breakfast',in:1,m:40,d:'Medium',s:4,h:12,desc:'Maharashtra\'s famous spicy sprout curry, topped with crunchy farsan and mopped up with soft pav.',pr:'Sprout the moth beans (matki) a day ahead, or buy ready sprouts.',
+  i:[[2,'cup','moth bean sprouts (matki)'],[2,'','onions, finely chopped'],[2,'','tomatoes, chopped'],[1,'tbsp','ginger-garlic paste'],[0.25,'cup','grated coconut'],[2,'tsp','misal masala or garam masala'],[1,'tsp','chilli powder'],[0.5,'tsp','turmeric'],[3,'tbsp','oil'],[1,'tsp','salt'],[1,'cup','farsan or sev'],[8,'','pav buns'],[1,'','lemon, cut into wedges'],[2,'tbsp','coriander leaves']],
+  st:[['Boil the sprouts with turmeric, half the salt and 3 cups water until soft.',15],['Roast the coconut and half the onion in 1 tbsp oil until golden, then blend into a paste.',6],['Heat the rest of the oil and cook the ginger-garlic paste and tomatoes until mushy.',5],['Add the coconut paste, misal masala, chilli powder and the rest of the salt. Cook until the oil shines on top.',4],['Pour in the sprouts with their water and simmer.',8],['Ladle into bowls and top with farsan, the rest of the onion and coriander.'],['Squeeze lemon over it and dunk in warm pav!']]},
+ {id:'pesarattu',nw:1,t:'Pesarattu (Green Moong Dosa)',e:'🥞',c:'Breakfast',in:1,m:30,d:'Medium',s:4,h:95,desc:'Crispy green dosas from Andhra made with whole moong. No fermenting, full of protein!',pr:'Soak the whole green moong overnight.',
+  i:[[1,'cup','whole green moong dal, soaked'],[2,'tbsp','rice'],[1,'inch','ginger'],[2,'','green chillies'],[1,'tsp','cumin seeds'],[0.75,'tsp','salt'],[0.75,'cup','water'],[1,'','onion, finely chopped'],[2,'tbsp','coriander leaves'],[3,'tbsp','oil']],
+  st:[['Soak the rice with the moong, then drain both.'],['Blend with ginger, chillies, cumin, salt and water into a smooth batter.',3],['Heat a tawa and wipe it with a little oil.'],['Pour a ladle of batter in the middle and spread it thin in circles.'],['Sprinkle onion and coriander on top and drizzle oil around the edge.'],['Cook until the bottom is golden and crisp, then fold.',3],['Serve hot with coconut chutney.']]},
+ {id:'aloopalak',nw:1,g:1,t:'Aloo Palak',e:'🥬',c:'Dinner',in:1,m:30,d:'Easy',s:4,h:115,desc:'Soft potatoes in a garlicky spinach masala. Simple, green and great with roti.',
+  i:[[3,'','potatoes, boiled & cubed'],[4,'cup','spinach (palak), chopped'],[1,'','onion, chopped'],[1,'','tomato, chopped'],[5,'','garlic cloves, chopped'],[1,'tsp','cumin seeds'],[0.5,'tsp','turmeric'],[1,'tsp','coriander powder'],[0.5,'tsp','chilli powder'],[0.5,'tsp','garam masala'],[2,'tbsp','oil or ghee'],[1,'tsp','salt']],
+  st:[['Heat oil, add cumin and garlic until golden.',1],['Add the onion and cook until soft.',4],['Add tomato, turmeric, coriander powder, chilli powder and salt. Cook until mushy.',4],['Stir in the spinach and cook until it wilts down.',5],['Add the potatoes, cover and cook on low so they soak up the flavour.',8],['Sprinkle garam masala and serve with roti or dal rice.']]},
+ {id:'phirni',nw:1,t:'Kesar Phirni',e:'🍮',c:'Desserts',in:1,m:35,d:'Easy',s:4,h:45,desc:'Silky ground-rice pudding with saffron and cardamom, served chilled in little bowls.',
+  i:[[0.25,'cup','basmati rice'],[4,'cup','full-fat milk'],[0.5,'cup','sugar'],[0.5,'tsp','cardamom powder'],[1,'pinch','saffron in 2 tbsp warm milk'],[2,'tbsp','chopped pistachios & almonds']],
+  st:[['Soak the rice, then drain it well.',20],['Grind the rice into a coarse, sandy paste with a splash of milk.'],['Boil the milk in a heavy pot (watch it doesn\'t spill over!).',8],['Stir in the rice paste and keep stirring on low until thick and creamy.',12],['Add sugar, cardamom and saffron milk and cook a little more.',3],['Pour into small bowls, top with nuts and chill in the fridge.',60]]},
+
  // ---- 2026-11-27: South Indian tiffin drop ----
  {id:'masaladosa',nw:1,t:'Masala Dosa',e:'🌯',c:'Breakfast',in:1,m:40,d:'Medium',s:4,h:32,desc:'Crispy golden dosa wrapped around a soft, spiced potato filling. The king of South Indian breakfasts!',pr:'Make or buy fermented dosa batter. Homemade batter needs to ferment overnight.',
   i:[[3,'cup','dosa batter (fermented)'],[4,'','potatoes, boiled & roughly mashed'],[1,'','onion, sliced'],[1,'tsp','mustard seeds'],[1,'tsp','chana dal'],[10,'','curry leaves'],[2,'','green chillies, slit'],[1,'tsp','ginger, grated'],[0.5,'tsp','turmeric'],[3,'tbsp','oil'],[1,'tsp','salt']],
@@ -1197,7 +1236,181 @@ const R=[
   st:[['Fry the cashews and raisins in 1 tbsp ghee until golden, then take them out.',1],['Roast the rava in the same pan on low heat until it smells nutty.',5],['Boil the water and carefully pour it into the rava, stirring all the time. It splutters, so stand back!'],['Cook until the rava soaks up the water.',2],['Add the sugar and saffron milk. Stir until glossy.',3],['Add the rest of the ghee, cardamom, cashews and raisins. Serve warm!']]},
  {id:'payasam',nw:1,t:'Semiya Payasam',e:'🍮',c:'Desserts',in:1,m:25,d:'Easy',s:4,h:42,desc:'Creamy vermicelli pudding with milk, cardamom and ghee-roasted nuts. A festival favourite!',
   i:[[0.5,'cup','vermicelli (semiya)'],[3,'cup','full-fat milk'],[0.33,'cup','sugar'],[2,'tbsp','ghee'],[10,'','cashews'],[1,'tbsp','raisins'],[0.5,'tsp','cardamom powder']],
-  st:[['Fry cashews and raisins in ghee until golden, then take them out.',1],['Roast the vermicelli in the same ghee until golden.',3],['Pour in the milk and bring to a boil, stirring.',5],['Simmer until the vermicelli is soft and the milk thickens a little.',10],['Add sugar and cardamom and stir until dissolved.',2],['Add the nuts and raisins. Serve warm or chilled!']]}
+  st:[['Fry cashews and raisins in ghee until golden, then take them out.',1],['Roast the vermicelli in the same ghee until golden.',3],['Pour in the milk and bring to a boil, stirring.',5],['Simmer until the vermicelli is soft and the milk thickens a little.',10],['Add sugar and cardamom and stir until dissolved.',2],['Add the nuts and raisins. Serve warm or chilled!']]},
+
+ // ---- round 6: breakfasts ----
+ {id:'eggparatha',nw:1,t:'Egg Paratha',e:'🥚',c:'Breakfast',in:1,v:1,m:25,d:'Medium',s:2,h:40,desc:'Flaky paratha with a layer of spiced egg cooked right inside. Street-style!',
+  i:[[1,'cup','whole wheat flour (atta)'],[0.33,'cup','water'],[3,'','eggs'],[0.5,'','onion, finely chopped'],[1,'','green chilli, chopped'],[1,'tbsp','coriander leaves'],[0.25,'tsp','chilli powder'],[0.5,'tsp','salt'],[2,'tbsp','ghee']],
+  st:[['Knead atta, a pinch of salt and water into a soft dough. Rest it.',10],['Beat the eggs with onion, chilli, coriander, chilli powder and salt.'],['Roll out a thin paratha and cook one side on a hot tawa.',1],['Flip, pour half the egg mix on top, then fold the edges in like an envelope.'],['Flip again with ghee and cook until the egg is set and both sides are golden.',3],['Cut into pieces and serve with ketchup!']]},
+ {id:'oatschilla',nw:1,t:'Oats Chilla',e:'🌾',c:'Breakfast',in:1,m:15,d:'Easy',s:2,h:85,desc:'Healthy, savoury oat pancakes with veggies. Ready in 15 minutes!',
+  i:[[1,'cup','oats'],[0.25,'cup','besan (gram flour)'],[0.5,'cup','curd'],[0.5,'cup','water'],[0.5,'','onion, finely chopped'],[0.5,'','carrot, grated'],[1,'','green chilli, chopped'],[0.5,'tsp','salt'],[1,'tbsp','oil']],
+  st:[['Grind the oats into a powder.'],['Mix with besan, curd, water and salt into a batter.'],['Stir in onion, carrot and chilli. Rest it.',5],['Spread a ladle of batter on a hot oiled pan.'],['Cook until golden, flip and cook the other side.',4],['Serve with green chutney.']]},
+ {id:'bananapancakes',nw:1,t:'Banana Oat Pancakes',e:'🍌',c:'Breakfast',v:1,m:20,d:'Easy',s:2,h:48,desc:'Naturally sweet, fluffy pancakes made with banana and oats. No sugar needed!',
+  i:[[2,'','ripe bananas'],[2,'','eggs'],[0.75,'cup','oats'],[0.5,'tsp','baking powder'],[0.5,'tsp','cinnamon'],[1,'tbsp','butter'],[2,'tbsp','honey']],
+  st:[['Blend bananas, eggs, oats, baking powder and cinnamon until smooth.',1],['Let the batter rest so it thickens.',5],['Melt a little butter in a pan on medium heat.'],['Pour small circles of batter and cook until bubbles appear, then flip.',3],['Stack them up and drizzle honey on top.']]},
+ {id:'overnightoats',nw:1,t:'Chocolate Overnight Oats',e:'🥣',c:'Breakfast',m:5,d:'Easy',s:1,h:25,desc:'Mix it at night, wake up to a creamy chocolate breakfast. No cooking at all!',pr:'Mix everything in a jar and keep it in the fridge overnight.',
+  i:[[0.5,'cup','oats'],[0.5,'cup','milk'],[0.25,'cup','yoghurt'],[1,'tbsp','cocoa powder'],[1,'tbsp','honey'],[0.5,'','banana, sliced'],[1,'tbsp','peanut butter']],
+  st:[['Put oats, milk, yoghurt, cocoa and honey in a jar and stir well.'],['Close the lid and put it in the fridge overnight.'],['In the morning, give it a stir.'],['Top with banana slices and a spoon of peanut butter. Yum!']]},
+ {id:'paneersandwich',nw:1,t:'Grilled Paneer Sandwich',e:'🥪',c:'Breakfast',in:1,m:15,d:'Easy',s:2,h:55,desc:'Spiced paneer filling in crispy grilled bread. Great for breakfast or lunchboxes.',
+  i:[[4,'','bread slices'],[100,'g','paneer, grated'],[0.5,'','onion, finely chopped'],[0.5,'','capsicum, finely chopped'],[0.5,'tsp','chaat masala'],[0.25,'tsp','black pepper'],[1,'tbsp','mayo'],[1,'tbsp','butter'],[0.25,'tsp','salt']],
+  st:[['Mix paneer, onion, capsicum, chaat masala, pepper, mayo and salt.'],['Spread the filling on two slices and close with the others.'],['Butter the outside of the sandwiches.'],['Grill or toast in a pan, pressing down, until golden on both sides.',4],['Cut into triangles and serve with ketchup.']]},
+ {id:'scrambledeggs',nw:1,t:'Creamy Scrambled Eggs on Toast',e:'🍳',c:'Breakfast',v:1,m:10,d:'Easy',s:1,h:45,desc:'Soft, buttery, creamy scrambled eggs. The trick is low heat!',
+  i:[[2,'','eggs'],[2,'tbsp','milk'],[1,'tbsp','butter'],[2,'','bread slices'],[1,'pinch','salt'],[1,'pinch','black pepper'],[1,'tsp','spring onion, chopped']],
+  st:[['Whisk eggs, milk, salt and pepper.'],['Melt butter in a pan on LOW heat and pour in the eggs.'],['Gently stir with a spatula, pushing the eggs from the edges to the middle.',3],['Take it off the heat while it still looks a little wet. It keeps cooking!'],['Toast the bread, pile the eggs on top and sprinkle spring onion.']]},
+ {id:'semiyaupma',nw:1,t:'Vermicelli Upma',e:'🍜',c:'Breakfast',in:1,m:20,d:'Easy',s:3,h:50,desc:'Light, fluffy roasted vermicelli with veggies, curry leaves and peanuts.',
+  i:[[1.5,'cup','vermicelli (seviyan)'],[1,'','onion, chopped'],[0.5,'cup','mixed veg (peas, carrot, beans)'],[2,'tbsp','peanuts'],[1,'tsp','mustard seeds'],[8,'','curry leaves'],[1,'','green chilli, chopped'],[2,'cup','water'],[1,'tbsp','lemon juice'],[2,'tbsp','oil'],[0.75,'tsp','salt']],
+  st:[['Dry roast the vermicelli until golden, then set aside.',4],['Heat oil, fry peanuts, then add mustard seeds, curry leaves and chilli.',2],['Add onion and veggies and cook until soft.',4],['Pour in water and salt and bring to a boil.'],['Add vermicelli, stir, cover and cook on low until the water is soaked up.',5],['Squeeze lemon and fluff with a fork.']]},
+ {id:'sproutsalad',nw:1,t:'Moong Sprouts Chaat',e:'🌱',c:'Breakfast',in:1,m:10,d:'Easy',s:2,h:100,desc:'Crunchy, tangy, protein-packed sprouts salad. Super healthy!',pr:'Soak whole moong for a day and let it sprout (or buy sprouts).',
+  i:[[1.5,'cup','moong sprouts'],[0.5,'','onion, finely chopped'],[1,'','tomato, finely chopped'],[0.5,'','cucumber, chopped'],[1,'tsp','chaat masala'],[1,'tbsp','lemon juice'],[1,'tbsp','coriander leaves'],[0.25,'tsp','salt']],
+  st:[['Steam or boil the sprouts for a few minutes so they\'re soft but still crunchy.',4],['Cool them a little.'],['Mix in all the veggies.'],['Add chaat masala, lemon, salt and coriander and toss. Done!']]},
+ {id:'masalaoats',nw:1,t:'Masala Oats',e:'🥘',c:'Breakfast',in:1,m:15,d:'Easy',s:2,h:35,desc:'Savoury, comforting oats cooked with veggies and Indian spices.',
+  i:[[1,'cup','oats'],[2,'cup','water'],[1,'','onion, chopped'],[1,'','tomato, chopped'],[0.5,'cup','mixed veg'],[0.25,'tsp','turmeric'],[0.5,'tsp','garam masala'],[1,'tsp','cumin seeds'],[1,'tbsp','oil'],[0.5,'tsp','salt']],
+  st:[['Heat oil, add cumin, then onion, and cook until soft.',3],['Add tomato, veggies and spices and cook.',4],['Add oats and water and stir.'],['Simmer until thick and creamy.',4],['Top with coriander and serve hot.']]},
+
+ // ---- Indian mains ----
+ {id:'laukichana',nw:1,t:'Lauki Chana Dal',e:'🥒',c:'Lunch',in:1,g:1,m:35,d:'Easy',s:4,h:95,desc:'Comforting chana dal cooked with soft bottle gourd. Light and homestyle.',pr:'Soak the chana dal for 1–2 hours.',
+  i:[[0.75,'cup','chana dal'],[2,'cup','lauki (bottle gourd), cubed'],[1,'','tomato, chopped'],[1,'tsp','ginger, grated'],[0.5,'tsp','turmeric'],[1,'tsp','cumin seeds'],[0.5,'tsp','chilli powder'],[3,'cup','water'],[1,'tbsp','ghee'],[1,'tsp','salt']],
+  st:[['Pressure cook the soaked dal and lauki with turmeric, salt and water (3 whistles).',15],['Heat ghee, add cumin, ginger and tomato.',3],['Add chilli powder and cook until mushy.',2],['Pour in the dal and simmer.',5],['Serve with rice or roti.']]},
+ {id:'aloomethi',nw:1,t:'Aloo Methi',e:'🌿',c:'Lunch',in:1,g:1,m:25,d:'Easy',s:3,h:110,desc:'Potatoes stir-fried with fresh fenugreek leaves. Slightly bitter, super tasty!',
+  i:[[3,'','potatoes, cubed'],[2,'cup','methi leaves, chopped'],[1,'tsp','cumin seeds'],[3,'','garlic cloves, chopped'],[0.5,'tsp','turmeric'],[0.5,'tsp','chilli powder'],[1,'tsp','coriander powder'],[2,'tbsp','oil'],[0.75,'tsp','salt']],
+  st:[['Heat oil, add cumin and garlic.',1],['Add potatoes, turmeric and salt. Cover and cook until almost soft, stirring now and then.',10],['Add the methi leaves and remaining spices.'],['Stir-fry until the leaves wilt and the potatoes are cooked.',5],['Serve with roti and dal.']]},
+ {id:'gobhimatar',nw:1,t:'Gobhi Matar',e:'🥦',c:'Dinner',in:1,g:1,m:30,d:'Easy',s:4,h:90,desc:'Cauliflower and peas in a light, homestyle tomato masala.',
+  i:[[1,'','small cauliflower, florets'],[1,'cup','green peas'],[1,'','onion, chopped'],[2,'','tomatoes, chopped'],[1,'tsp','ginger-garlic paste'],[1,'tsp','cumin seeds'],[0.5,'tsp','turmeric'],[1,'tsp','coriander powder'],[0.5,'tsp','garam masala'],[3,'tbsp','oil'],[1,'tsp','salt']],
+  st:[['Heat oil, add cumin, then onion until golden.',5],['Add ginger-garlic paste, tomatoes and spices. Cook until soft.',5],['Add cauliflower and peas and mix well.'],['Cover and cook on low until tender, stirring sometimes.',12],['Finish with garam masala and coriander.']]},
+ {id:'mushroommasala',nw:1,t:'Mushroom Masala',e:'🍄',c:'Dinner',in:1,g:1,m:30,d:'Easy',s:3,h:25,desc:'Juicy mushrooms in a spicy onion-tomato gravy. Great with roti!',
+  i:[[250,'g','mushrooms, sliced'],[2,'','onions, chopped'],[2,'','tomatoes, pureed'],[1,'tbsp','ginger-garlic paste'],[1,'tsp','chilli powder'],[1,'tsp','coriander powder'],[1,'tsp','garam masala'],[2,'tbsp','cream'],[2,'tbsp','oil'],[1,'tsp','salt']],
+  st:[['Heat oil and fry onions until golden.',6],['Add ginger-garlic paste, tomato puree and spices. Cook until thick.',6],['Add mushrooms and salt. They will release water.',2],['Cook until the gravy thickens again.',8],['Stir in cream and serve.']]},
+ {id:'soyacurry',nw:1,t:'Soya Chunks Curry',e:'🟤',c:'Dinner',in:1,g:1,m:30,d:'Easy',s:4,h:20,desc:'Protein-packed soya chunks in a spicy curry. Chewy and meaty, but 100% veg!',
+  i:[[1,'cup','soya chunks'],[2,'','onions, chopped'],[2,'','tomatoes, pureed'],[1,'tbsp','ginger-garlic paste'],[1,'tsp','chilli powder'],[1,'tsp','coriander powder'],[1,'tsp','garam masala'],[1.5,'cup','water'],[2,'tbsp','oil'],[1,'tsp','salt']],
+  st:[['Boil the soya chunks in water for 5 minutes, then squeeze out all the water.',5],['Heat oil and fry onions until golden.',6],['Add ginger-garlic paste, tomato puree and spices. Cook until oil separates.',6],['Add soya chunks and water and simmer.',10],['Serve with rice or roti.']]},
+ {id:'kadaichicken',nw:1,t:'Kadai Chicken',e:'🫑',c:'Dinner',in:1,v:2,g:1,m:45,d:'Medium',s:4,h:15,desc:'Chicken and peppers in a bold, freshly ground kadai masala.',
+  i:[[700,'g','chicken, curry cut'],[1,'','capsicum, chunks'],[2,'','onions, chopped'],[3,'','tomatoes, chopped'],[2,'tsp','coriander seeds'],[3,'','dried red chillies'],[1,'tbsp','ginger-garlic paste'],[1,'tsp','garam masala'],[4,'tbsp','oil'],[1,'tsp','salt']],
+  st:[['Dry roast coriander seeds and red chillies, then crush them.',2],['Fry onions until golden, then add ginger-garlic paste.',7],['Add tomatoes and cook until mushy.',5],['Add chicken, salt and half the kadai masala. Cover and cook.',20],['Add capsicum, garam masala and the rest of the masala. Cook on high.',5],['Serve with roti or naan.']]},
+ {id:'chickenpulao',nw:1,t:'Chicken Pulao',e:'🍗',c:'Lunch',in:1,v:2,m:45,d:'Medium',s:4,h:35,desc:'One-pot fragrant rice cooked with chicken and whole spices. Easier than biryani!',
+  i:[[500,'g','chicken, small pieces'],[1.5,'cup','basmati rice, soaked'],[2,'','onions, sliced'],[0.5,'cup','yoghurt'],[1,'tbsp','ginger-garlic paste'],[5,'','whole spices (bay leaf, cloves, cardamom)'],[1,'tsp','garam masala'],[3,'cup','water'],[3,'tbsp','ghee'],[1.5,'tsp','salt']],
+  st:[['Fry whole spices and onions in ghee until golden.',8],['Add ginger-garlic paste and chicken. Fry until browned.',8],['Add yoghurt, garam masala and salt and cook.',5],['Add the drained rice and water. Bring to a boil.'],['Cover and cook on low until the rice is done.',15],['Rest for 5 minutes and fluff gently.',5]]},
+ {id:'paneerdopyaza',nw:1,t:'Paneer Do Pyaza',e:'🧅',c:'Dinner',in:1,g:1,m:30,d:'Easy',s:3,h:30,desc:'Paneer with LOTS of onions: some in the gravy, some crunchy on top.',
+  i:[[250,'g','paneer, cubed'],[3,'','onions (2 chopped, 1 in petals)'],[2,'','tomatoes, chopped'],[1,'tbsp','ginger-garlic paste'],[1,'tsp','chilli powder'],[1,'tsp','coriander powder'],[1,'tsp','garam masala'],[1,'tsp','kasuri methi'],[3,'tbsp','oil'],[1,'tsp','salt']],
+  st:[['Stir-fry the onion petals on high for a minute and set aside.',1],['Fry the chopped onions until golden.',6],['Add ginger-garlic paste, tomatoes and spices. Cook until thick.',6],['Add paneer and a splash of water. Simmer.',3],['Add the crunchy onion petals and kasuri methi. Serve!']]},
+ {id:'vegkolhapuri',nw:1,t:'Veg Kolhapuri',e:'🌶️',c:'Dinner',in:1,g:1,m:40,d:'Medium',s:4,h:8,desc:'Spicy Maharashtrian mixed veg curry with a roasted coconut masala.',
+  i:[[2,'cup','mixed veg (carrot, beans, peas, cauliflower)'],[2,'','onions, chopped'],[2,'','tomatoes, pureed'],[0.25,'cup','grated coconut'],[1,'tbsp','sesame seeds'],[4,'','dried red chillies'],[1,'tbsp','ginger-garlic paste'],[1,'tsp','garam masala'],[3,'tbsp','oil'],[1,'tsp','salt']],
+  st:[['Dry roast coconut, sesame seeds and red chillies, then grind into a masala.',4],['Boil or steam the veggies until just tender.',8],['Fry onions until golden, add ginger-garlic paste and tomato puree.',8],['Add the roasted masala and garam masala and cook.',3],['Add veggies and a little water and simmer.',6],['Serve with roti or bhakri.']]},
+ {id:'methimalaimatar',nw:1,t:'Methi Malai Matar',e:'🟢',c:'Dinner',in:1,g:1,m:35,d:'Medium',s:4,h:120,desc:'Peas and fenugreek in a creamy, mildly sweet white gravy. Restaurant favourite!',
+  i:[[1.5,'cup','green peas'],[1,'cup','methi leaves, chopped'],[1,'','onion, chopped'],[15,'','cashews'],[0.5,'cup','cream'],[1,'tsp','ginger-garlic paste'],[1,'','green chilli'],[0.5,'tsp','garam masala'],[1,'tsp','sugar'],[2,'tbsp','butter'],[1,'tsp','salt']],
+  st:[['Boil onion, cashews and chilli for 5 minutes, then blend smooth.',5],['Sauté methi leaves in butter until wilted, then set aside.',3],['In the same pan, cook ginger-garlic paste and the onion paste.',5],['Add peas, cream, sugar, salt and garam masala. Simmer.',8],['Stir in the methi and serve with naan.']]},
+
+ // ---- Indo-Chinese ----
+ {id:'vegmanchurian',nw:1,co:'🇮🇳 Indo-Chinese',t:'Veg Manchurian',e:'🥬',c:'Dinner',m:40,d:'Medium',s:4,h:20,desc:'Crispy veggie balls tossed in a tangy, garlicky soy-chilli sauce. Indo-Chinese classic!',
+  i:[[2,'cup','cabbage, finely chopped'],[1,'','carrot, grated'],[0.5,'','capsicum, finely chopped'],[4,'tbsp','cornflour'],[3,'tbsp','plain flour'],[6,'','garlic cloves, chopped'],[2,'tbsp','soy sauce'],[2,'tbsp','chilli sauce'],[1,'tbsp','ketchup'],[3,'','spring onions, sliced'],[1,'tsp','salt'],[1.5,'cup','oil for deep frying']],
+  st:[['Mix cabbage, carrot, capsicum, half the garlic, flours and salt. Squeeze into small balls.'],['Deep fry the balls until golden and crispy (grown-up job!).',6],['In 1 tbsp oil, fry the rest of the garlic on high.'],['Add soy sauce, chilli sauce, ketchup and ½ cup water. Thicken with 1 tsp cornflour mixed in water.',2],['Toss in the balls and spring onions. Serve with fried rice!']]},
+ {id:'chillipaneer',nw:1,co:'🇮🇳 Indo-Chinese',t:'Chilli Paneer',e:'🌶️',c:'Dinner',m:30,d:'Medium',s:3,h:5,desc:'Crispy paneer cubes tossed with peppers, onions and spicy Indo-Chinese sauces.',
+  i:[[250,'g','paneer, cubed'],[3,'tbsp','cornflour'],[1,'','capsicum, chunks'],[1,'','onion, chunks'],[5,'','garlic cloves, chopped'],[2,'','green chillies, slit'],[2,'tbsp','soy sauce'],[1,'tbsp','chilli sauce'],[1,'tbsp','ketchup'],[1,'tsp','vinegar'],[3,'tbsp','oil']],
+  st:[['Coat paneer with cornflour and a pinch of salt.'],['Shallow fry the paneer until golden on all sides, then set aside.',5],['Stir-fry garlic, chillies, onion and capsicum on high heat.',2],['Add soy sauce, chilli sauce, ketchup and vinegar.'],['Toss in the paneer and mix quickly.',1],['Serve hot as a starter or with noodles.']]},
+ {id:'schezwanrice',nw:1,co:'🇮🇳 Indo-Chinese',t:'Schezwan Fried Rice',e:'🔥',c:'Dinner',m:20,d:'Easy',s:3,h:0,desc:'Spicy, fiery fried rice with crunchy veggies and schezwan sauce.',
+  i:[[3,'cup','cooked rice (cold)'],[2,'tbsp','schezwan sauce'],[1,'','carrot, chopped'],[1,'','capsicum, chopped'],[0.5,'cup','cabbage, shredded'],[4,'','garlic cloves, chopped'],[1,'tbsp','soy sauce'],[3,'','spring onions, sliced'],[2,'tbsp','oil'],[0.5,'tsp','salt']],
+  st:[['Heat oil on high and fry the garlic.'],['Add carrot, capsicum and cabbage and stir-fry.',3],['Add schezwan sauce and soy sauce.'],['Add rice and salt and toss everything on high heat.',3],['Top with spring onions.']]},
+ {id:'bolognese',nw:1,co:'🇮🇹 Italy',t:'Chicken Spaghetti Bolognese',e:'🍝',c:'Dinner',v:2,m:40,d:'Easy',s:4,h:5,desc:'Hearty minced chicken and tomato sauce over spaghetti. A family favourite!',
+  i:[[300,'g','spaghetti'],[400,'g','chicken mince'],[1,'','onion, finely chopped'],[1,'','carrot, grated'],[3,'','garlic cloves, chopped'],[400,'g','tomato puree'],[1,'tsp','oregano'],[1,'tsp','sugar'],[2,'tbsp','olive oil'],[3,'tbsp','grated parmesan'],[1,'tsp','salt']],
+  st:[['Cook onion, carrot and garlic in olive oil until soft.',5],['Add the mince and cook until browned, breaking it up.',6],['Add tomato puree, oregano, sugar and salt. Simmer.',15],['Meanwhile, boil the spaghetti.',10],['Serve the sauce over spaghetti with parmesan on top.']]},
+ {id:'burritobowl',nw:1,co:'🇲🇽 Mexico',t:'Veg Burrito Bowl',e:'🥗',c:'Lunch',m:25,d:'Easy',s:3,h:30,desc:'Rice bowl loaded with spicy beans, corn, salsa, cheese and crunchy veggies.',
+  i:[[2,'cup','cooked rice'],[1,'cup','boiled rajma (kidney beans)'],[1,'cup','sweet corn'],[1,'','onion, chopped'],[2,'','tomatoes, chopped'],[1,'tsp','cumin powder'],[1,'tsp','paprika'],[1,'cup','lettuce, shredded'],[0.5,'cup','grated cheese'],[1,'tbsp','lemon juice'],[1,'tbsp','oil'],[0.75,'tsp','salt']],
+  st:[['Cook half the onion in oil, add beans, cumin, paprika and salt. Mash a little.',5],['Mix the rest of the onion with tomatoes, lemon and salt for salsa.'],['Warm the corn.',2],['Make bowls: rice, beans, corn, salsa, lettuce and cheese on top.']]},
+ {id:'beantacos',nw:1,co:'🇲🇽 Mexico',t:'Crunchy Bean Tacos',e:'🌮',c:'Dinner',m:25,d:'Easy',s:3,h:20,desc:'Taco shells filled with spicy beans, salsa, lettuce and cheese. Build your own!',
+  i:[[6,'','taco shells'],[1.5,'cup','boiled rajma (kidney beans)'],[1,'tsp','cumin powder'],[1,'tsp','paprika'],[1,'','tomato, chopped'],[0.5,'','onion, chopped'],[1,'cup','lettuce, shredded'],[0.5,'cup','grated cheese'],[3,'tbsp','sour cream or thick yoghurt'],[1,'tbsp','oil'],[0.5,'tsp','salt']],
+  st:[['Cook beans with oil, cumin, paprika and salt, mashing some of them.',5],['Warm the taco shells in the oven or a dry pan.',3],['Set out the beans and all the toppings.'],['Everyone builds their own tacos!']]},
+ {id:'potatowedges',nw:1,co:'🇺🇸 USA',t:'Cheesy Potato Wedges',e:'🥔',c:'Snacks',m:40,d:'Easy',s:3,h:38,desc:'Crispy-outside, fluffy-inside baked wedges with herbs and cheese.',
+  i:[[4,'','potatoes, cut into wedges'],[2,'tbsp','olive oil'],[1,'tsp','paprika'],[1,'tsp','oregano'],[0.5,'tsp','garlic powder'],[0.5,'cup','grated cheese'],[0.75,'tsp','salt']],
+  st:[['Heat the oven to 220°C (or air fryer to 200°C).'],['Toss wedges with oil, paprika, oregano, garlic powder and salt.'],['Spread on a tray and bake, turning halfway, until golden.',30],['Sprinkle cheese and bake until it melts.',3],['Serve with ketchup or mayo.']]},
+ {id:'grilledcheese',nw:1,co:'🇺🇸 USA',t:'Ultimate Grilled Cheese',e:'🧀',c:'Snacks',m:10,d:'Easy',s:1,h:45,desc:'Golden buttery bread with a gooey cheese pull. Simple but perfect.',
+  i:[[2,'','bread slices'],[0.5,'cup','grated cheese'],[1,'tbsp','butter'],[1,'pinch','oregano']],
+  st:[['Butter one side of each slice.'],['Put cheese between the slices, buttered sides out.'],['Cook in a pan on medium-low, pressing gently, until golden.',3],['Flip and cook until the cheese melts.',3],['Cut in half and enjoy the cheese pull!']]},
+ {id:'chickensoup',nw:1,co:'🇺🇸 USA',t:'Chicken Noodle Soup',e:'🍜',c:'Dinner',v:2,m:35,d:'Easy',s:4,h:45,desc:'Warm, cosy soup with chicken, veggies and noodles. Perfect for rainy days.',
+  i:[[300,'g','chicken breast'],[1,'','onion, chopped'],[2,'','carrots, chopped'],[3,'','garlic cloves, chopped'],[1,'cup','noodles'],[5,'cup','water'],[1,'tsp','black pepper'],[1,'tbsp','butter'],[1.5,'tsp','salt'],[1,'tbsp','lemon juice']],
+  st:[['Melt butter and cook onion, carrot and garlic until soft.',5],['Add water, chicken and salt. Simmer until the chicken is cooked.',15],['Take out the chicken, shred it and put it back.'],['Add noodles and pepper and cook until soft.',5],['Squeeze in lemon and serve hot.']]},
+ {id:'tomatosoup',nw:1,co:'🇬🇧 UK',t:'Creamy Tomato Soup',e:'🍅',c:'Dinner',m:25,d:'Easy',s:3,h:0,desc:'Smooth, comforting tomato soup with croutons. Dip your grilled cheese in it!',
+  i:[[6,'','tomatoes, chopped'],[1,'','onion, chopped'],[3,'','garlic cloves'],[1,'','carrot, chopped'],[2,'cup','water'],[2,'tbsp','cream'],[1,'tsp','sugar'],[1,'tbsp','butter'],[0.5,'tsp','black pepper'],[1,'tsp','salt'],[2,'','bread slices, cubed']],
+  st:[['Cook onion, garlic and carrot in butter.',4],['Add tomatoes, water, sugar, salt and pepper. Simmer until soft.',12],['Cool a little and blend until smooth.'],['Toast the bread cubes in a pan for croutons.',3],['Stir cream into the soup and top with croutons.']]},
+ {id:'greencurry',nw:1,co:'🇹🇭 Thailand',t:'Thai Green Veg Curry',e:'🍛',c:'Dinner',m:30,d:'Medium',s:3,h:100,desc:'Fragrant coconut curry with veggies and green curry paste. Serve with rice!',
+  i:[[2,'tbsp','green curry paste'],[1.5,'cup','coconut milk'],[2,'cup','mixed veg (broccoli, capsicum, beans, carrot)'],[100,'g','paneer or tofu, cubed'],[1,'tbsp','soy sauce'],[1,'tsp','sugar'],[1,'tbsp','lime juice'],[8,'','basil leaves'],[1,'tbsp','oil']],
+  st:[['Fry the curry paste in oil for a minute until it smells amazing.',1],['Pour in coconut milk and bring to a simmer.'],['Add veggies and cook until just tender.',6],['Add paneer, soy sauce and sugar.',2],['Finish with lime juice and basil. Serve with rice.']]},
+ {id:'nachos',nw:1,co:'🇲🇽 Mexico',t:'Loaded Nachos',e:'🧀',c:'Snacks',m:15,d:'Easy',s:3,h:42,desc:'Crunchy chips piled with cheese, beans, salsa and jalapeños. Movie night!',
+  i:[[150,'g','tortilla chips'],[1,'cup','grated cheese'],[0.5,'cup','boiled rajma (kidney beans)'],[1,'','tomato, chopped'],[0.5,'','onion, chopped'],[1,'tbsp','jalapeños, sliced'],[1,'tbsp','lemon juice'],[2,'tbsp','sour cream or thick yoghurt']],
+  st:[['Spread chips on a tray. Top with beans and cheese.'],['Bake or microwave until the cheese melts.',4],['Mix tomato, onion, lemon and a pinch of salt for salsa.'],['Top the nachos with salsa, jalapeños and sour cream.']]},
+ {id:'popcorn',nw:1,t:'Butter Masala Popcorn',e:'🍿',c:'Snacks',in:1,m:10,d:'Easy',s:3,h:50,desc:'Homemade popcorn tossed in butter and chaat masala. Way better than packets!',
+  i:[[0.5,'cup','popcorn kernels'],[2,'tbsp','oil'],[2,'tbsp','butter, melted'],[1,'tsp','chaat masala'],[0.5,'tsp','salt']],
+  st:[['Heat oil in a big pot with a lid. Add 3 kernels.'],['When they pop, add the rest of the kernels and cover.'],['Shake the pot now and then until the popping slows down.',3],['Toss with melted butter, chaat masala and salt.']]},
+
+ // ---- desserts ----
+ {id:'seviyankheer',nw:1,t:'Seviyan Kheer',e:'🍮',c:'Desserts',in:1,m:25,d:'Easy',s:4,h:42,desc:'Creamy vermicelli pudding with cardamom and nuts. A festival favourite!',
+  i:[[0.5,'cup','vermicelli (seviyan)'],[3,'cup','full-fat milk'],[0.33,'cup','sugar'],[1,'tbsp','ghee'],[0.5,'tsp','cardamom powder'],[2,'tbsp','chopped almonds & cashews'],[1,'tbsp','raisins']],
+  st:[['Roast vermicelli in ghee until golden.',3],['Add milk and bring to a boil, stirring.'],['Simmer until the vermicelli is soft and the milk thickens.',12],['Add sugar, cardamom, nuts and raisins.',2],['Serve warm or chilled.']]},
+ {id:'coconutladoo',nw:1,t:'Coconut Ladoo',e:'🥥',c:'Desserts',in:1,m:20,d:'Easy',s:12,h:200,desc:'Soft, sweet coconut balls made with condensed milk. Only 3 main ingredients!',
+  i:[[2,'cup','desiccated coconut'],[0.75,'cup','condensed milk'],[0.5,'tsp','cardamom powder'],[1,'tsp','ghee']],
+  st:[['Warm ghee in a pan and add coconut. Toast for 2 minutes.',2],['Add condensed milk and cardamom. Stir until it comes together.',5],['Cool until you can touch it.',5],['Roll into balls and coat in extra coconut.']]},
+ {id:'chocomousse',nw:1,t:'2-Ingredient Chocolate Mousse',e:'🍫',c:'Desserts',m:15,d:'Easy',s:4,h:20,desc:'Light, airy, super chocolatey mousse. No eggs, no baking!',pr:'Make it a few hours before so it can set in the fridge.',
+  i:[[150,'g','dark chocolate'],[1.5,'cup','cream'],[1,'tbsp','sugar']],
+  st:[['Melt the chocolate with ½ cup cream (microwave in short bursts).',1],['Let it cool to room temperature.',10],['Whip the rest of the cream with sugar until soft peaks.',4],['Gently fold the chocolate into the cream.'],['Spoon into cups and chill.',120]]},
+ {id:'fruitcustard',nw:1,t:'Fruit Custard',e:'🍨',c:'Desserts',m:20,d:'Easy',s:4,h:50,desc:'Cold, creamy vanilla custard full of colourful fruit. Party favourite!',
+  i:[[2,'cup','milk'],[2,'tbsp','custard powder'],[3,'tbsp','sugar'],[2,'cup','chopped fruit (banana, apple, grapes, pomegranate)']],
+  st:[['Mix custard powder with ¼ cup cold milk until smooth.'],['Boil the rest of the milk with sugar.'],['Stir in the custard mix and keep stirring until thick.',3],['Cool, then chill in the fridge.',60],['Mix in the fruit just before serving.']]},
+ {id:'cupcakes',nw:1,t:'Vanilla Sprinkle Cupcakes',e:'🧁',c:'Desserts',v:1,m:45,d:'Medium',s:12,h:330,desc:'Soft vanilla cupcakes with fluffy buttercream and rainbow sprinkles.',
+  i:[[1.5,'cup','plain flour'],[0.75,'cup','sugar'],[1.5,'tsp','baking powder'],[115,'g','soft butter'],[2,'','eggs'],[0.5,'cup','milk'],[2,'tsp','vanilla'],[1.5,'cup','powdered sugar'],[2,'tbsp','sprinkles']],
+  st:[['Heat oven to 175°C and put cases in a muffin tray.'],['Beat half the butter with sugar, then eggs, milk and vanilla.'],['Mix in flour and baking powder.'],['Fill cases ⅔ full and bake.',20],['Beat the rest of the butter with powdered sugar for frosting.'],['When cool, swirl on frosting and add sprinkles!',20]]},
+
+ // ---- drinks ----
+ {id:'strawberrysmoothie',nw:1,t:'Strawberry Banana Smoothie',e:'🍓',c:'Drinks',m:5,d:'Easy',s:2,h:345,desc:'Pink, fruity and creamy. A healthy breakfast in a glass!',
+  i:[[1,'cup','strawberries'],[1,'','banana'],[1,'cup','milk'],[0.5,'cup','yoghurt'],[1,'tbsp','honey'],[4,'','ice cubes']],
+  st:[['Put everything in a blender.'],['Blend until smooth.',1],['Pour and enjoy!']]},
+ {id:'hotchocolate',nw:1,t:'Rich Hot Chocolate',e:'☕',c:'Drinks',m:10,d:'Easy',s:2,h:20,desc:'Thick, creamy hot chocolate for cosy days. Add marshmallows!',
+  i:[[2,'cup','milk'],[2,'tbsp','cocoa powder'],[2,'tbsp','sugar'],[50,'g','dark chocolate'],[1,'pinch','salt'],[4,'','marshmallows']],
+  st:[['Warm the milk in a pan.',3],['Whisk in cocoa, sugar, salt and chocolate until melted and smooth.',3],['Pour into mugs and top with marshmallows.']]},
+ {id:'sweetlassi',nw:1,t:'Sweet Punjabi Lassi',e:'🥛',c:'Drinks',in:1,m:5,d:'Easy',s:2,h:40,desc:'Thick, frothy, chilled yoghurt drink with a hint of cardamom.',
+  i:[[2,'cup','thick yoghurt'],[0.5,'cup','cold milk'],[3,'tbsp','sugar'],[0.25,'tsp','cardamom powder'],[4,'','ice cubes'],[1,'tbsp','malai or cream']],
+  st:[['Whisk or blend yoghurt, milk, sugar, cardamom and ice until frothy.',1],['Pour into tall glasses.'],['Top with a spoon of malai. Punjabi style!']]},
+ {id:'watermelon',nw:1,t:'Watermelon Mint Cooler',e:'🍉',c:'Drinks',m:5,d:'Easy',s:2,h:350,desc:'Super refreshing watermelon juice with mint and lime. Summer in a glass!',
+  i:[[3,'cup','watermelon, cubed'],[6,'','mint leaves'],[1,'tbsp','lime juice'],[1,'pinch','black salt'],[4,'','ice cubes']],
+  st:[['Blend watermelon and mint.',1],['Strain if you like it smooth.'],['Stir in lime and black salt and serve over ice.']]},
+ {id:'jaljeera',nw:1,t:'Jaljeera',e:'🥤',c:'Drinks',in:1,m:5,d:'Easy',s:2,h:120,desc:'Tangy, spicy cumin-mint drink. Great for digestion on hot days.',
+  i:[[2,'cup','cold water'],[2,'tsp','jaljeera powder or roasted cumin powder'],[1,'tbsp','lemon juice'],[1,'tsp','sugar'],[1,'pinch','black salt'],[6,'','mint leaves'],[2,'tbsp','boondi']],
+  st:[['Crush mint leaves with a little water.'],['Mix everything except boondi in a jug.'],['Pour into glasses and top with boondi.']]},
+
+ // ---- snacks ----
+ {id:'breadpakora',nw:1,t:'Aloo Bread Pakora',e:'🍞',c:'Snacks',in:1,m:30,d:'Medium',s:4,h:42,desc:'Bread stuffed with spicy potato, dipped in besan batter and fried golden.',
+  i:[[4,'','bread slices'],[2,'','potatoes, boiled & mashed'],[0.5,'tsp','chaat masala'],[1,'','green chilli, chopped'],[1,'cup','besan (gram flour)'],[0.5,'cup','water'],[0.5,'tsp','chilli powder'],[0.75,'tsp','salt'],[1.5,'cup','oil for deep frying']],
+  st:[['Mix potato with chaat masala, chilli and salt.'],['Spread potato on 2 bread slices, cover with the others, and cut into triangles.'],['Make a thick batter with besan, water, chilli powder and salt.'],['Dip each triangle and deep fry until golden (with a grown-up).',4],['Serve with ketchup and green chutney.']]},
+ {id:'harabhara',nw:1,t:'Hara Bhara Kabab',e:'🟢',c:'Snacks',in:1,m:35,d:'Medium',s:4,h:110,desc:'Green veggie patties with spinach, peas and potato. Healthy and tasty!',
+  i:[[2,'cup','spinach'],[1,'cup','green peas'],[2,'','potatoes, boiled & mashed'],[3,'tbsp','besan (gram flour)'],[1,'tsp','ginger, grated'],[1,'','green chilli'],[1,'tsp','chaat masala'],[0.75,'tsp','salt'],[3,'tbsp','oil']],
+  st:[['Blanch spinach and peas for 2 minutes, then drain well.',2],['Blend them roughly with ginger and chilli.'],['Mix with potato, besan, chaat masala and salt.'],['Shape into small flat patties.'],['Shallow fry until crisp on both sides.',6],['Serve with mint chutney.']]},
+ {id:'sevpuri',nw:1,t:'Sev Puri',e:'🥟',c:'Snacks',in:1,m:15,d:'Easy',s:3,h:30,desc:'Crispy puris topped with potato, chutneys and sev. Mumbai chaat at home!',
+  i:[[18,'','papdi or flat puris'],[2,'','potatoes, boiled & chopped'],[0.5,'','onion, finely chopped'],[3,'tbsp','green chutney'],[3,'tbsp','tamarind chutney'],[0.5,'cup','sev'],[1,'tsp','chaat masala'],[1,'tbsp','coriander leaves']],
+  st:[['Lay the puris on a plate.'],['Top each with potato and onion.'],['Drizzle both chutneys.'],['Pile on sev, sprinkle chaat masala and coriander.'],['Eat right away before they get soggy!']]},
+
+ // ---- 2026-12-17: winter Indian drop ----
+ {id:'moongdalhalwa',nw:2,t:'Moong Dal Halwa',e:'🟡',c:'Desserts',in:1,m:60,d:'Hard',s:6,h:45,desc:'Rich, golden, ghee-roasted moong dal pudding with cardamom and nuts. A winter wedding classic!',pr:'Soak the yellow moong dal for 3 hours.',
+  i:[[1,'cup','yellow moong dal, soaked'],[0.5,'cup','ghee'],[0.75,'cup','sugar'],[1.5,'cup','water'],[1,'cup','full-fat milk'],[0.5,'tsp','cardamom powder'],[1,'pinch','saffron'],[2,'tbsp','chopped almonds & pistachios']],
+  st:[['Drain the soaked dal and grind it into a coarse, sandy paste with very little water.'],['Heat half the ghee in a heavy pan, add the dal paste and roast on LOW heat, stirring all the time, until golden brown and nutty-smelling.',25],['Meanwhile, boil the water, milk and sugar together in another pot and keep it hot.',5],['Carefully pour the hot milk into the roasted dal while stirring. It will splutter, so stand back!'],['Cook, stirring, until it thickens and the ghee leaves the sides.',8],['Add the rest of the ghee, cardamom and saffron and mix.'],['Top with nuts and serve warm.']]},
+ {id:'eggbiryani',nw:2,t:'Egg Biryani',e:'🥚',c:'Dinner',in:1,v:1,m:55,d:'Medium',s:4,h:28,desc:'Fragrant layered rice with spicy masala eggs, crispy onions and mint. A feast without any meat!',
+  i:[[2,'cup','basmati rice, soaked'],[6,'','eggs, hard-boiled'],[2,'','onions, thinly sliced'],[2,'','tomatoes, chopped'],[0.5,'cup','yoghurt'],[1,'tbsp','ginger-garlic paste'],[2,'tbsp','biryani masala'],[1,'tsp','kashmiri chilli powder'],[0.5,'cup','mint & coriander leaves'],[4,'','whole spices (bay leaf, cloves, cardamom)'],[4,'tbsp','ghee or oil'],[2,'tsp','salt']],
+  st:[['Boil the eggs, peel them and make small cuts on each one.',10],['Soak the rice in water.',20],['Fry the onions in ghee until deep golden and crispy. Keep half aside for the top.',10],['Add ginger-garlic paste and tomatoes and cook until mushy.',5],['Stir in yoghurt, biryani masala, chilli powder, salt and half the herbs. Add the eggs and cook gently.',5],['Boil the rice with whole spices and salt until 70% cooked, then drain.',6],['Layer the rice over the egg masala. Top with crispy onions, the rest of the herbs and a spoon of ghee.'],['Cover tightly and cook on the lowest heat (dum).',15],['Mix gently from the side and serve with raita.']]},
+ {id:'tawapulao',nw:2,t:'Mumbai Tawa Pulao',e:'🍛',c:'Lunch',in:1,m:30,d:'Easy',s:3,h:15,desc:'Spicy, buttery street-style rice tossed on a hot tawa with veggies and pav bhaji masala.',
+  i:[[3,'cup','cooked rice (cold)'],[1,'','onion, chopped'],[2,'','tomatoes, chopped'],[1,'','capsicum, chopped'],[0.5,'cup','green peas'],[1,'','carrot, finely chopped'],[1,'tbsp','ginger-garlic paste'],[1.5,'tbsp','pav bhaji masala'],[0.5,'tsp','chilli powder'],[3,'tbsp','butter'],[1,'tbsp','lemon juice'],[1,'tbsp','coriander leaves'],[0.75,'tsp','salt']],
+  st:[['Melt half the butter on a large tawa or pan and cook the onion until soft.',4],['Add ginger-garlic paste, carrot, peas and capsicum and cook.',4],['Add the tomatoes, pav bhaji masala, chilli powder and salt. Mash them down and cook until thick.',6],['Add the rice and the rest of the butter. Toss gently so the grains stay separate.',3],['Squeeze on the lemon, top with coriander and serve with raita or papad.']]},
+ {id:'masalapapad',nw:2,t:'Masala Papad',e:'🫓',c:'Snacks',in:1,m:5,d:'Easy',s:2,h:38,desc:'Crispy roasted papad piled with onion, tomato, chutney and sev. The 5-minute restaurant starter!',
+  i:[[4,'','papad (urad or moong)'],[1,'','small onion, finely chopped'],[1,'','small tomato, finely chopped'],[1,'tbsp','coriander leaves'],[0.5,'tsp','chaat masala'],[0.25,'tsp','chilli powder'],[1,'tbsp','lemon juice'],[2,'tbsp','green chutney'],[0.25,'cup','sev']],
+  st:[['Roast the papad on a flame with tongs, or in the microwave or air fryer, until crisp (ask a grown-up for the flame!).',2],['Mix the onion, tomato, coriander, chaat masala, chilli powder and lemon juice.'],['Spread a little green chutney on each papad.'],['Pile the onion-tomato mix on top and sprinkle sev.'],['Eat straight away so it stays crunchy!']]},
+ // ---- 2026-12-24: party & festive drop ----
+ {id:'pepperchicken',nw:3,t:'Kerala Pepper Chicken Roast',e:'🍗',c:'Dinner',in:1,v:2,g:1,m:50,d:'Medium',s:4,h:12,desc:'Spicy, peppery Kerala chicken roasted dry with golden onions and curry leaves. A Christmas table star!',
+  i:[[600,'g','chicken, curry cut'],[2,'','onions, sliced'],[1,'tbsp','ginger-garlic paste'],[2,'tsp','black pepper, freshly crushed'],[1,'tsp','kashmiri chilli powder'],[0.5,'tsp','turmeric'],[1,'tsp','fennel powder'],[1,'tsp','garam masala'],[12,'','curry leaves'],[3,'tbsp','coconut oil or oil'],[1,'tbsp','lemon juice'],[1.25,'tsp','salt']],
+  st:[['Mix the chicken with ginger-garlic paste, turmeric, chilli powder, half the pepper, lemon juice and salt.'],['Let it marinate in the fridge.',20],['Heat the oil and fry the onions until deep golden.',8],['Add the chicken and cook on high heat until it browns.',6],['Add fennel powder, garam masala and a splash of water. Cover and cook on low until tender.',18],['Open the lid, add the curry leaves and the rest of the pepper. Stir-fry on high until dry and well coated.',5],['Serve with parotta, appam or steamed rice.']]},
+ {id:'appam',nw:3,t:'Instant Appam',e:'🥣',c:'Breakfast',in:1,m:60,d:'Medium',s:3,h:45,desc:'Soft, fluffy-centred Kerala hoppers with crispy lacy edges. Perfect with veg stew!',pr:'Nothing needed the night before. Just leave 45 minutes for the batter to rest.',
+  i:[[1,'cup','rice flour'],[0.25,'cup','cooked rice'],[0.25,'cup','grated coconut'],[1,'cup','coconut milk'],[0.5,'cup','warm water'],[1,'tbsp','sugar'],[0.5,'tsp','instant yeast'],[0.5,'tsp','salt'],[1,'tsp','oil']],
+  st:[['Blend the cooked rice, grated coconut, coconut milk and warm water until completely smooth.',2],['Mix in the rice flour, sugar, yeast and salt to make a thin, runny batter.'],['Cover and rest in a warm place until it is bubbly.',45],['Heat an appam pan (or a small deep pan) and grease it lightly.'],['Pour in a ladle of batter and swirl the pan so the batter climbs up the sides.'],['Cover and cook on low until the middle is soft and fluffy and the edges are crisp and golden.',3],['Serve hot with Kerala veg stew or pepper chicken roast.']]},
+ {id:'plumcake',nw:3,t:'Kerala Christmas Fruit Cake',e:'🎂',c:'Desserts',in:1,v:1,m:100,d:'Medium',s:10,h:350,desc:'A rich, spiced fruit cake with raisins, nuts and orange juice. No alcohol needed!',pr:'Soak the dried fruit in orange juice the night before for an even richer cake.',
+  i:[[1,'cup','raisins, chopped dates & tutti frutti'],[0.5,'cup','chopped cashews & almonds'],[0.75,'cup','orange juice'],[1.5,'cup','plain flour'],[1,'tsp','baking powder'],[0.5,'tsp','cinnamon'],[0.25,'tsp','nutmeg powder'],[0.5,'tsp','cardamom powder'],[115,'g','soft butter'],[0.75,'cup','brown sugar'],[3,'','eggs'],[1,'tsp','vanilla'],[0.25,'tsp','salt']],
+  st:[['Soak the raisins, dates and tutti frutti in the orange juice.',30],['Heat the oven to 170°C and line a 7-inch cake tin.'],['Mix the flour, baking powder, cinnamon, nutmeg, cardamom and salt.'],['Beat the butter and brown sugar until light and fluffy.',3],['Beat in the eggs one at a time, then the vanilla.'],['Gently fold in the flour mix, then the soaked fruit with its juice and the nuts.'],['Pour into the tin and bake until a skewer comes out clean.',55],['Cool completely in the tin before slicing.',20]]},
+ {id:'dahivada',nw:3,t:'Dahi Vada',e:'🥣',c:'Snacks',in:1,m:50,d:'Medium',s:4,h:200,desc:'Soft lentil dumplings soaked in creamy yoghurt with sweet tamarind chutney and chaat masala. A cool party starter!',pr:'Soak the urad dal for 4 hours (or overnight).',
+  i:[[1,'cup','urad dal, soaked'],[1,'','green chilli, chopped'],[1,'tsp','ginger, grated'],[0.5,'tsp','cumin seeds'],[0.5,'tsp','salt'],[1.5,'cup','oil for deep frying'],[2,'cup','thick yoghurt'],[1,'tbsp','sugar'],[0.5,'tsp','roasted cumin powder'],[0.5,'tsp','chilli powder'],[0.5,'tsp','chaat masala'],[3,'tbsp','tamarind chutney'],[2,'tbsp','coriander leaves']],
+  st:[['Drain the dal and grind it with very little water into a thick, fluffy batter.'],['Beat the batter with your hand for 2 minutes so it turns light and airy. Mix in the chilli, ginger, cumin and salt.',2],['Heat the oil (grown-up job!). Wet your hands and drop in small round balls of batter.'],['Fry on medium heat until golden all over.',6],['Soak the fried vadas in warm water, then gently press out the water.',10],['Whisk the yoghurt with sugar and a pinch of salt until smooth.'],['Put the vadas on a plate, cover with yoghurt and drizzle tamarind chutney.'],['Sprinkle roasted cumin, chilli powder, chaat masala and coriander. Serve chilled!']]}
 ];
 const CATS=['All','🧒 Kids can make','🇮🇳 Indian','🌴 South Indian','🥦 Veg','🍗 Non-Veg','😌 Not spicy','🔥 Spicy','🫘 Dals','🧀 Paneer','🍝 Pasta','Breakfast','Lunch','Dinner','Snacks','Desserts','Drinks','Breads','Sides'];
 const CC={All:'#ff5d8f','🧒 Kids can make':'#00b4d8','🇮🇳 Indian':'#ff9933','🌴 South Indian':'#2a9d8f','🥦 Veg':'#2bb673','🍗 Non-Veg':'#e63946','😌 Not spicy':'#2bb6a3','🔥 Spicy':'#ff4d4d','🫘 Dals':'#c77d3a','🧀 Paneer':'#f4a261','🍝 Pasta':'#e76f51',Sides:'#8d99ae',Breads:'#d68c45',Breakfast:'#ffb703',Lunch:'#4cc9f0',Dinner:'#ff6b6b',Snacks:'#7bd389',Desserts:'#b388ff',Drinks:'#ff8c42'};
@@ -1358,7 +1571,7 @@ const SLOTS=[['B','Breakfast','🌅'],['L','Lunch','☀️'],['D','Dinner','🌙
 const TREAT={'4D':1,'5B':1,'5D':1,'6L':1};
 const PL=load('w_plan',null)||{diet:2,people:3,days:null,seed:Date.now()};
 const dietOk=r=>(r.v||0)<=PL.diet;
-const NOPLAN=['biryani','vegbiryani'];
+const NOPLAN=['biryani','vegbiryani','eggbiryani'];
 const slotPool=s=>R.filter(r=>!NOPLAN.includes(r.id)&&(s==='B'?r.c==='Breakfast':(r.c==='Lunch'||r.c==='Dinner')));
 function rnd(seed){let a=seed|0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function choose(day,slot,used,rand){
@@ -1526,8 +1739,8 @@ function card(r){const f=S.favs.includes(r.id),c=LOG.filter(x=>x.id===r.id).leng
  <span class="fav" data-a="fav" data-id="${r.id}" aria-label="Save">${f?'❤️':'🤍'}</span>${c||rt?`<span class="cbadge">${c?`✅${c>1?c:''}`:''}${rt?` ⭐${rt}`:''}</span>`:''}<span class="ptime">⏱ ${r.m}m</span>${spiceLvl(r)?`<span class="pspice" title="${SPN[spiceLvl(r)]}">${'🌶️'.repeat(spiceLvl(r))}</span>`:''}</div>
  <div class="body"><small class="kind"><i style="background:${CC[r.c]}"></i>${r.c}${r.in?' · Indian':''}${r.co?' · '+r.co.split(' ')[0]:''}${r.mine?' · Mine':''}${r.nw?' · <span class="newt">🆕 New</span>':''}</small><b>${r.t}</b>
  <div class="meta"><span>🔥 ${Math.round(nutrition(r).kcal)}</span><span class="dd ${r.d.toLowerCase()}">${r.d}</span><span class="vd ${r.v===2?'nv':r.v===1?'eg':''}" title="${r.v===2?'Non-veg':r.v===1?'Egg':'Veg'}"></span></div></div></button>`;}
-const DALS=['dal','chana','dalmakhani','rajma','moongdal','masoordal','dalpalak','sambar','kadhi','khichdi','moongchilla','rasam'];
-const SOUTH=['ravadosa','ravaidli','coconutchutney','sambar','upma','curdrice','chicken65','lemonrice','tomatorice','rosemilk','masaladosa','meduvada','uttapam','pongal','rasam','bisibelebath','keralastew','chettinad','ravakesari','payasam'];
+const DALS=['laukichana','pongal','dal','chana','dalmakhani','rajma','moongdal','masoordal','dalpalak','sambar','kadhi','khichdi','moongchilla','rasam'];
+const SOUTH=['pesarattu','ravadosa','ravaidli','coconutchutney','sambar','upma','curdrice','chicken65','lemonrice','tomatorice','rosemilk','masaladosa','meduvada','uttapam','pongal','rasam','bisibelebath','keralastew','chettinad','ravakesari','payasam','appam','pepperchicken'];
 function catOk(r){return catOkFor(S.cat,r);}
 function catOkFor(c,r){if(c==='🧒 Kids can make')return kidOk(r);if(c==='All')return true;if(c==='🇮🇳 Indian')return!!r.in;if(c==='🌴 South Indian')return SOUTH.includes(r.id);if(c==='🥦 Veg')return!r.v;if(c==='🍗 Non-Veg')return r.v===2;if(c==='😌 Not spicy')return spiceLvl(r)===0&&!['Sides','Breads'].includes(r.c);if(c==='🔥 Spicy')return spiceLvl(r)>=2;
  if(c==='🫘 Dals')return DALS.includes(r.id);if(c==='🧀 Paneer')return/paneer|kofta/i.test(r.t+r.i.map(x=>x[2]).join(' '))&&!r.v;if(c==='🍝 Pasta')return/pasta|mac/i.test(r.t);return r.c===c;}
@@ -1557,8 +1770,10 @@ function renderHome(){
  <div id="list">${S.fast?fastHTML():S.fridge?fridgeHTML():listHTML(p)}</div>`;
 }
 const CATICON={'🧒 Kids can make':'🧒',Breakfast:'🌅',Lunch:'☀️',Dinner:'🌙',Snacks:'🍿',Desserts:'🍰',Drinks:'🥤',Breads:'🫓',Sides:'🥗'};
+const FEST=['pepperchicken','appam','plumcake','dahivada','biryani','tandoori','butterchicken','paneertikkamasala','shahipaneer','dalmakhani','gulabjamun','kheer','gajarhalwa','cupcakes','chocomousse','brownies'];
 const SECTIONS=[
  ['🆕 Just added',null,r=>r.nw],
+ ['🎉 Party & festive table',null,r=>FEST.includes(r.id)],
  ['🌍 Around the world',null,r=>r.co],
  ['🇮🇳 Indian favourites','🇮🇳 Indian',r=>r.in&&['paneerbutter','dalmakhani','rajma','chana','butterchicken','aloogobi','paratha','pavbhaji','palak','chickencurry'].includes(r.id)],
  ['🧒 Kids can make these! (no stove, no knife)','🧒 Kids can make',r=>kidOk(r)],
@@ -1569,8 +1784,9 @@ const SECTIONS=[
  ['🍝 Pasta night','🍝 Pasta',r=>/pasta|mac/i.test(r.t)],
  ['🍗 Non-veg specials','🍗 Non-Veg',r=>r.v===2],
  ['🫓 Naan & breads','Breads',r=>r.c==='Breads'],
- ['🌶️ Street food','🍿 Snacks',r=>['vadapav','dhokla','cornchaat','pavbhaji','tikki','peanutchaat','chicken65','kulcha','paneerkulcha','bombaysandwich','samosa','onionpakora','bhelpuri','kathiroll'].includes(r.id)],
+ ['🌶️ Street food','🍿 Snacks',r=>['vadapav','dhokla','cornchaat','pavbhaji','tikki','peanutchaat','chicken65','kulcha','paneerkulcha','bombaysandwich','samosa','onionpakora','bhelpuri','kathiroll','sevpuri','breadpakora','harabhara','popcorn'].includes(r.id)],
  ['🌴 South Indian tiffin','🌴 South Indian',r=>SOUTH.includes(r.id)],
+ ['🥡 Indo-Chinese',null,r=>['vegmanchurian','chillipaneer','schezwanrice','springrolls','hakka','friedrice','vegfriedrice','chillichicken','kungpao'].includes(r.id)],
  ['🍰 Something sweet','Desserts',r=>r.c==='Desserts'||r.id==='lassi'||r.id==='smoothie'],
 ];
 function row(title,cat,list){return `<div class="sech"><h2>${title}</h2>${cat?`<button class="seeall" data-a="cat" data-id="${cat}">See all →</button>`:''}</div><div class="hrow">${list.map(card).join('')}</div>`;}
@@ -1590,7 +1806,7 @@ function todayHTML(){
  return `<div class="today"><div class="tdh"><b>📅 Today's menu</b><small>${DAYS[d]}</small><button class="seeall" data-a="tabplan">Full plan →</button></div>
  <div class="tdrow">${SLOTS.map(([s,l,ic])=>{const r=day[s]&&byId(day[s].id);return r?`<button class="tdm ${s===now?'now':''}" data-a="open" data-id="${r.id}"><small>${ic} ${l}${s===now?' · NOW':''}</small><span>${r.e}</span><b>${r.t}</b></button>`:'';}).join('')}</div></div>`;
 }
-function secRow(prefix,limit){const s=SECTIONS.find(x=>x[0].includes(prefix));if(!s)return'';const L=RV().filter(s[2]).slice(0,limit||10);return L.length?row(s[0],s[1],L):'';}
+function secRow(prefix,limit){const s=SECTIONS.find(x=>x[0].includes(prefix));if(!s)return'';let L=RV().filter(s[2]);if(prefix==='Just added')L=L.slice().sort((a,b)=>(b.nw||0)-(a.nw||0));if(prefix==='Party & festive')L=L.filter(r=>!(r.nw>=3)).sort((a,b)=>FEST.indexOf(a.id)-FEST.indexOf(b.id));L=L.slice(0,limit||10);return L.length?row(s[0],s[1],L):'';}
 function chalLine(){const C=weekChallenges(),d=C.filter(c=>c.done).length;return `<button class="chline" data-a="tab" data-id="me"><span>🎯</span><div><b>Weekly challenges</b><i class="chbar"><i style="width:${d/3*100}%"></i></i></div><em>${d}/3</em><span class="go">›</span></button>`;}
 function forYouHTML(p,recent){
  return `${todayHTML()}
@@ -1598,13 +1814,13 @@ function forYouHTML(p,recent){
  <button class="hero" style="background:${bg(p.h)}" data-a="open" data-id="${p.id}"><small>⭐ TODAY'S PICK</small><h3>${p.t}</h3><p>${p.m} min · ${p.d} · serves ${p.s}</p><span class="em">${p.e}</span></button>
  ${chalLine()}
  ${recent.length?row('👀 Recently viewed',null,recent):''}
- ${secRow('Just added',40)}${secRow('South Indian tiffin',20)}${secRow('Around the world',30)}${secRow('Indian favourites')}${secRow('Ready in 20')}${secRow('Kids can make')}${secRow('Something sweet')}
+ ${secRow('Just added',40)}${secRow('Party & festive',12)}${secRow('South Indian tiffin',20)}${secRow('Around the world',30)}${secRow('Indian favourites')}${secRow('Ready in 20')}${secRow('Kids can make')}${secRow('Something sweet')}
  <button class="moreb" data-a="htab" data-v="explore">🧭 Explore all categories →</button>`;}
 const BGROUPS=[['🍽️ By meal',['Breakfast','Lunch','Dinner','Snacks','Desserts','Drinks','Breads','Sides']],['🥗 By food type',['🥦 Veg','🍗 Non-Veg','🇮🇳 Indian','🧒 Kids can make','😌 Not spicy','🔥 Spicy']],['⭐ Popular',['🌴 South Indian','🧀 Paneer','🫘 Dals','🍝 Pasta']]];
 function exploreHTML(){
  const tile=c=>{const n=RV().filter(r=>catOkFor(c,r)).length;if(!n)return'';const ic=CATICON[c]||c.split(' ')[0];const nm=CATICON[c]?c.replace(/^🧒 /,''):c.split(' ').slice(1).join(' ');return `<button class="ctile" style="--cc:${CC[c]};--cs:${CS[c]}" data-a="cat" data-id="${c}"><span>${ic}</span><b>${nm}</b><small>${n}</small></button>`;};
- return secRow('Just added',40)+secRow('Around the world',30)+BGROUPS.map(([g,cs])=>`<div class="sech"><h2>${g}</h2></div><div class="cgrid4">${cs.map(tile).join('')}</div>`).join('')+
- secRow('Street food')+secRow('South Indian')+secRow('Paneer party')+secRow('Dal day')+secRow('Punjabi sabzi')+secRow('Naan')+secRow('Pasta night')+secRow('Non-veg');}
+ return `<button class="aipromo" data-a="tabgen"><span>✨</span><div><b>Can't find a dish?</b><small>The AI Recipe Maker writes ANY recipe for you</small></div><i>›</i></button>`+secRow('Just added',40)+secRow('Party & festive',12)+secRow('Around the world',30)+BGROUPS.map(([g,cs])=>`<div class="sech"><h2>${g}</h2></div><div class="cgrid4">${cs.map(tile).join('')}</div>`).join('')+
+ secRow('Street food')+secRow('South Indian')+secRow('Indo-Chinese')+secRow('Paneer party')+secRow('Dal day')+secRow('Punjabi sabzi')+secRow('Naan')+secRow('Pasta night')+secRow('Non-veg');}
 function listHTML(p){
  const L=sortL(filtered());const showHero=!S.q&&S.cat==='All';
  const recent=S.recent.map(byId).filter(Boolean);
@@ -1612,17 +1828,33 @@ function listHTML(p){
  if(showHero)return (S.htab==='explore'?exploreHTML():forYouHTML(p,recent));
  return (false?`<button class="hero" style="background:${bg(p.h)}" data-a="open" data-id="${p.id}"><small>⭐ TODAY'S PICK</small><h3>${p.t}</h3><p>${p.m} min · ${p.d} · serves ${p.s}</p><span class="em">${p.e}</span></button>`:'')+
  `<div class="sech"><h2>${S.q?'Results':S.cat==='All'?'All recipes':S.cat} <span style="color:var(--muted);font-size:15px">(${L.length})</span></h2>${S.cat!=='All'?`<button class="seeall" data-a="cat" data-id="All">✕ Back</button>`:''}</div>${sortBar}`+
- (L.length?`<div class="grid">${L.map(card).join('')}</div>`:`<div class="empty"><span class="big">🤷</span>No recipes found. Try another word!</div>`);
+ (L.length?`<div class="grid">${L.map(card).join('')}</div>`:`<div class="empty"><span class="big">🤷</span>No recipes found for that.${S.q?`<button class="btn" data-a="genfromq" style="margin-top:14px">✨ Ask AI to make “${escF(S.q)}”</button>`:''}</div>`);
 }
 function renderFavs(){
  const L=R.filter(r=>S.favs.includes(r.id));
  return `${BRAND}<h1>Favourites</h1>`+(L.length?`<div class="grid" style="margin-top:18px">${L.map(card).join('')}</div>`:`<div class="empty"><span class="big">💛</span>Nothing saved yet.<br>Tap the 🤍 on any recipe to save it here.</div>`);
 }
+/* ---------- combine doubles in the shopping list ---------- */
+const shopBase=n=>String(n).replace(/\([^)]*\)/g,'').split(',')[0].trim();
+const shopKey=n=>shopBase(n).toLowerCase().replace(/chillies$/,'chilli').replace(/ies$/,'y').replace(/oes$/,'o').replace(/([^s])s$/,'$1');
+function shopGroups(){const g=new Map();S.shop.forEach(x=>{if(x.done)return;const k=shopKey(x.name);if(!g.has(k))g.set(k,[]);g.get(k).push(x);});return [...g.values()].filter(v=>v.length>1);}
+function mergeItems(v){const sum={},other=[];
+ v.forEach(x=>{if(!x.amt)return;const m=String(x.amt).match(/^([\d.½¼¾⅓⅔⅛]+)\s*([a-zA-Z][a-zA-Z .]*)?$/),n=m?parseAmt(m[1]):0;if(!n){other.push(x.amt);return;}const u=m[2]==='cups'?'cup':m[2]||'';sum[u]=(sum[u]||0)+n;});
+ const amt=Object.entries(sum).map(([u,n])=>(fmtAmt(n)+' '+(u==='cup'&&n>1?'cups':u)).trim()).concat(other).join(' + ');
+ const same=v.every(x=>x.name===v[0].name),from=[...new Set(v.flatMap(x=>x.from?x.from.split(', '):[]))];
+ return{amt,name:same?v[0].name:shopBase(v[0].name),from:from.length>3?from.length+' recipes':from.join(', '),done:false};}
+function combineShop(){const groups=shopGroups();if(!groups.length)return;const before=JSON.stringify(S.shop);
+ const first=new Map(groups.map(v=>[v[0],mergeItems(v)])),drop=new Set(groups.flatMap(v=>v.slice(1)));
+ S.shop=S.shop.filter(x=>!drop.has(x)).map(x=>first.get(x)||x);save('w_shop',S.shop);S.undo={before,after:JSON.stringify(S.shop)};render(true);toast(`🧮 Tidied up ${drop.size} extra line${drop.size===1?'':'s'}!`);}
+function undoCombine(){if(!S.undo)return;S.shop=JSON.parse(S.undo.before);S.undo=null;save('w_shop',S.shop);render(true);toast('↩️ Your old list is back');}
+function comboHTML(){const n=shopGroups().length;
+ if(n)return `<button class="combo" data-a="combine"><span>🧮</span><div><b>Combine doubles</b><small>${n} item${n===1?' is':'s are'} listed more than once. Tap to add them up.</small></div></button>`;
+ return S.undo&&S.undo.after===JSON.stringify(S.shop)?`<button class="combo undo" data-a="uncombine"><span>↩️</span><div><b>Undo combine</b><small>Go back to separate lines</small></div></button>`:'';}
 function renderShop(){
  const left=S.shop.filter(x=>!x.done).length;const g={};S.shop.forEach((x,i)=>{const a=aisleOf(x.name);(g[a]=g[a]||[]).push([x,i]);});
  return `${BRAND}<div class="top"><h1>Shopping list</h1>${S.shop.length?`<button class="aibadge" data-a="shopshare">📤 Share</button>`:''}</div>
  <form class="addrow" id="addf"><input id="addi" placeholder="Add an item…"><button>Add</button></form>
- ${S.shop.length?`<p class="desc" style="font-weight:800">${left} item${left===1?'':'s'} left to buy</p>`+AISLES.map(([a],ai)=>g[a]?`<div class="aisle"><small>${a} <i>${g[a].filter(([x])=>!x.done).length}</i></small>${g[a].map(([x,i])=>`<div class="sh ${x.done?'done':''}" style="--sc:${RAIN[ai%6]}" data-a="shopck" data-i="${i}"><span class="box">${x.done?'✓':''}</span><span class="txt">${x.amt?`<b>${x.amt}</b> `:''}${x.name}${x.from?`<small>for ${x.from}</small>`:''}</span><button class="x" data-a="shopdel" data-i="${i}">✕</button></div>`).join('')}</div>`:'').join('')+
+ ${S.shop.length?`<p class="desc" style="font-weight:800">${left} item${left===1?'':'s'} left to buy</p>`+comboHTML()+AISLES.map(([a],ai)=>g[a]?`<div class="aisle"><small>${a} <i>${g[a].filter(([x])=>!x.done).length}</i></small>${g[a].map(([x,i])=>`<div class="sh ${x.done?'done':''}" style="--sc:${RAIN[ai%6]}" data-a="shopck" data-i="${i}"><span class="box">${x.done?'✓':''}</span><span class="txt">${x.amt?`<b>${x.amt}</b> `:''}${x.name}${x.from?`<small>for ${x.from}</small>`:''}</span><button class="x" data-a="shopdel" data-i="${i}">✕</button></div>`).join('')}</div>`:'').join('')+
  `<div class="btns"><button class="btn alt" data-a="clearDone">Clear ticked items (${S.shop.length-left})</button><button class="btn alt" data-a="clearAll" style="color:#c0392b">Clear everything</button></div>`
  :`<div class="empty"><span class="big">🛒</span>Your list is empty.<br>Open a recipe and tap “Add to shopping list”.</div>`}`;
 }
@@ -1661,7 +1893,7 @@ function render(keepScroll){
  const nt=$('note');if(nt&&S.open){const id=S.open;let tm;nt.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{NOTES[id]=nt.value;save('w_notes',NOTES);},300);};}
  const sn=$('sname');if(sn)sn.oninput=()=>{if(!PROF)PROF={};PROF.name=sn.value.trim();save('w_prof',PROF);};
  v.classList.toggle('detv',!!S.open);
- if(S.tab==='mine'&&S.draft&&!S.open)bindEditor();if(S.tab==='tools'&&!S.open)bindTools();
+ if(S.tab==='mine'&&S.draft&&!S.open)bindEditor();if(S.tab==='mine'&&!S.draft&&!S.open)bindGen();if(S.tab==='tools'&&!S.open)bindTools();
  v.classList.toggle('chatv',S.tab==='chef'&&!S.open&&(S.chefMode||'chat')==='chat');
  const q=$('q');const sg=$('sugg');if(q&&sg){q.onfocus=()=>{if(!q.value){sg.innerHTML=suggHTML();sg.classList.add('open');}};q.onblur=()=>setTimeout(()=>sg.classList.remove('open'),200);q.onkeydown=ev=>{if(ev.key==='Enter'){pushQ(q.value);q.blur();}};}
  if(q)q.oninput=()=>{document.querySelectorAll('.shorts,.htabs').forEach(x=>x.style.display=q.value?'none':'');sg&&sg.classList.toggle('open',!q.value);if(!q.value&&sg)sg.innerHTML=suggHTML();S.q=q.value;$('list').innerHTML=S.fast?fastHTML():S.fridge?fridgeHTML():listHTML(pickOfDay());};
@@ -2077,6 +2309,30 @@ function pushRecent(id){S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,8);s
 const NUT=[
  [/milk powder/i,{cup:120,tbsp:7.5},[496,26,38,27,0,38,371,0.5,912,9]],
  [/ice cream/i,{scoop:66,cup:132},[207,3.5,24,11,0.7,21,80,0.1,128,0.6]],
+ [/coconut milk/i,{cup:240},[230,2.3,5.5,24,2.2,3.3,15,1.6,16,2.8]],
+ [/custard powder/i,{tbsp:8},[350,0.5,87,0.5,1,0,300,0.5,10,0]],
+ [/popcorn/i,{cup:200},[387,13,78,4.5,15,0.9,8,3.2,7,0]],
+ [/\boats\b/i,{cup:90},[389,17,66,7,10.6,1,2,4.7,54,0]],
+ [/vermicelli|seviyan/i,{cup:70},[350,11,75,1,3,2,5,1,20,0]],
+ [/lauki|bottle gourd/i,{cup:116},[14,0.6,3.4,0,0.5,0,2,0.2,26,10]],
+ [/soya/i,{cup:50},[345,52,33,0.5,13,0,10,20,350,0]],
+ [/watermelon/i,{cup:152},[30,0.6,7.6,0.2,0.4,6.2,1,0.2,7,8.1]],
+ [/taco shells/i,{pc:13},[470,6,64,21,6,1,370,2,100,0]],
+ [/spring roll sheets/i,{pc:8},[290,8,60,1,2,1,500,2,20,0]],
+ [/papdi|flat puris/i,{pc:4},[500,8,55,28,3,1,400,3,30,0]],
+ [/schezwan/i,{tbsp:16},[140,2,12,9,2,6,1200,1,20,20]],
+ [/\bolives\b/i,{pc:4},[115,0.8,6,11,3,0,735,3,88,0]],
+ [/tahini|sesame paste/i,{tbsp:15},[595,17,21,54,9,0.5,115,9,426,0]],
+ [/marshmallow/i,{pc:7},[318,1.8,81,0.2,0.1,58,80,0.2,3,0]],
+ [/sprinkles/i,{tbsp:12},[400,0,95,2,0,90,10,0,0,0]],
+ [/curry paste/i,{tbsp:16},[100,2,10,6,3,3,1500,2,40,10]],
+ [/avocado/i,{pc:150},[160,2,8.5,14.7,6.7,0.7,7,0.6,12,10]],
+ [/pineapple/i,{cup:165},[50,0.5,13,0.1,1.4,10,1,0.3,13,48]],
+ [/couscous/i,{cup:175},[376,13,77,0.6,5,0,10,1.1,24,0]],
+ [/apricot/i,{cup:130,tbsp:9},[241,3.4,63,0.5,7.3,53,10,2.7,55,1]],
+ [/vegetable stock|\bstock\b/i,{cup:240},[5,0.2,1,0,0,0.5,250,0,2,0]],
+ [/celery/i,{pc:40},[16,0.7,3,0.2,1.6,1.3,80,0.2,40,3]],
+ [/mirin/i,{tbsp:15},[240,0,43,0,0,40,5,0,3,0]],
  [/\bwater\b|\bice\b|vinegar|saffron|vanilla|yeast/i,{},[0,0,0,0,0,0,0,0,0,0]],
  [/baking soda/i,{tsp:4.6},[0,0,0,0,0,0,27400,0,0,0]],[/baking powder/i,{tsp:4},[53,0,28,0,0,0,10600,11,5800,0]],
  [/black salt|\bsalt\b/i,{tsp:6},[0,0,0,0,0,0,38700,0.3,24,0]],
@@ -2189,12 +2445,12 @@ function nutriHTML(r){
 
 
 /* ---------- round 3: kids, swaps, resume, search chips ---------- */
-const KIDBAD=/flame|char|fry|frying|hot oil|pressure|oven|bake|air fr|boil|tawa|knife|chop|slice|cut |grate|microwave|stove|heat|simmer|cook |toast|roast|melt|pan\b|wok|kadai/i;
-const KIDPLUS=['parfait','bombaysandwich','chocobanana'];
+const KIDBAD=/steam|grill|hot |warm|flame|char|fry|frying|hot oil|pressure|oven|bake|air fr|boil|tawa|knife|chop|slice|cut |grate|microwave|stove|heat|simmer|cook |toast|roast|melt|pan\b|wok|kadai/i;
+const KIDPLUS=['parfait','bombaysandwich','chocobanana','bhelpuri','greeksalad','kulfi','overnightoats'];
 const kidOk=r=>r.id!=='coldcoffee'&&(KIDPLUS.includes(r.id)||(!['Sides','Breads'].includes(r.c)&&!r.st.some(s=>KIDBAD.test(s[0]))));
 /* ---------- spice meter (2026-11-28) ---------- */
 const SPN=['😌 Not spicy','🌶️ Mild','🌶️🌶️ Medium','🌶️🌶️🌶️ Hot'],SPC=['#2bb6a3','#ffb703','#ff8c42','#e63946'];
-const SPOV={chettinad:3,chicken65:3,kungpao:3,chillichicken:3,keralastew:1,omelette:1,shakshuka:1,coconutchutney:1,satay:1,butterchicken:1,andabhurji:2,tandoori:2,mutton:2,chickencurry:2,sambar:2,pavbhaji:2,bisibelebath:2,bhindi:2,tomatorice:2};
+const SPOV={pepperchicken:2,dahivada:1,chettinad:3,chicken65:3,kungpao:3,chillichicken:3,keralastew:1,omelette:1,shakshuka:1,coconutchutney:1,satay:1,butterchicken:1,andabhurji:2,tandoori:2,mutton:2,chickencurry:2,sambar:2,pavbhaji:2,bisibelebath:2,bhindi:2,tomatorice:2};
 function spiceLvl(r){if(r.sp!=null)return r.sp;if(!r.mine&&SPOV[r.id]!=null)return SPOV[r.id];if(['Desserts','Drinks'].includes(r.c))return 0;let p=0;
  r.i.forEach(([a,u,n])=>{n=String(n).toLowerCase();a=+a||1;const t=u==='tsp'?a:u==='tbsp'?a*3:u==='pinch'?.1:a/3;
   if(/kashmiri/.test(n))p+=.3*t;else if(/green chill/.test(n))p+=Math.min(a,3);else if(/chill?i powder|chili powder/.test(n))p+=1.2*t;
@@ -2259,6 +2515,7 @@ function delMine(id){const i=R.findIndex(r=>r.id===id);if(i>=0)R.splice(i,1);MYR
 function renderMine(){
  if(S.draft)return editorHTML();
  return `${BRAND}<div class="top"><h1>My Recipes</h1></div><p class="desc">Your family's own recipes. They work with cooking mode, the planner, nutrition and Chef Whisk!</p>
+ ${genHTML()}
  <button class="newrec" data-a="ednew"><span>➕</span><div><b>Add a new recipe</b><small>Nani's special? Your own invention? Save it here!</small></div></button>
  ${MYR.length?`<div class="grid" style="margin-top:16px">${MYR.map(r=>byId(r.id)).filter(Boolean).map(card).join('')}</div>`:`<div class="empty"><span class="big">📒</span>No recipes yet.<br>Tap “Add a new recipe” to write your first one!</div>`}`;}
 
@@ -2307,18 +2564,72 @@ function skyHTML(){const [k,ic,g,grad,deco]=sky(),st=stats();const nm=PROF&&PROF
 function boughtToFridge(name){const n=name.toLowerCase();const add=[];FRIDGE.forEach((f,i)=>{if(!FR.includes(i)&&f[2].some(k=>new RegExp('\\b'+k).test(n))){FR.push(i);add.push(f[0]+' '+f[1]);}});if(add.length){save('w_fridge',FR);toast(`🥕 Added to your fridge: ${add.join(', ')}`);}}
 function cookNowHTML(){if(!FR.length)return'';const L=RV().filter(r=>!['Sides','Breads'].includes(r.c)).map(r=>{const M=mains(r);return{r,M,miss:M.filter(n=>!haveIng(n))};}).filter(x=>x.M.length&&!x.miss.length).map(x=>x.r).slice(0,10);
  return L.length?`<div class="sech"><h2>🥕 You can cook now</h2><button class="seeall" data-a="fridge">My fridge →</button></div><div class="hrow">${L.map(card).join('')}</div>`:'';}
-const WN_VER='10';
+const WN_VER='15';
 const WNLOG=[ // last 5 entries, newest first
+ ['2026-12-24','🎄','Party & festive table','4 new recipes for Christmas and New Year: Kerala Pepper Chicken Roast, Instant Appam, Kerala Christmas Fruit Cake and Dahi Vada! Find them first in 🆕 Just added, then check the new 🎉 Party & festive table row for more feast-day favourites like Biryani, Gulab Jamun and Dal Makhani.'],
+ ['2026-12-17','🍮','4 new Indian recipes','Moong Dal Halwa, Egg Biryani, Mumbai Tawa Pulao and Masala Papad! Find them first in the 🆕 Just added row.'],
+ ['2026-12-10','🧮','Smarter shopping list','Onions on five different lines? Tap 🧮 Combine doubles in your 🛒 List and Whisk adds them up into one. Changed your mind? Tap Undo.'],
+ ['2026-12-03','🍲','4 new Indian recipes','Misal Pav, Pesarattu (green moong dosa), Aloo Palak and Kesar Phirni! Find them first in the 🆕 Just added row.'],
  ['2026-11-28','🌶️','Spice Meter','Every recipe now shows how spicy it is: 😌 Not spicy, 🌶️ Mild, 🌶️🌶️ Medium or 🌶️🌶️🌶️ Hot. Look for the chillies on recipe cards, try the new 😌 Not spicy and 🔥 Spicy chips, or pick a spice level in Chef → 🎛️ Pick options.'],
- ['2026-11-27','🌴','South Indian Tiffin: 10 new recipes','Masala Dosa, Medu Vada, Uttapam, Ven Pongal, Tomato Rasam, Bisi Bele Bath, Kerala Veg Stew, Chettinad Chicken, Rava Kesari & Semiya Payasam! Tap the new 🌴 South Indian chip, or find them in 🆕 Just added.'],
- ['2026-11-26','🍛','Thali Builder','Build a full Indian plate: dal, sabzi, bread, rice, raita and a sweet. Swap bowls, see total time and calories, get a cook order and add it all to your shopping list. Find it in 📅 Plan → 🍛 Thali!'],
- ['2026-11-22','🌍','20 recipes from around the world','Italy, Mexico, Japan, China, Thailand, Korea, Singapore, Lebanon, Greece, France, USA, Spain, Morocco, Brazil, Vietnam & more! Find them in the new 🌍 Around the world row.'],
- ['2026-11-22','🍛','12 new Indian recipes + 🆕 Just added','Samosa, Onion Pakora, Bhel Puri, Lemon Rice, Tomato Rice, Chicken Korma, Jeera Aloo, Paneer Kathi Roll, Masala Chaas, Besan Ladoo, Shrikhand & Rose Milk. Spot them in the new 🆕 row on Home!'],
 ];
 const wnDate=d=>d==='Earlier'?'Earlier':new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 function showWN(){openModal(`<div class="wnh"><span>✨</span><h2>What's new in Whisk</h2></div>${WNLOG.map(([d,e,t,x])=>`<div class="wni"><span>${e}</span><div><i class="wnd" style="font-style:normal">${wnDate(d)}</i><b>${t}</b><small>${x}</small></div></div>`).join('')}<button class="btn" data-a="mclose">Let's cook! 🎉</button>`);}
 function whatsNew(){try{if(!PROF||localStorage.getItem('w_wn')===WN_VER)return;localStorage.setItem('w_wn',WN_VER);}catch(e){return;}
  setTimeout(showWN,1600);}
+
+
+/* ---------- AI Recipe Maker (unlimited recipes) ---------- */
+S.gen=null;
+const GEN_CATS=['Breakfast','Lunch','Dinner','Snacks','Desserts','Drinks','Breads','Sides'];
+function genPrompt(q){const p=PROF||{};const diet=p.diet===0?'vegetarian (no meat, fish or eggs)':p.diet===1?'vegetarian, eggs are OK':'any (but NO seafood or fish)';
+ return `You are the recipe writer for Whisk, a colourful family cooking app used by kids and parents in Singapore who love Indian food.
+Write ONE complete, real, tried-and-tested style recipe for: "${q}".
+Rules:
+- Diet: ${diet}. Never use seafood or fish.
+- Simple, friendly words a 10-year-old can follow. 5 to 14 ingredients, 4 to 9 steps.
+- Ingredients use cups, tbsp, tsp, g, pinch or a count, like "2 cup basmati rice", "1 tsp salt", "3 potatoes, chopped".
+- Mention when a grown-up should help (hot oil, oven, knives, pressure cooker).
+- If the dish is unclear, make the most popular version of it.
+Return ONLY JSON in exactly this shape:
+{"title":"...","emoji":"one food emoji","category":"one of ${GEN_CATS.join('|')}","indian":true|false,"diet":"veg|egg|nonveg","minutes":number,"serves":number,"level":"Easy|Medium|Hard","description":"one fun sentence","ingredients":["2 cup basmati rice","..."],"steps":[{"text":"...","minutes":null or number}],"night_before":null or "..."}`;}
+function buildGen(v,q){
+ if(!v||!v.title||!Array.isArray(v.ingredients)||!Array.isArray(v.steps))throw new Error('bad');
+ const i=v.ingredients.map(x=>parseIngLine(String(x))).filter(Boolean),st=v.steps.map(s=>{const t=typeof s==='string'?s:s.text;const m=typeof s==='object'&&s.minutes?+s.minutes:null;return t?(m?[String(t),m]:[String(t)]):null;}).filter(Boolean);
+ if(!i.length||!st.length)throw new Error('empty');
+ const dv={veg:0,egg:1,nonveg:2}[v.diet]??0;
+ return{id:'g'+Date.now().toString(36),t:String(v.title).slice(0,48),e:(v.emoji||'🍲').slice(0,4),c:GEN_CATS.includes(v.category)?v.category:'Dinner',in:v.indian?1:0,v:dv,m:Math.max(1,Math.min(600,parseInt(v.minutes)||30)),d:['Easy','Medium','Hard'].includes(v.level)?v.level:'Medium',s:Math.max(1,Math.min(24,parseInt(v.serves)||3)),h:Math.floor(Math.random()*360),desc:String(v.description||'Made by Chef Whisk AI ✨').slice(0,140),pr:v.night_before?String(v.night_before).slice(0,140):undefined,i,st,mine:1,ai:1};}
+async function genRecipe(q){
+ q=(q||'').trim();if(!q){toast('Type a dish name first 🍽️');return;}
+ if(!AI){S.gen={q,status:'noai'};render(true);return;}
+ S.gen={q,status:'loading'};render(true);
+ try{
+  const prompt=genPrompt(q);let v;
+  if(typeof AI.json==='function')v=await AI.json(prompt,{modelTier:'default',cache:false});
+  else{const res=await AI(prompt,{modelTier:'default',cache:false});const m=(res.text||'').match(/\{[\s\S]*\}/);v=JSON.parse(m?m[0]:res.text);}
+  const rec=buildGen(v,q);if(PROF&&PROF.hideNV&&rec.v>PROF.diet)throw new Error('diet');
+  S.gen={q,status:'done',rec};
+ }catch(e){S.gen={q,status:'error',code:e&&e.code};if(e&&e.code==='not_granted')AI=null;}
+ if(S.tab==='mine'&&!S.open)render(true);
+}
+function genHTML(){
+ const G=S.gen;
+ const box=`<div class="genbox"><div class="genh"><span>✨</span><div><b>AI Recipe Maker</b><small>Type ANY dish and Chef Whisk writes the full recipe</small></div></div>
+  <form id="genf" class="genf"><input id="genq" placeholder="e.g. Paneer momos, Hyderabadi biryani…" value="${escF(G&&G.q||'')}" maxlength="60"><button>Make it</button></form>
+  <div class="gensug">${['Paneer momos','Chicken tikka pizza','Mango cheesecake','Pav bhaji fondue','Masala mac & cheese','Chocolate lava cake'].map(x=>`<button data-a="gensug">${x}</button>`).join('')}</div></div>`;
+ if(!G)return box;
+ if(G.status==='loading')return box+`<div class="genload"><div class="spin">🥄</div><b>Chef Whisk is writing your recipe…</b><small>This takes a few seconds</small></div>`;
+ if(G.status==='noai')return box+`<div class="genmsg">🤖 The AI Recipe Maker needs <b>Smart AI</b>, which isn't available in this app view. Open Whisk in Chrome on a computer to use it.<br><br>You can still write it yourself!<button class="btn alt" data-a="ednew" style="margin-top:10px">✍️ Write it myself</button></div>`;
+ if(G.status==='error')return box+`<div class="genmsg">😅 Hmm, that didn't work. ${G.code==='rate_limited'?'The AI needs a short break, so try again in a minute.':'Try again, or try a different dish name.'}<button class="btn alt" data-a="genretry" style="margin-top:10px">🔄 Try again</button></div>`;
+ const r=G.rec;
+ return box+`<div class="genprev"><div class="gph" style="background:${bg(r.h)}"><span>${r.e}</span><div><small>✨ AI RECIPE</small><b>${escF(r.t)}</b></div></div>
+  <p class="desc">${escF(r.desc)}</p><div class="genmeta"><span>⏱ ${r.m} min</span><span>👥 ${r.s}</span><span>${r.d==='Easy'?'🟢':r.d==='Hard'?'🔴':'🟠'} ${r.d}</span><span>${r.v===2?'🍗 Non-veg':r.v===1?'🥚 Egg':'🥦 Veg'}</span><span>${r.c}</span></div>
+  <h3>🥕 Ingredients</h3><ul>${r.i.map(g=>{const x=ingText(r,g,r.s);return `<li><b>${x.amt||''}</b> ${escF(x.name)}</li>`;}).join('')}</ul>
+  <h3>👣 Steps</h3><ol>${r.st.map(s=>`<li>${escF(s[0])}${s[1]?` <i>⏱ ${fmtMin(s[1])}</i>`:''}</li>`).join('')}</ol>
+  <div class="genbtns"><button class="btn" data-a="gensave">💾 Save to My Recipes</button><div><button class="btn alt" data-a="genedit">✏️ Edit first</button><button class="btn alt" data-a="genretry">🔄 Another version</button></div></div>
+  <p class="nfoot">AI-written recipe: check amounts and cooking times as you go, just like any recipe from the internet.</p></div>`;
+}
+function bindGen(){const f=$('genf');if(f)f.onsubmit=e=>{e.preventDefault();genRecipe($('genq').value);};}
+function genSave(){const r=S.gen&&S.gen.rec;if(!r)return;R.push(r);MYR.push(r);save('w_myrec',MYR);HAY=null;for(const k in EXACT)delete EXACT[k];S.gen=null;S.open=r.id;S.dtab='ing';render();$('view').scrollTop=0;toast('🎉 Saved to My Recipes!');}
 
 /* ---------- routing: phone back button + scroll memory ---------- */
 const TABS=['home','chef','plan','favs','shop','me','mine','tools'];
@@ -2350,6 +2661,12 @@ document.addEventListener('click',e=>{
   case'cat':S.cat=id;S.tab='home';S.open=null;render();$('view').scrollTop=0;break;
   case'sort':S.sort=id;$('list').innerHTML=listHTML(pickOfDay());break;
   case'cook':startCook(id);break;
+  case'gensug':genRecipe(b.textContent);break;
+  case'genretry':genRecipe(S.gen&&S.gen.q);break;
+  case'gensave':genSave();break;
+  case'genedit':{const r=S.gen.rec;S.draft=newDraft(r);S.draft.id=null;S.draft.h=r.h;S.gen=null;render();$('view').scrollTop=0;break;}
+  case'genfromq':{const q=S.q;S.q='';S.cat='All';S.tab='mine';S.open=null;S.draft=null;render();$('view').scrollTop=0;genRecipe(q);break;}
+  case'tabgen':S.tab='mine';S.open=null;S.draft=null;render();$('view').scrollTop=0;setTimeout(()=>{const q=$('genq');q&&q.focus();},80);break;
   case'tabmine':S.tab='mine';S.open=null;S.draft=null;render();$('view').scrollTop=0;break;
   case'tabtools':S.tab='tools';S.open=null;render();$('view').scrollTop=0;break;
   case'ednew':S.draft=newDraft();render();$('view').scrollTop=0;setTimeout(()=>{const x=$('ed_t');x&&x.focus();},50);break;
@@ -2422,6 +2739,8 @@ document.addEventListener('click',e=>{
   case'ingck':{const c=S.checked[S.open]=S.checked[S.open]||[],k=+b.dataset.k,i=c.indexOf(k);i>=0?c.splice(i,1):c.push(k);render(true);break;}
   case'toshop':{const r=byId(S.open),serv=S.serv[r.id]||r.s;r.i.forEach(g=>{const x=ingText(r,g,serv);S.shop.push({amt:x.amt,name:x.name,from:r.t,done:false});});save('w_shop',S.shop);toast(`Added ${r.i.length} items 🛒`);renderNav();break;}
   case'shopck':{const x=S.shop[+b.dataset.i];x.done=!x.done;if(x.done)boughtToFridge(x.name);save('w_shop',S.shop);render(true);break;}
+  case'combine':combineShop();break;
+  case'uncombine':undoCombine();break;
   case'clearDone':S.shop=S.shop.filter(x=>!x.done);save('w_shop',S.shop);render();break;
   case'clearAll':if(b.dataset.sure){S.shop=[];save('w_shop',S.shop);render();}else{b.dataset.sure=1;b.textContent='Tap again to clear everything';}break;
  }

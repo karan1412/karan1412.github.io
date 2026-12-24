@@ -361,6 +361,15 @@ select.sel{appearance:none;-webkit-appearance:none;background:#14142a url("data:
 .frWork{font-size:12.5px;color:var(--dim);background:var(--key);border-radius:12px;padding:9px 11px;margin-top:10px;line-height:1.5;word-break:break-word}
 .frWork:empty{display:none}
 .center{text-align:center}
+/* ---------- best buy ---------- */
+.buyItem{margin-bottom:8px;border:1px solid #1d1d40;box-shadow:none}
+.buyItem.win{border-color:var(--good);box-shadow:0 0 14px color-mix(in srgb,var(--good) 30%,transparent)}
+.buyHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-weight:600}
+.buyHead b{font:700 14px Orbitron,sans-serif;color:var(--a1);text-align:right}
+.buyItem.win .buyHead b{color:var(--good)}
+.buyRow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) auto;gap:6px;align-items:end}
+.buyRow label{font-size:10.5px;color:var(--dim);text-transform:uppercase;font-weight:600;min-width:0}
+.buyRow .sel{padding-left:10px;padding-right:28px}
 /* ---------- number bases ---------- */
 .bRes{padding:6px 12px}
 .bRes .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 4px;border-bottom:1px solid #1b1b3a;cursor:pointer;border-radius:8px}
@@ -373,6 +382,9 @@ select.sel{appearance:none;-webkit-appearance:none;background:#14142a url("data:
 .bit{border:1px solid var(--line);background:var(--key);color:var(--dim);border-radius:10px;padding:7px 0 5px;font:700 16px Orbitron,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .bit small{font:600 9px Inter,sans-serif;color:var(--dim);opacity:.85}
 .bit.on{color:var(--a1);border-color:var(--a1);box-shadow:0 0 10px color-mix(in srgb,var(--a1) 35%,transparent);background:color-mix(in srgb,var(--a1) 10%,var(--key))}
+.tmRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.tmRow label{font-size:10.5px;color:var(--dim);text-transform:uppercase;font-weight:600;min-width:0}
+.tmRow .dateIn{text-align:center;font-size:18px;font-family:Orbitron,sans-serif}
 </style>
 </head>
 <body>
@@ -501,6 +513,9 @@ select.sel{appearance:none;-webkit-appearance:none;background:#14142a url("data:
           <button class="tcard wide" data-tool="stats"><span class="ti">📊</span><div><b>Statistics</b><span>Average, median, mode and spread of a list of numbers</span></div></button>
           <button class="tcard wide" data-tool="frac"><span class="ti">🍕</span><div><b>Fractions</b><span>Add, take away, times and divide fractions, or turn a decimal into a fraction</span></div></button>
           <button class="tcard wide" data-tool="base"><span class="ti">💻</span><div><b>Number Bases</b><span>Binary, hex and octal like a programmer. Tap the bits to flip them</span></div></button>
+          <button class="tcard wide" data-tool="grow"><span class="ti">🌱</span><div><b>Compound Growth</b><span>See how savings or investments snowball over the years</span></div></button>
+          <button class="tcard wide" data-tool="time"><span class="ti">⏱️</span><div><b>Time Calculator</b><span>Add or take away hours and minutes, and work out hours worked with a break</span></div></button>
+          <button class="tcard wide" data-tool="buy"><span class="ti">🛒</span><div><b>Best Buy</b><span>Which pack is really cheaper? Compare the price per 100 g, 100 mL or item</span></div></button>
         </div>
       </div>
 
@@ -608,6 +623,45 @@ select.sel{appearance:none;-webkit-appearance:none;background:#14142a url("data:
           <div class="pbar"><i id="sBar"></i></div>
           <div class="psub" id="sS"></div>
         </div>
+      </div>
+      <div class="tp" id="tp-grow">
+        <div class="field box"><span class="lbl">Starting amount ($)</span><input class="inp" id="gwP" inputmode="decimal" value="10000" autocomplete="off"></div>
+        <div class="field box"><span class="lbl">Added every month ($)</span><input class="inp" id="gwC" inputmode="decimal" value="500" autocomplete="off"></div>
+        <div class="two">
+          <div class="box"><span class="lbl">Return % / year</span><input class="inp" id="gwR" inputmode="decimal" value="6" style="font-size:22px" autocomplete="off"></div>
+          <div class="box"><span class="lbl">Years (1–60)</span><input class="inp" id="gwY" inputmode="numeric" value="20" style="font-size:22px" autocomplete="off"></div>
+        </div>
+        <div class="card out">
+          <div class="r"><span id="gwLbl">You could have</span></div>
+          <div class="pres" id="gwF" title="Tap to copy" style="cursor:pointer;word-break:break-all"></div>
+          <div class="r"><span>You put in</span><b id="gwIn"></b></div>
+          <div class="r"><span>Growth earned</span><b id="gwG" class="saveTag"></b></div>
+          <div class="stBars" id="gwBars"></div>
+          <div class="psub" id="gwS"></div>
+        </div>
+        <div class="psub center" style="margin-top:8px">Compounded monthly, money added at the end of each month. An estimate only: real returns go up and down.</div>
+      </div>
+      <div class="tp" id="tp-time">
+        <div class="card">
+          <span class="lbl">➕ Add or take away time</span>
+          <div class="tmRow"><label>Hours<input class="dateIn" id="tAh" inputmode="numeric" value="2" autocomplete="off"></label><label>Mins<input class="dateIn" id="tAm" inputmode="numeric" value="45" autocomplete="off"></label><label>Secs<input class="dateIn" id="tAs" inputmode="numeric" value="0" autocomplete="off"></label></div>
+          <div class="seg" id="tOp"><button data-o="+" class="on" aria-label="add">+</button><button data-o="−" aria-label="take away">−</button></div>
+          <div class="tmRow"><label>Hours<input class="dateIn" id="tBh" inputmode="numeric" value="1" autocomplete="off"></label><label>Mins<input class="dateIn" id="tBm" inputmode="numeric" value="30" autocomplete="off"></label><label>Secs<input class="dateIn" id="tBs" inputmode="numeric" value="0" autocomplete="off"></label></div>
+          <div class="pres" id="tR" title="Tap to copy" style="cursor:pointer"></div><div class="psub" id="tS"></div>
+        </div>
+        <div class="card">
+          <span class="lbl">💼 Hours worked</span>
+          <div class="two"><div><label>Start</label><input type="time" class="dateIn" id="wA" value="09:00"></div><div><label>End</label><input type="time" class="dateIn" id="wB" value="17:30"></div></div>
+          <div class="field box" style="margin-bottom:10px"><span class="lbl">Break (minutes)</span><input class="inp" id="wBrk" inputmode="numeric" value="60" style="font-size:22px" autocomplete="off"></div>
+          <div class="pres" id="wR"></div><div class="psub" id="wS"></div>
+        </div>
+      </div>
+      <div class="tp" id="tp-buy">
+        <div class="seg" id="buySeg"><button data-t="w">Weight</button><button data-t="v">Volume</button><button data-t="c">Count</button></div>
+        <div id="buyList"></div>
+        <button class="addFn" id="buyAdd">+ Add another item</button>
+        <div class="card"><div class="pres" id="buyR" style="font-size:20px"></div><div class="psub" id="buyS"></div></div>
+        <button class="linkBtn" id="buyClear" style="margin-top:8px">🧹 Clear prices and sizes</button>
       </div>
       <div class="tp" id="tp-stats">
         <div class="field box"><span class="lbl">Your numbers (commas, spaces or new lines)</span><textarea class="statsIn" id="stIn" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 12, 7, 9.5, 12, 20"></textarea></div>
@@ -720,16 +774,16 @@ select.sel{appearance:none;-webkit-appearance:none;background:#14142a url("data:
     <button class="linkBtn" id="trBtn2">🏆 My trophies</button>
     <h3>WHAT'S NEW</h3>
     <ul class="wn" id="whatsNew">
+      <li><b>19 Dec 2026 · v5.6</b> ⏱️ New Time Calculator in Tools: add or take away hours, minutes and seconds (2h 45m + 1h 30m = 4:15:00), and work out hours worked from a start time, end time and break, even past midnight.</li>
+      <li><b>12 Dec 2026 · v5.5</b> 🛒 New Best Buy tool in Tools: enter the price and size of up to 4 packs (multipacks too) and see which is cheapest per 100 g, 100 mL or item.</li>
+      <li><b>5 Dec 2026 · v5.4</b> 🌱 New Compound Growth tool in Tools: enter a starting amount, a monthly top-up, a yearly return and the years, then see the total, what you put in, the growth earned and a bar for every year.</li>
       <li><b>28 Nov 2026 · v5.3</b> 🧠 New memory keys on the calculator: M+ and M− add or take away the answer, MR puts it back into your sum, MC clears it. A glowing M badge shows what's saved, and it stays saved after you close the app.</li>
       <li><b>27 Nov 2026 · v5.2</b> 💻 New Number Bases tool in Tools: type in decimal, hex, octal or binary and see all four at once, tap the glowing bits to flip them, and see how binary adds up (13 = 8 + 4 + 1).</li>
-      <li><b>26 Nov 2026 · v5.1</b> 🍕 New Fractions tool in Tools: add, take away, times and divide fractions with the working shown, mixed numbers, a fraction bar, and decimal → fraction (try 0.375 or 1/3).</li>
-      <li><b>22 Nov 2026 · v5</b> 🪜 Show Steps explains any answer · 🏆 16 trophies · 👋 welcome tour · 👆 swipe the screen to delete · decimal places, reduce motion and reset settings · better screen-reader support.</li>
-      <li><b>22 Nov 2026 · v3.1</b> 📊 New Statistics tool in Tools: mean, median, mode, range, quartiles and standard deviation, with a mini chart. Tap any result to copy it.</li>
     </ul>
     <div class="privacy">🔒 <b>Private by design.</b> Quanta has no ads, no accounts and no tracking. Your history, settings and scores are saved only on this device and never leave it.</div>
     <button class="dangerBtn" id="resetBtn">Reset all data</button>
     <div class="sheetBtns"><button data-close>Done</button></div>
-    <div class="about">Quanta v5.3 · Calculator · Converter · Graphing · 9 Tools · Math Blitz</div>
+    <div class="about">Quanta v5.6 · Calculator · Converter · Graphing · 12 Tools · Math Blitz</div>
   </div>
 </div>
 <div class="sheetBg" id="stepsSheet">
@@ -1088,6 +1142,23 @@ function groupDigits(s, n, sep) {
   const neg = s[0] === '-', d = neg ? s.slice(1) : s; let out = '';
   for (let i = d.length; i > 0; i -= n) out = d.slice(Math.max(0, i - n), i) + (out ? sep + out : '');
   return (neg ? '−' : '') + out;
+}
+// ---------- Compound growth: monthly compounding, deposit at end of each month ----------
+function growOf(p, c, rate, years) {
+  const r = rate / 1200;
+  const at = m => { const k = Math.pow(1 + r, m); return p * k + c * (r ? (k - 1) / r : m); };
+  return Array.from({ length: years }, (_, i) => ({ year: i + 1, total: at((i + 1) * 12), paid: p + c * (i + 1) * 12 }));
+}
+// ---------- Time maths: whole seconds, so no rounding errors ----------
+function timeText(sec) {
+  const neg = sec < 0, a = Math.abs(sec), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), s = a % 60;
+  return (neg ? '−' : '') + h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+// "09:00","17:30" -> seconds between them (past midnight counts as the next day)
+function clockSpan(a, b) {
+  const t = v => { const m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); if (!m || +m[1] > 23 || +m[2] > 59) throw 0; return +m[1] * 3600 + +m[2] * 60; };
+  const d = t(b) - t(a);
+  return d < 0 ? d + 86400 : d;
 }
 //EVAL_END
 
@@ -1746,7 +1817,7 @@ function groupDigits(s, n, sep) {
   $('pPlus').onclick = () => { people = Math.min(50, people + 1); calcTip(); beep(760); buzz(6); };
 
   // ================= TOOLS HUB =================
-  const TOOL_NAMES = { hub: 'TOOLS', split: 'BILL SPLIT', disc: 'DISCOUNT', pct: 'PERCENTAGE', days: 'DAYS & AGE', loan: 'LOAN / EMI', save: 'SAVINGS GOAL', stats: 'STATISTICS', frac: 'FRACTIONS', base: 'NUMBER BASES' };
+  const TOOL_NAMES = { hub: 'TOOLS', split: 'BILL SPLIT', disc: 'DISCOUNT', pct: 'PERCENTAGE', days: 'DAYS & AGE', loan: 'LOAN / EMI', save: 'SAVINGS GOAL', stats: 'STATISTICS', frac: 'FRACTIONS', base: 'NUMBER BASES', grow: 'COMPOUND GROWTH', buy: 'BEST BUY', time: 'TIME CALCULATOR' };
   let tool = store.get('tool', 'hub');
   function openTool(t) {
     if (!TOOL_NAMES[t]) t = 'hub';
@@ -1756,7 +1827,7 @@ function groupDigits(s, n, sep) {
     $('tTitle').textContent = TOOL_NAMES[t];
     $('tBack').classList.toggle('on', t !== 'hub');
     $('v-tools').scrollTop = 0;
-    ({ split: calcTip, disc: calcDisc, pct: calcPct, days: calcDays, loan: calcLoan, save: calcSave, stats: calcStats, frac: calcFrac, base: calcBase }[t] || (() => {}))();
+    ({ split: calcTip, disc: calcDisc, pct: calcPct, days: calcDays, loan: calcLoan, save: calcSave, stats: calcStats, frac: calcFrac, base: calcBase, grow: calcGrow, buy: drawBuy, time: () => { calcTime(); calcWork(); } }[t] || (() => {}))();
   }
   document.querySelectorAll('.tcard').forEach(c => c.onclick = () => { openTool(c.dataset.tool); beep(760); buzz(6); });
   $('tBack').onclick = () => { openTool('hub'); beep(600); };
@@ -1889,6 +1960,115 @@ function groupDigits(s, n, sep) {
   }
   onInput(['sGoal', 'sHave', 'sEach'], calcSave);
   $('sFreq').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sFreq = +b.dataset.f; document.querySelectorAll('#sFreq button').forEach(x => x.classList.toggle('on', x === b)); calcSave(); beep(700); });
+
+  // ---- compound growth
+  const GW = ['gwP', 'gwC', 'gwR', 'gwY'];
+  const bigMoney = n => n >= 1e15 ? '$' + n.toExponential(4).replace('e+', 'e') : money(n);
+  function calcGrow() {
+    const blank = id => $(id).value.trim() ? num(id) : 0;
+    const p = blank('gwP'), c = blank('gwC'), r = blank('gwR'), y = num('gwY');
+    const bars = $('gwBars'); bars.innerHTML = '';
+    const ok = p >= 0 && p <= 1e12 && c >= 0 && c <= 1e12 && r >= 0 && r <= 100 && Number.isInteger(y) && y >= 1 && y <= 60;
+    if (!ok) { ['gwF', 'gwIn', 'gwG'].forEach(id => $(id).textContent = '—'); $('gwLbl').textContent = 'You could have'; $('gwS').textContent = '⚠️ Use amounts of 0 or more, a return from 0 to 100%, and whole years from 1 to 60'; return; }
+    const rows = growOf(p, c, r, y), end = rows[y - 1];
+    $('gwLbl').textContent = `After ${plural(y, 'year')} you could have`;
+    $('gwF').textContent = bigMoney(end.total); $('gwIn').textContent = bigMoney(end.paid); $('gwG').textContent = bigMoney(Math.max(0, end.total - end.paid));
+    rows.forEach(x => {
+      const b = document.createElement('i'); b.style.height = Math.max(4, end.total ? x.total / end.total * 100 : 0) + '%';
+      b.title = `Year ${x.year}: ${bigMoney(x.total)}`;
+      b.onclick = () => { $('gwS').textContent = `Year ${x.year}: ${bigMoney(x.total)} (you put in ${bigMoney(x.paid)})`; beep(840); };
+      bars.appendChild(b);
+    });
+    const dbl = rows.find(x => x.paid > 0 && x.total - x.paid >= x.paid);
+    $('gwS').textContent = (dbl ? `🚀 By year ${dbl.year}, growth matches everything you put in. ` : '') + 'Tap a bar to see that year.';
+  }
+  const gwSaved = store.get('grow', null);
+  if (Array.isArray(gwSaved)) GW.forEach((id, i) => { if (typeof gwSaved[i] === 'string') $(id).value = gwSaved[i]; });
+  GW.forEach(id => $(id).addEventListener('input', () => { store.set('grow', GW.map(k => $(k).value)); calcGrow(); }));
+  $('gwF').onclick = () => { const t = $('gwF').textContent; if (t !== '—') { copy(t.replace(/[$,]/g, '')); beep(840); } };
+
+  // ---- best buy (price per 100 g, per 100 mL or per item)
+  const BUY = { w: { u: { g: 1, kg: 1000 }, per: 100, lbl: '100 g' }, v: { u: { mL: 1, L: 1000 }, per: 100, lbl: '100 mL' }, c: { u: { pcs: 1 }, per: 1, lbl: 'item' } };
+  const buyBlank = () => ({ p: '', q: '', n: '1', u: '' });
+  let buy = store.get('buy', null);
+  if (!buy || !BUY[buy.t] || !Array.isArray(buy.items) || buy.items.length < 2) buy = { t: 'w', items: [buyBlank(), buyBlank()] };
+  const saveBuy = () => store.set('buy', buy);
+  const unitMoney = n => n < 0.01 ? '$' + Number(n.toPrecision(2)) : '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: n < 10 ? 4 : 2 });
+  const buyName = i => 'Item ' + 'ABCD'[i];
+  function drawBuy() {
+    const list = $('buyList'), units = Object.keys(BUY[buy.t].u); list.innerHTML = '';
+    document.querySelectorAll('#buySeg button').forEach(b => b.classList.toggle('on', b.dataset.t === buy.t));
+    buy.items.forEach((it, i) => {
+      if (!units.includes(it.u)) it.u = units[0];
+      const c = document.createElement('div'); c.className = 'card buyItem';
+      c.innerHTML = `<div class="buyHead"><span>${buyName(i)}</span><b></b></div><div class="buyRow">
+        <label>Price $<input class="dateIn" data-f="p" inputmode="decimal" placeholder="0.00" autocomplete="off"></label>
+        <label>Size<input class="dateIn" data-f="q" inputmode="decimal" placeholder="${buy.t === 'c' ? '12' : '500'}" autocomplete="off"></label>
+        <label>Packs<input class="dateIn" data-f="n" inputmode="decimal" autocomplete="off"></label>
+        <select class="sel" data-f="u" aria-label="unit">${units.map(u => `<option>${u}</option>`).join('')}</select></div>`;
+      c.querySelectorAll('[data-f]').forEach(el => {
+        el.value = it[el.dataset.f];
+        el.addEventListener('input', () => { it[el.dataset.f] = el.value; saveBuy(); calcBuy(); });
+      });
+      if (i >= 2 && i === buy.items.length - 1) {
+        const x = document.createElement('button'); x.className = 'pill'; x.textContent = '✕ REMOVE';
+        x.onclick = () => { buy.items.pop(); saveBuy(); drawBuy(); beep(520); };
+        c.querySelector('.buyHead span').append(' ', x);
+      }
+      list.appendChild(c);
+    });
+    $('buyAdd').style.display = buy.items.length >= 4 ? 'none' : '';
+    calcBuy();
+  }
+  function calcBuy() {
+    const t = BUY[buy.t], val = s => { if (!String(s).trim()) return NaN; try { return evaluate(parseText(s), false); } catch (e) { return NaN; } };
+    const unit = buy.items.map(it => {
+      const p = val(it.p), q = val(it.q), n = val(it.n);
+      return p > 0 && q > 0 && n > 0 ? p / (q * n * t.u[it.u]) * t.per : null;
+    });
+    const ok = unit.map((u, i) => ({ u, i })).filter(x => x.u !== null).sort((a, b) => a.u - b.u);
+    const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(a, b);
+    [...$('buyList').children].forEach((c, i) => {
+      c.querySelector('.buyHead b').textContent = unit[i] === null ? '' : `${unitMoney(unit[i])} / ${t.lbl}`;
+      c.classList.toggle('win', ok.length > 1 && unit[i] !== null && same(unit[i], ok[0].u) && !same(ok[0].u, ok[ok.length - 1].u));
+    });
+    if (ok.length < 2) { $('buyR').textContent = ''; $('buyS').textContent = 'Fill in price and size for at least 2 items'; return; }
+    const best = ok.filter(x => same(x.u, ok[0].u)), next = ok[best.length];
+    if (!next) { $('buyR').textContent = '🤝 Same value'; $('buyS').textContent = 'They cost the same per ' + t.lbl + ', so buy whichever you like'; return; }
+    const pc = (next.u - ok[0].u) / next.u * 100;
+    $('buyR').textContent = `🏆 ${best.map(x => buyName(x.i)).join(' & ')} ${best.length > 1 ? 'are' : 'is'} the best buy`;
+    $('buyS').textContent = `${pc < 0.1 ? 'Less than 0.1' : Number(pc.toFixed(1))}% cheaper per ${t.lbl} than ${buyName(next.i)}`;
+  }
+  $('buySeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const from = Object.keys(BUY[buy.t].u), to = Object.keys(BUY[b.dataset.t].u); buy.items.forEach(it => { it.u = to[from.indexOf(it.u)] || to[0]; }); buy.t = b.dataset.t; saveBuy(); drawBuy(); beep(700); buzz(6); });
+  $('buyAdd').onclick = () => { if (buy.items.length < 4) { buy.items.push(buyBlank()); saveBuy(); drawBuy(); beep(760); } };
+  $('buyClear').onclick = () => { buy.items = [buyBlank(), buyBlank()]; saveBuy(); drawBuy(); beep(520); };
+
+  // ---- time calculator
+  let tOp = '+';
+  function calcTime() {
+    const v = ['tAh', 'tAm', 'tAs', 'tBh', 'tBm', 'tBs'].map(id => $(id).value.trim() ? num(id) : 0);
+    const ok = v.every(x => Number.isInteger(x) && x >= 0 && x <= 99999);
+    if (!ok) { $('tR').textContent = ''; $('tS').textContent = '⚠️ Use whole numbers of 0 or more'; return; }
+    const a = v[0] * 3600 + v[1] * 60 + v[2], b = v[3] * 3600 + v[4] * 60 + v[5];
+    const r = tOp === '+' ? a + b : a - b;
+    $('tR').textContent = timeText(r);
+    const hrs = Math.abs(r) / 3600, d = Math.floor(Math.abs(r) / 86400);
+    $('tS').textContent = `${r < 0 ? '−' : ''}${parseFloat(hrs.toFixed(4))} hours · ${r < 0 ? '−' : ''}${Math.round(Math.abs(r) / 60).toLocaleString('en-US')} minutes` + (d ? ` · ${plural(d, 'day')} ${timeText(Math.abs(r) % 86400)}` : '');
+    $('tR').onclick = () => { copy($('tR').textContent); beep(840); };
+  }
+  function calcWork() {
+    const brk = $('wBrk').value.trim() ? num('wBrk') : 0;
+    let span;
+    try { span = clockSpan($('wA').value, $('wB').value); } catch (e) { $('wR').textContent = ''; $('wS').textContent = 'Pick a start and end time'; return; }
+    if (!(brk >= 0) || !Number.isFinite(brk)) { $('wR').textContent = ''; $('wS').textContent = '⚠️ Break must be 0 or more minutes'; return; }
+    const net = span - Math.round(brk) * 60;
+    if (net < 0) { $('wR').textContent = ''; $('wS').textContent = '⚠️ The break is longer than the time between start and end'; return; }
+    $('wR').textContent = timeText(net).replace(/:\d\d$/, '').replace(/^(\d+):/, '$1h ') + 'm';
+    $('wS').textContent = `${parseFloat((net / 3600).toFixed(4))} hours` + (Number($('wB').value.replace(':', '')) < Number($('wA').value.replace(':', '')) ? ' · finishes the next day 🌙' : '') + ` · ${timeText(span).replace(/:\d\d$/, '')} before the break`;
+  }
+  onInput(['tAh', 'tAm', 'tAs', 'tBh', 'tBm', 'tBs'], calcTime);
+  onInput(['wA', 'wB', 'wBrk'], calcWork);
+  $('tOp').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tOp = b.dataset.o; document.querySelectorAll('#tOp button').forEach(x => x.classList.toggle('on', x === b)); calcTime(); beep(700); buzz(6); });
 
   // ---- statistics
   function statsOf(xs) {
