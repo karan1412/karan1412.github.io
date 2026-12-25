@@ -8,7 +8,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
   html,body{margin:0;height:100%;background:#1b1f2a;font-family:system-ui,sans-serif;color:#fff;overflow:hidden}
   #wrap{display:flex;flex-direction:column;height:100%;align-items:center;justify-content:center;padding:6px;gap:6px}
-  #hud{display:flex;gap:6px;flex-wrap:wrap;font-weight:700;font-size:clamp(11px,3vw,16px);width:100%;max-width:860px;justify-content:space-between;align-items:center}
+  #hud{display:flex;gap:6px;flex-wrap:wrap;font-weight:700;font-size:clamp(11px,3vw,16px);width:100%;max-width:1400px;justify-content:space-between;align-items:center}
   #hud span{background:#2c3446;padding:4px 8px;border-radius:12px;white-space:nowrap}
   #hud button{font:inherit;font-weight:700;color:#fff;background:#2c3446;border:0;padding:4px 10px;border-radius:12px;cursor:pointer}
   #cv{background:#3a4152;border-radius:12px;touch-action:none}
@@ -69,7 +69,7 @@
 /* ============ setup ============ */
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
-const W=720,H=720;                       // viewport (internal resolution)
+let W=720,H=720;                         // viewport (internal resolution, follows the window size)
 const NS=8,SP=200;                       // 8 north-south + 8 east-west streets, 200px apart
 const C=Array.from({length:NS},(_,i)=>100+i*SP);   // street centre lines
 const WW=C[NS-1]+100;                    // world size (1600)
@@ -102,13 +102,16 @@ const mm=document.createElement('canvas');mm.width=104;mm.height=104;const mmx=m
 const el={money:$('money'),time:$('time'),drops:$('drops'),coins:$('coins'),kmh:$('kmh'),dn:$('dn'),bst:$('bst'),fat:$('fat'),fx:$('fx'),task:$('task')};
 const ovEl=$('ov'),ovt=$('ovt'),ovp=$('ovp'),goBtn=$('go'),colsEl=$('cols'),muteBtn=$('muteBtn');
 
+// the game view fills all the room between the HUD and the controls (no more square letterbox)
 function fitCanvas(){
   const wrap=$('wrap');
-  const hud=$('hud').offsetHeight,pad=$('ctrl').offsetHeight;
-  const availH=wrap.clientHeight-hud-pad-30;
-  const availW=Math.min(wrap.clientWidth-12,860);
-  const s=Math.max(150,Math.min(availH,availW));
-  cv.style.width=s+'px';cv.style.height=s+'px';
+  const availH=wrap.clientHeight-$('hud').offsetHeight-$('ctrl').offsetHeight-22;
+  const availW=wrap.clientWidth-12;
+  W=Math.max(320,Math.floor(availW));
+  H=Math.max(240,Math.floor(availH));
+  cv.width=W;cv.height=H;
+  cv.style.width=W+'px';cv.style.height=H+'px';
+  lc.width=W;lc.height=H;
 }
 window.addEventListener('resize',fitCanvas);
 cv.width=W;cv.height=H;
@@ -487,7 +490,7 @@ function showOv(title,html,btn,cols){
   ovEl.style.display='flex';
 }
 function start(){
-  audio();engineStart();
+  fitCanvas();audio();engineStart();
   money=0;timeLeft=90;drops=0;coinCount=0;combo=0;comboT=0;clock=0;
   boost=100;boostLock=false;inv=2;shake=0;bumpCd=0;msgT=0;
   parts=[];floaters=[];coins=[];traffic=[];spdMul=1;coinSpawnT=0;
